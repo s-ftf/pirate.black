@@ -22,14 +22,21 @@ module.exports = async function checkReview(page, site) {
 
   // Serve only the configured base repository's PR and the exact fork revision.
   const api = 'https://api.github.com/repos/' + REPOSITORY + '/pulls';
+  const listing = api + '?state=open&per_page=20&page=';
   const sha = 'b'.repeat(40);
   const fork = 'editor/' + REPOSITORY.split('/')[1];
   const raw = 'https://raw.githubusercontent.com/' + fork + '/' + sha + '/';
   const github = /^https:\/\/(api\.github\.com|raw\.githubusercontent\.com)\//;
-  let pull, files;
+  let pull, files, openRequests;
   await page.route(github, route => {
     const url = route.request().url();
     const headers = {'Access-Control-Allow-Origin': '*'};
+    if (url === listing + '1') {
+      return route.fulfill({...openRequests, headers: {...headers, ...openRequests.headers}});
+    }
+    if (url === listing + '2') {
+      return route.fulfill({headers, json: [{...pull, number: 22, title: 'Another proposal'}]});
+    }
     if (url.startsWith(api + '?') && new URL(url).searchParams.get('head') === pull.head.label) {
       return route.fulfill({headers, json: [pull]});
     }
@@ -58,6 +65,38 @@ module.exports = async function checkReview(page, site) {
     const cover = page.locator('.story .cover');
     await cover.evaluate(img => img.decode());
     assert.equal(await cover.getAttribute('src'), raw + image);
+
+    // Public PR titles are plain text, even when they contain HTML.
+    const title = 'Add <em>news</em> & updates';
+    openRequests = {
+      headers: {'Access-Control-Expose-Headers': 'Link', Link: '<' + listing + '2>; rel="next"'},
+      json: [{...pull, title, user: {login: 'editor'}}]
+    };
+    await page.goto(site + 'review/');
+    const item = page.locator('#open-pulls li');
+    const text = await item.textContent();
+    assert.match(text, /#21(?!\d)/);
+    assert.ok(text.includes(title));
+    assert.equal(await item.locator('em').count(), 0);
+    await page.click('#more-pulls');
+    await item.locator('a[href="?pr=22"]').waitFor();
+    assert.equal(await item.count(), 2);
+    assert.ok(await page.isHidden('#more-pulls'));
+    await item.locator('a[href="?pr=21"]').click();
+    assert.equal(await page.textContent('.story h1'), post.title);
+
+    openRequests = {json: []};
+    await page.goto(site + 'review/');
+    const status = page.locator('#open-pulls-status');
+    await status.filter({hasText: 'No open pull requests.'}).waitFor();
+    assert.equal(await item.count(), 0);
+    openRequests = {status: 403, json: {message: 'API rate limit exceeded'}};
+    await page.reload();
+    await status.filter({hasText: 'Could not load open pull requests from GitHub.'}).waitFor();
+    assert.equal(await page.textContent('#more-pulls'), 'Try again');
+    await page.fill('#pr', '21');
+    await page.press('#pr', 'Enter');
+    assert.equal(await page.textContent('.story h1'), post.title);
 
     // Compare an imported article with Jekyll's output, including its byline
     // and section links. Ignore indentation and the different image hosts.
@@ -117,7 +156,7 @@ module.exports = async function checkReview(page, site) {
     assert.match(await page.textContent('#review-error'), /unsupported formatting/);
     assert.equal(await page.isVisible('.story'), false);
     assert.equal(await page.evaluate(() => window.untrusted), undefined);
-    console.log('Verified fork previews, wiki edits, moves, management, removal and rejection of unsupported HTML.');
+    console.log('Verified open PRs, manual lookup, fork previews, wiki changes and rejection of unsupported HTML.');
   } finally {
     await page.unroute(github);
   }

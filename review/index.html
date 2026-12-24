@@ -15,13 +15,19 @@ description: Preview proposed changes to the Pirate Chain blog and Pirate Docume
     <p id="review-error" role="alert" hidden></p>
     <form id="review-form" hidden>
       <h1>Preview a pull request</h1>
-      <p>Enter a pull request number from <a href="https://github.com/{{ site.repository }}/pulls">{{ site.repository }}</a> to see the proposed article or wiki page.</p>
+      <p>Choose an open pull request or enter its number to preview an article or wiki page.</p>
       <label for="pr">Pull request number</label>
       <div>
         <input id="pr" name="pr" type="number" inputmode="numeric" min="1" max="999999999" required>
         <button class="action" type="submit">Preview</button>
       </div>
     </form>
+    <section id="open-requests" aria-labelledby="open-pulls-title" hidden>
+      <h2 id="open-pulls-title">Open pull requests</h2>
+      <ul id="open-pulls"></ul>
+      <p id="open-pulls-status" role="status"></p>
+      <button type="button" class="quiet" id="more-pulls" hidden>Show more</button>
+    </section>
   </div>
   <div id="review-content"></div>
 </div>

@@ -19,15 +19,55 @@ function link(href, text, className = '') {
   return a;
 }
 
-async function load(url) {
+async function request(url) {
   const response = await fetch(url, {credentials: 'omit', cache: 'no-cache', signal: AbortSignal.timeout(20000)});
   check(response.status !== 403 && response.status !== 429,
     'GitHub limited requests from this network. Try again later or review the files on GitHub.');
   check(response.ok, 'GitHub could not load this proposal. Check the pull request and try again.');
   check(Number(response.headers.get('content-length')) <= maxBytes, 'This file is too large to preview.');
+  return response;
+}
+
+async function load(url) {
+  const response = await request(url);
   const text = await response.text();
   check(text.length <= maxBytes, 'This file is too large to preview.');
   return text;
+}
+
+async function listOpenPulls(page = 1) {
+  const list = $('#open-pulls');
+  const status = $('#open-pulls-status');
+  const more = $('#more-pulls');
+  $('#open-requests').hidden = false;
+  more.hidden = true;
+  status.textContent = 'Loading open pull requests…';
+  try {
+    const response = await request(pulls + '?state=open&per_page=20&page=' + page);
+    const items = await response.json();
+    for (const pull of items) {
+      if (!Number.isSafeInteger(pull.number) || pull.state !== 'open') continue;
+      const item = document.createElement('li');
+      const preview = link('?pr=' + pull.number, '');
+      const title = document.createElement('strong');
+      title.textContent = pull.title;
+      const meta = document.createElement('small');
+      meta.textContent = ['#' + pull.number, pull.user && '@' + pull.user.login, pull.draft && 'Draft']
+        .filter(Boolean).join(' · ');
+      preview.append(title, meta);
+      item.append(preview);
+      list.append(item);
+    }
+    status.textContent = list.childElementCount ? '' : 'No open pull requests.';
+    more.hidden = !response.headers.get('link')?.includes('rel="next"');
+    more.textContent = 'Show more';
+    more.onclick = () => listOpenPulls(page + 1);
+  } catch {
+    status.textContent = 'Could not load open pull requests from GitHub.';
+    more.textContent = 'Try again';
+    more.onclick = () => listOpenPulls(page);
+    more.hidden = false;
+  }
 }
 
 // The Worker knows the head branch before GitHub assigns a PR number. Look
@@ -220,4 +260,7 @@ if (params.has('head') || params.has('pr')) {
     $('#review-error').hidden = false;
     $('#review-form').hidden = false;
   }).finally(() => { $('#review-loading').hidden = true; });
-} else $('#review-form').hidden = false;
+} else {
+  $('#review-form').hidden = false;
+  listOpenPulls();
+}

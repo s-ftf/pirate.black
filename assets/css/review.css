@@ -20,6 +20,26 @@
 #review-form label { display: block; margin: 24px 0 8px; font-size: 14px; }
 #review-form div { display: flex; gap: 10px; max-width: 360px; }
 #review-error { color: var(--gold-light); }
+#open-requests { margin-top: 48px; }
+#open-requests h2 { font-size: 22px; letter-spacing: -.02em; margin-bottom: 16px; }
+#open-pulls { margin: 0; padding: 0; list-style: none; }
+#open-pulls li { border-bottom: 1px solid var(--rule); }
+#open-pulls li:first-child { border-top: 1px solid var(--rule); }
+#open-pulls a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 20px;
+  padding: 18px 0;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+#open-pulls strong { color: var(--ink); font-size: 18px; font-weight: 500; }
+#open-pulls small { grid-column: 1; color: var(--muted); font: 12px/1.6 var(--mono); }
+#open-pulls a::after { content: "Preview →"; grid-area: 1 / 2 / 3; font-size: 14px; }
+#open-pulls a:is(:hover, :focus-visible) strong { color: var(--gold-light); }
+#open-pulls-status, #more-pulls { font-size: 14px; }
+#more-pulls { color: var(--gold); margin-top: 12px; }
 @media (max-width: 400px) {
   .mast .preview-label { font-size: 12px; }
   .mast #review-pull { padding-inline: 8px; }
