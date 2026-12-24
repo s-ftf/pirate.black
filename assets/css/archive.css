@@ -1,7 +1,13 @@
+.archive-header {
+  display: grid;
+  gap: 40px;
+  padding-top: 76px;
+}
+.archive-header p { margin-top: 16px; font-size: 16px; }
 #filters {
   display: grid;
-  flex: none;
-  grid-template-columns: 170px 144px 150px 106px;
+  gap: 8px;
+  grid-template-columns: minmax(170px, 2fr) minmax(144px, 1fr) minmax(150px, 1fr) minmax(106px, .75fr);
 }
 .archive-results, #pagination {
   display: flex;
@@ -9,9 +15,11 @@
   justify-content: space-between;
   gap: 8px;
 }
+/* Reserve the same space for filter feedback so the articles stay in place. */
+.blog-index { --results-space: 90px; }
+.archive-results[hidden] + #articles { margin-top: var(--results-space); }
 .archive-results {
-  min-height: 42px;
-  margin-bottom: 8px;
+  min-height: var(--results-space);
   font: 12px/1.6 var(--mono);
 }
 .archive-results .quiet { margin-left: auto; font: 13px var(--sans); color: var(--gold); }
@@ -95,13 +103,11 @@
 }
 #pagination button:enabled:hover { color: var(--gold-light); text-decoration: underline; text-underline-offset: 4px; }
 
-@media (min-width: 981px) and (max-width: 1080px) {
-  #filters { grid-template-columns: 180px 160px; }
-}
 @media (max-width: 740px) {
   #articles { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 680px) {
+  .archive-header { padding-top: 52px; }
   #filters { grid-template-columns: 1fr minmax(112px, 40%); }
   #pagination button, #pagination select { font-size: 13px; }
   #pagination select { padding-inline: 5px; }

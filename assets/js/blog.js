@@ -1,4 +1,4 @@
-const pageSize = 9;
+const pageSize = 10;
 const filters = document.querySelector('#filters');
 const search = filters.querySelector('input');
 const topics = filters.querySelector('[name="tag"]');
