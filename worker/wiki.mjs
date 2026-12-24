@@ -62,9 +62,6 @@ export function planMaintenance(wiki, input, user, paths) {
   const key = createHash('sha256').update(JSON.stringify([user.id, input.revision, changes])).digest('hex');
   return {
     changes, files: [], branch: 'wiki/' + key.slice(0, 24),
-    message: 'Update Pirate Documents (' + summaries.length + (summaries.length === 1 ? ' change)' : ' changes)'),
-    // Indented code keeps user-supplied names literal in the PR description.
-    details: summaries.map(line => '    ' + line).join('\n') +
-      '\n\n- [ ] Check the collection tree and wallet guides. Add content to new guide pages after merging.'
+    message: 'Update Pirate Documents (' + summaries.length + (summaries.length === 1 ? ' change)' : ' changes)')
   };
 }

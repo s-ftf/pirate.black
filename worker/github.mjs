@@ -5,7 +5,6 @@ import { check, documentId, metadata, SubmissionError } from '../assets/js/artic
 import { makePost } from './post.mjs';
 import { placeDocument, planMaintenance, readWiki, requireMaintainer } from './wiki.mjs';
 import { proofPath, verifyProof } from './proof.mjs';
-import archive from '../_data/wordpress.json' with { type: 'json' };
 
 const stale = () => new SubmissionError('This page has changed. Reopen the published version before editing.', 409);
 
@@ -126,18 +125,11 @@ export async function propose(env, input, user, prepare = false) {
   }
   const label = title.replace(/[^\p{L}\p{M}\p{N} &'-]/gu, ' ').trim();
   const message = (remove ? 'Remove' : original ? 'Edit' : 'Add') + (docs ? ' document ' : ' article ') + (label || id);
-  const url = env.SITE_URL + '/' + kind + '/' + (!docs && Object.hasOwn(archive, id) ? id.slice(11) : id) + '/';
-  const details = [
-    original ? '[View the current page](' + url + ')' : '',
-    signature ? 'A detached signature matched the submitting account’s GPG key at submission.' : '',
-    remove ? '- [ ] Confirm this document should be removed and check incoming links.' :
-      '- [ ] Check the text, byline, sources, links, image rights and any private information.',
-  ].filter(Boolean).join('\n\n');
-  return openProposal(context, {changes, files, branch, message, details});
+  return openProposal(context, {changes, files, branch, message, movedDocument: moveOnly ? id : undefined});
 }
 
 async function openProposal({env, user, api, repo, base, paths, parent, treeSha, maintenance},
-                            {changes, files, branch, message, details}) {
+                            {changes, files, branch, message, movedDocument}) {
   const [owner, name] = env.REPOSITORY.split('/');
   const useFork = !maintenance && owner.toLowerCase() !== user.login.toLowerCase();
   const head = (useFork ? user.login : owner) + ':' + branch;
@@ -183,12 +175,11 @@ async function openProposal({env, user, api, repo, base, paths, parent, treeSha,
     const prior = await api(target + '/git/commits/' + ref.object.sha);
     if (prior.tree.sha !== updated.sha || prior.parents.length !== 1 || prior.parents[0].sha !== parent.sha) throw stale();
   }
-  const body = [
-    'Proposed by [' + user.login + '](https://github.com/' + user.login + ') using the site editor.',
-    details,
-    '- [ ] Review all changed files and confirm the site build passed.',
-    'Merging publishes this change on GitHub Pages.'
-  ].filter(Boolean).join('\n\n');
+  const params = new URLSearchParams({head});
+  // A move alone changes only the registry, so the diff has no document path.
+  if (movedDocument) params.set('document', movedDocument);
+  const body = 'Please review the changes, then approve, decline, or request changes in the comments.\n\n' +
+    '[Preview changes](' + env.SITE_URL + '/review/?' + params + ')';
   const pull = await api(repo + '/pulls', {head, base, title: message, body}, 422);
   const number = pull?.number || await openPull();
   if (!number) throw new SubmissionError('GitHub could not open this proposal. Retry or inspect your fork.', 502);

@@ -57,6 +57,15 @@ function maintain(actions, revision = wikiFile.sha) {
   return send(undefined, {}, {}, {kind: 'wiki', article: undefined, actions, revision});
 }
 
+function assertPreview(calls, movedDocument) {
+  const {path, body: pull} = calls.at(-1);
+  assert.equal(path, '/pulls');
+  const url = env.SITE_URL + '/review/?head=' + encodeURIComponent(pull.head) +
+    (movedDocument ? '&document=' + encodeURIComponent(movedDocument) : '');
+  assert.equal(pull.body, 'Please review the changes, then approve, decline, or request changes in the comments.\n\n' +
+    '[Preview changes](' + url + ')');
+}
+
 function assertWiki(tree, expected) {
   const changes = tree.filter(entry => entry.path === wikiFile.path);
   assert.equal(changes.length, 1);
@@ -184,6 +193,7 @@ test('new article opens one PR with a post and one deduplicated image', async t 
   assert.deepEqual(calls.find(c => c.path === '/git/commits').body.author,
     {name: 'editor', email: '42+editor@users.noreply.github.com'});
   assert.match(pull.head, /^editor:blog\/[a-f0-9]{24}$/);
+  assertPreview(calls);
   assert.equal(calls.find(c => c.path === '/git/refs').body.ref, 'refs/heads/' + pull.head.split(':')[1]);
   assert.deepEqual(calls.find(c => c.path === '/git/commits').body.parents, ['head']);
 });
@@ -197,18 +207,18 @@ test('retitling keeps the date, URL and original image without uploading it agai
   assert.match(tree[0].content, /author: "Original"/);
   assert.match(tree[0].content, /editor_login: "editor"/);
   assert.ok(!calls.some(c => c.path === '/git/blobs'));
-  assert.ok(calls.at(-1).body.body.includes('/blog/' + original.id + '/'));
+  assertPreview(calls);
 });
 
-test('WordPress edits link to the original slug and update the dated post', async t => {
+test('WordPress edits preview the proposal and update the dated post', async t => {
   const archive = JSON.parse(readFileSync('_data/wordpress.json'));
-  const [id, url] = Object.entries(archive)[0];
+  const [id] = Object.keys(archive);
   const path = '_posts/' + id + '.html';
   const calls = mockServices(t, {files: [{...file, path}]});
   const response = await send({...edit, cover: null, original: {...original, id}});
   assert.equal(response.status, 201);
   assert.equal(calls.find(c => c.path === '/git/trees').body.tree[0].path, path);
-  assert.ok(calls.at(-1).body.body.includes(env.SITE_URL + new URL(url).pathname));
+  assertPreview(calls);
 });
 
 test('stale versions, missing images and new-post collisions never update a branch', async t => {
@@ -278,12 +288,14 @@ test('prepare is read-only and the signed proposal includes the same source and 
   assert.equal(tree[0].content, content);
   assert.match(tree[1].path, /^assets\/proofs\/blog\/[\w-]+\/[a-f0-9]{64}\.asc$/);
   assert.match(tree[1].content, /^-----BEGIN PGP SIGNATURE-----/);
+  assertPreview(calls);
 });
 
 test('create a document on a new fork, preserve credit on edit, propose only a pinned deletion', async t => {
   const opts = {create: true, wiki};
   const calls = mockServices(t, opts);
   assert.equal((await submitDocument(article, 'guides')).status, 201);
+  assertPreview(calls);
   assert.ok(calls.find(c => c.path === '/forks'));
   const trees = () => calls.filter(c => c.path === '/git/trees').map(c => c.body.tree);
   const [doc, , image] = trees()[0];
@@ -297,12 +309,14 @@ test('create a document on a new fork, preserve credit on edit, propose only a p
   opts.source = makePost({...article, author: 'Original'}, undefined, {kind: 'documents'}).content;
   const prior = {id: 'pirate-news', sha: original.sha};
   assert.equal((await submitDocument({...edit, original: prior, cover: null}, 'guides', 'guides')).status, 201);
+  assertPreview(calls);
   assert.deepEqual(trees()[1].map(change => change.path), [doc.path]);
   assert.match(trees()[1][0].content, /author: "Original"/);
   assert.equal((await send(edit, {}, {}, {action: 'delete'})).status, 400);
   const remove = original => submitDocument({original}, 'guides', 'guides', 'delete');
   assert.equal((await remove({...prior, sha: 'b'.repeat(40)})).status, 409);
   assert.equal((await remove(prior)).status, 201);
+  assertPreview(calls);
   assert.equal(trees()[2].length, 2);
   assert.deepEqual(trees()[2][0], {path: doc.path, sha: null, type: 'blob', mode: '100644'});
   assertWiki(trees()[2], wiki);
@@ -323,6 +337,11 @@ test('moving a document checks its prior collection and leaves its source and cr
   assert.deepEqual(tree.map(entry => entry.path), [wikiFile.path]);
   assertWiki(tree, {...wiki, entries: {welcome: 'archive'}});
   assert.match(calls.at(-1).body.head, /^editor:documents\//);
+  assertPreview(calls, 'welcome');
+
+  // An edit alongside a move already identifies the document in the diff.
+  assert.equal((await submitDocument({...value, title: 'New title'}, 'archive', 'guides')).status, 201);
+  assertPreview(calls);
 });
 
 test('contributors can edit a wallet guide but cannot move or delete it', async t => {
@@ -334,6 +353,7 @@ test('contributors can edit a wallet guide but cannot move or delete it', async 
   assert.equal((await submitDocument({original: value.original}, null, null, 'delete')).status, 400);
   assert.ok(calls.every(c => !c.body));
   assert.equal((await submitDocument(value, null)).status, 201);
+  assertPreview(calls);
   const {tree} = calls.find(c => c.path === '/git/trees').body;
   assert.deepEqual(tree.map(entry => entry.path), [guide.path]);
   assert.match(tree[0].content, /editor_login: "editor"/);
@@ -387,8 +407,7 @@ test('a maintainer proposes a wallet, three starter guides and a subcollection o
   assert.match(pull.head, /^org:wiki\/[a-f0-9]{24}$/);
   assert.equal(pull.base, 'main');
   assert.equal(calls.find(c => c.path === '/git/refs').body.ref, 'refs/heads/' + pull.head.split(':')[1]);
-  assert.match(pull.body, /Add wallet Desktop/);
-  assert.match(pull.body, /Add collection Privacy under guides/);
+  assertPreview(calls);
 });
 
 test('retiring a wallet transfers its three existing guides without deleting or rewriting any page', async t => {
@@ -402,6 +421,7 @@ test('retiring a wallet transfers its three existing guides without deleting or 
   assertWiki(tree, {...wiki, wallets: [], entries: {
     ...wiki.entries, 'stashi-installation': 'archive', 'stashi-usage': 'archive', 'stashi-troubleshooting': 'archive'
   }});
+  assertPreview(calls);
 });
 
 test('an unchanged edit cannot claim editor credit', async t => {

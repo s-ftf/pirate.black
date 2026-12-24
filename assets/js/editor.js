@@ -1,7 +1,8 @@
 import { signIn, signOut } from './github-auth.js';
-import { documentId, postId, metadata, photo, photoName, renderBody, maxBytes, maxUploads, introductionLimit, checkImageCount, check, linkURL } from './article.mjs';
+import { documentId, postId, metadata, photoName, renderBody, maxBytes, maxUploads, introductionLimit, checkImageCount, check, linkURL } from './article.mjs';
 import { choosePhoto, registerEmbeds } from './editor-images.js';
-import { editBlock, readTable, readVideo, registerBlocks } from './editor-blocks.js';
+import { editBlock, registerBlocks } from './editor-blocks.js';
+import { readPhoto, readProse } from './story-reader.js';
 import { showSwapDiagram } from './swap-diagram.js';
 import { addVideoPreviews } from './video-previews.js';
 
@@ -47,61 +48,6 @@ async function readPublished() {
     check(Boolean(group.collection) !== Boolean(group.wallet), 'Could not verify the location of this document.');
     check(!deleting || !group.wallet, 'Wallet guides stay with their wallet. Open Manage wiki to propose a wallet change.');
   }
-  const unsupported = 'This page has custom formatting. Please edit the source on GitHub.';
-  function readPhoto(node) {
-    const figure = node.tagName === 'FIGURE';
-    const img = figure ? node.querySelector('img') : node;
-    check(img && (!figure || node.querySelectorAll('img').length === 1), unsupported);
-    const path = img.getAttribute('src');
-    check(path?.startsWith(folder) && photoName.test(path.slice(folder.length)), 'Unsupported article image.');
-    const value = {src: path.slice(folder.length), alt: img.alt};
-    if (figure) {
-      if (img.parentElement.tagName === 'A') value.href = img.parentElement.getAttribute('href');
-      const caption = node.querySelector('figcaption');
-      if (caption) value.caption = caption.textContent;
-      check((caption?.textContent || '').trim() === node.textContent.trim(), unsupported);
-    }
-    return photo(value, figure);
-  }
-  const ops = [];
-  function readInline(node, attributes) {
-    for (const child of node.childNodes) {
-      if (child.nodeType === Node.TEXT_NODE) {
-        ops.push({insert: child.textContent, attributes});
-      } else if (child.tagName === 'IMG' && child.classList.contains('article-emoji')) {
-        ops.push({insert: {emoji: readPhoto(child)}, attributes});
-      } else if (child.tagName === 'A') {
-        let href = child.getAttribute('href');
-        if (href?.startsWith(settings.base + '/documents/')) href = '..' + href.slice(settings.base.length);
-        readInline(child, {...attributes, link: linkURL(href)});
-      } else if (child.tagName === 'SUP' || child.tagName === 'SUB') {
-        readInline(child, {...attributes, script: child.tagName === 'SUB' ? 'sub' : 'super'});
-      } else if (child.tagName !== 'BR') {
-        const format = {STRONG: 'bold', EM: 'italic', U: 'underline', S: 'strike', CODE: 'code'}[child.tagName];
-        check(format, unsupported);
-        readInline(child, {...attributes, [format]: true});
-      }
-    }
-  }
-  function readLine(node, attributes) {
-    readInline(node, {});
-    ops.push({insert: '\n', attributes});
-  }
-  for (const node of story.querySelector('.prose').childNodes) {
-    if (node.nodeType === Node.TEXT_NODE && !node.textContent.trim()) continue;
-    if (node.tagName === 'IMG' || node.tagName === 'FIGURE') ops.push({insert: {photo: readPhoto(node)}});
-    else if (node.tagName === 'HR') ops.push({insert: {divider: true}});
-    else if (node.classList?.contains('article-table')) ops.push({insert: {table: readTable(node)}});
-    else if (node.classList?.contains('article-video')) ops.push({insert: {youtube: readVideo(node)}});
-    else if (/^H[2-6]$/.test(node.tagName)) readLine(node, {header: Number(node.tagName[1])});
-    else if (node.tagName === 'UL' || node.tagName === 'OL') {
-      for (const li of node.children) readLine(li, {list: node.tagName === 'UL' ? 'bullet' : 'ordered'});
-    } else {
-      const format = {P: {}, BLOCKQUOTE: {blockquote: true}}[node.tagName];
-      check(format, unsupported);
-      readLine(node, format);
-    }
-  }
   const image = story.querySelector('.cover');
   return {
     ...group,
@@ -111,8 +57,8 @@ async function readPublished() {
     author: story.querySelector('.author').textContent,
     description: story.querySelector('.summary').textContent,
     tags: [...story.querySelectorAll('.topics a')].map(a => a.textContent),
-    cover: image ? readPhoto(image) : null,
-    ops
+    cover: image ? readPhoto(image, folder) : null,
+    ops: readProse(story.querySelector('.prose'), folder, settings.base)
   };
 }
 

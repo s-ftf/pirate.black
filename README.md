@@ -12,6 +12,8 @@ Use [Write an article](https://s-ftf.github.io/pirate.black/blog/write.html) or 
 
 Preview your changes, sign in with GitHub, optionally [sign the source with GPG](blog/contributing.html), complete Turnstile and choose **Open pull request**. The editor uses your GitHub identity and public fork. No project membership is required. Save the public PR link to follow the discussion. A maintainer reviews the proposal and merges accepted changes. GitHub Actions publishes the rebuilt site from `main`.
 
+Choose **Preview changes** in an editor pull request or [enter its number](https://s-ftf.github.io/pirate.black/review/) to read the proposed page. Review the changed files and leave feedback on GitHub.
+
 Maintainers with repository write access can use [Manage wiki](https://s-ftf.github.io/pirate.black/documents/manage/) to update wallets, collections and subcollections in the [wiki registry](_data/wiki.json) by pull request. Adding a wallet puts it first and creates installation, usage and troubleshooting pages. After the merge, anyone can edit those pages to write the guides.
 
 The library includes technical references adapted from [PirateNetwork/pirate-docs](https://github.com/PirateNetwork/pirate-docs). The [documentation license](documents/pirate-docs-LICENSE.txt) and [Stashi screenshot license](documents/stashi-LICENSE.txt) are included with the site.

@@ -9,7 +9,7 @@ const { execFileSync } = require('node:child_process');
 const { createHash } = require('node:crypto');
 
 function buildProposal(dir, post, wikiChanges) {
-  for (const name of ['_config.yml', '_layouts', '_includes', '_plugins', 'assets', 'blog', 'documents', '_documents']) {
+  for (const name of ['_config.yml', '_layouts', '_includes', '_plugins', 'assets', 'blog', 'review', 'documents', '_documents']) {
     fs.cpSync(name, path.join(dir, name), {
       recursive: true, filter: source => source !== path.join('assets', 'img', 'blog')
     });
@@ -36,7 +36,8 @@ async function desktopCards(page) {
   const cards = await page.locator('.entry:visible').evaluateAll(entries => entries.map(entry => ({
     url: entry.querySelector('h2 a').href,
     box: entry.getBoundingClientRect().toJSON(),
-    art: entry.querySelector('img').getBoundingClientRect().toJSON(),
+    // The image zooms on hover, but its visible frame stays fixed.
+    art: entry.querySelector('.entry-art').getBoundingClientRect().toJSON(),
     title: entry.querySelector('h2').getBoundingClientRect().toJSON()
   })));
   assert.ok(cards.length >= 2, 'Expected at least two cards');
@@ -90,6 +91,7 @@ async function check() {
       return route.fulfill({path: path.join(root, file)});
     });
 
+    await require('./check-review.cjs')(page, site);
     const wordpress = JSON.parse(fs.readFileSync('_data/wordpress.json'));
     const medium = JSON.parse(fs.readFileSync('_data/medium.json'));
     const archived = new Set([...Object.keys(wordpress), ...Object.keys(medium)]);

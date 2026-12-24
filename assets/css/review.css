@@ -1,0 +1,26 @@
+.preview-label {
+  color: var(--gold);
+  font: 13px var(--mono);
+}
+#review-info {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+}
+#review-info span { color: var(--muted); }
+#review-info a, .review-message a { color: var(--gold); }
+#review-info a:hover, .review-message a:hover { text-decoration: underline; }
+.review-message { max-width: 770px; margin-inline: auto; }
+.review-message > :not([hidden]) { margin-top: clamp(32px, 6vw, 76px); }
+.review-message h1 { margin-bottom: 16px; }
+#review-form label { display: block; margin: 24px 0 8px; font-size: 14px; }
+#review-form div { display: flex; gap: 10px; max-width: 360px; }
+#review-error { color: var(--gold-light); }
+@media (max-width: 400px) {
+  .mast .preview-label { font-size: 12px; }
+  .mast #review-pull { padding-inline: 8px; }
+}

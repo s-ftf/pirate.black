@@ -41,6 +41,9 @@ jobs:
           node --check assets/js/editor-images.js
           node --check assets/js/editor-blocks.js
           node --check assets/js/blog.js
+          node --check assets/js/review.js
+          node --check assets/js/review-wiki.js
+          node --check assets/js/story-reader.js
           node --check assets/js/video-previews.js
           node --check worker/cache-youtube.mjs
       - name: Cache missing YouTube thumbnails for published articles

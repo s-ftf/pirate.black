@@ -29,6 +29,14 @@ The [wiki registry](../_data/wiki.json) lists wallets and collections, with one 
 - Renaming a wallet or collection preserves its slug and document URLs.
 - Removing a wallet or nonempty collection moves its entries to another collection you select. Subcollections become top-level collections. Keep at least one collection.
 
+## Preview a proposal
+
+The Worker adds a **Preview changes** link to each new pull request. The [review page](../review/index.html) looks up the contributor's branch in the configured public repository. For older submissions, open `/review/?pr=123` with the pull request number. No sign-in or preview deployment is needed.
+
+The [preview](../assets/js/review.js) reads the PR and its file list from the public GitHub API. It loads the article, images and wiki registry from the same head commit, including for forks. Reload to see later commits. A move keeps its document ID in the link because the diff can contain just the registry. Wiki management proposals show the resulting collections and wallet guides. A deletion links to the published document and shows the proposed library.
+
+The page uses the published site's styles and scripts. The [reader](../assets/js/story-reader.js) accepts the editor's source format and checks that the shared renderer reproduces the body before displaying it. It never runs code from the proposed branch. Review all file changes on GitHub, including any changes to templates or scripts. If the public API rate limit is reached or the submitted markup is unsupported, use **View changed files** or open the PR directly.
+
 ## Verify and review
 
 Check the endpoint without writing to GitHub. Expect HTTP 204 and the Pages origin in the CORS response.

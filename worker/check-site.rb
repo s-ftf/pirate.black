@@ -20,13 +20,15 @@ stories = medium.map do |id, source|
 end
 abort "Duplicate Medium story" unless stories.uniq == stories
 Dir.chdir("_site") do
-  expected = %w[index.html varrr.html robots.txt sitemap.xml llms.txt assets blog documents feed.xml]
+  expected = %w[index.html varrr.html robots.txt sitemap.xml llms.txt assets blog documents review feed.xml]
   abort "Unexpected public files or missing pages" unless Dir.children(".").sort == expected.sort
   %w[documents/index.html documents/manage/index.html blog/index.html blog/write.html assets/vendor/quill/quill.js
+     review/index.html assets/js/review.js assets/js/review-wiki.js assets/js/story-reader.js
      assets/js/article.mjs assets/js/wiki-manage.js assets/js/wiki-model.mjs assets/js/footer.js].each do |path|
     abort "Missing #{path}" unless File.file?(path)
   end
 end
+abort "Review pages must stay out of search results" unless File.read("_site/review/index.html").include?('name="robots" content="noindex"')
 
 entries = File.read("_site/blog/index.html").scan(%r{<article class="entry">.*?</article>}m)
 index = entries.to_h { |entry| [entry[%r{<h2><a href="([^"]+)">}, 1], entry] }

@@ -1,0 +1,43 @@
+---
+layout: blog
+review: true
+title: Pull request preview
+description: Preview proposed changes to the Pirate Chain blog and Pirate Documents.
+---
+<div id="review" data-repository="{{ site.repository | escape }}">
+  <noscript>Enable JavaScript to load the proposed changes from GitHub.</noscript>
+  <div id="review-info" hidden>
+    <span></span>
+    <a>View changed files ↗</a>
+  </div>
+  <div class="review-message">
+    <p id="review-loading" role="status" hidden>Loading the proposed changes from GitHub…</p>
+    <p id="review-error" role="alert" hidden></p>
+    <form id="review-form" hidden>
+      <h1>Preview a pull request</h1>
+      <p>Enter a pull request number from <a href="https://github.com/{{ site.repository }}/pulls">{{ site.repository }}</a> to see the proposed article or wiki page.</p>
+      <label for="pr">Pull request number</label>
+      <div>
+        <input id="pr" name="pr" type="number" inputmode="numeric" min="1" max="999999999" required>
+        <button class="action" type="submit">Preview</button>
+      </div>
+    </form>
+  </div>
+  <div id="review-content"></div>
+</div>
+<template id="review-story">
+  <article class="story">
+    <header>
+      <div class="byline" lang="en"></div>
+      <h1></h1>
+      <p class="summary"></p>
+      <div class="topics"></div>
+    </header>
+    <div class="prose"></div>
+  </article>
+</template>
+<script type="application/json" id="review-documents">{
+  {% for doc in site.documents %}{{ doc.name | remove: '.html' | jsonify }}: [{{ doc.title | jsonify | replace: '<', '\u003c' }}, {{ doc.description | jsonify | replace: '<', '\u003c' }}]{% unless forloop.last %},{% endunless %}{% endfor %}
+}</script>
+<script type="application/json" id="review-sources">{{ site.data.medium | jsonify | replace: '<', '\u003c' }}</script>
+<script type="module" src="{{ '/assets/js/review.js' | relative_url }}"></script>

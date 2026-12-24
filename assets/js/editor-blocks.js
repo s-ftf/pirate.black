@@ -1,23 +1,5 @@
-import { check, checkTableSize, table, tableHTML, tableLimits, parseVideo, youtubeLink } from './article.mjs';
-
-export function readTable(node) {
-  const grid = node.querySelector(':scope > table');
-  check(grid && node.children.length === 1 && !grid.caption, 'Unsupported table structure.');
-  const rows = Array.from(grid.rows, row => Array.from(row.cells, cell => {
-    check(!cell.childElementCount && cell.colSpan === 1 && cell.rowSpan === 1, 'Use plain text in table cells.');
-    return cell.textContent;
-  }));
-  return table({rows, heading: Boolean(grid.tHead)});
-}
-
-export function readVideo(node) {
-  const a = node.querySelector(':scope > a');
-  const href = a?.getAttribute('href');
-  check(href && a.textContent === node.textContent, 'Unsupported video link.');
-  const video = parseVideo(href, a.textContent);
-  check(youtubeLink(video) === href, 'Unsupported video link.');
-  return video;
-}
+import { checkTableSize, table, tableHTML, tableLimits, parseVideo, youtubeLink } from './article.mjs';
+import { readTable } from './story-reader.js';
 
 export function registerBlocks() {
   const BlockEmbed = Quill.import('blots/block/embed');
