@@ -42,8 +42,13 @@ abort "Expected Blog below Pirate Documents" unless resources.first(2) == ["#{ba
 menu = home[%r{<div id="site-menu" popover>.*?</nav>}m]
 abort "Expected a flat site menu" unless menu && !menu.include?("<details")
 destinations = menu.scan(/href="([^"]+)"/).flatten
-pages = %w[/ /documents/ /blog/ /varrr.html /blog/write.html /documents/manage/]
+pages = %w[/ /documents/ /blog/ /varrr.html /blog/write.html /documents/manage/ /review/]
 abort "Unexpected menu pages" unless destinations.grep(%r{\A/}) == pages.map { |path| base + path }
+review = %Q(href="#{base}/review/">Review submissions</a>)
+abort "Missing submission review link in menu" unless menu.include?(review)
+%w[blog/index.html documents/manage/index.html].each do |file|
+  abort "Missing direct review link on #{file}" unless File.read("_site/#{file}").scan(review).size == 2
+end
 community, motto = footer.split("<footer", 2)
 missing = community.scan(/href="([^"]+)"/).flatten - destinations
 abort "Menu missing footer links: #{missing.join(', ')}" unless missing.empty?

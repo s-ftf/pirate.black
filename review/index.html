@@ -1,7 +1,7 @@
 ---
 layout: blog
 review: true
-title: Pull request preview
+title: Review submissions
 description: Preview proposed changes to the Pirate Chain blog and Pirate Documents.
 ---
 <div id="review" data-repository="{{ site.repository | escape }}">
@@ -14,8 +14,8 @@ description: Preview proposed changes to the Pirate Chain blog and Pirate Docume
     <p id="review-loading" role="status" hidden>Loading the proposed changes from GitHub…</p>
     <p id="review-error" role="alert" hidden></p>
     <form id="review-form" hidden>
-      <h1>Preview a pull request</h1>
-      <p>Choose an open pull request or enter its number to preview an article or wiki page.</p>
+      <h1>Review submissions</h1>
+      <p>Choose an open pull request or enter its number to preview a blog article or wiki page. Maintainers can approve, close, or request changes on GitHub.</p>
       <label for="pr">Pull request number</label>
       <div>
         <input id="pr" name="pr" type="number" inputmode="numeric" min="1" max="999999999" required>

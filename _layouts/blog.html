@@ -50,6 +50,7 @@
         {% unless page.wiki_manage %}<a class="feed-link" href="{{ '/documents/manage/' | relative_url }}">Manage wiki</a>{% endunless %}
         {% else %}
         <a class="feed-link" href="{{ '/feed.xml' | relative_url }}">Atom feed</a>
+        {% if page.archive %}<a class="feed-link review-link" href="{{ '/review/' | relative_url }}">Review submissions</a>{% endif %}
         <a class="action" href="{{ '/blog/write.html' | relative_url }}" aria-label="Write an article"><span class="write-plus" aria-hidden="true">+</span>Write<span class="write-detail">&nbsp;an article</span></a>
         {% endif %}
         {% include site-menu.html %}

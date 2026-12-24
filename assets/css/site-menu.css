@@ -76,6 +76,8 @@
   color: #d1d3cb;
 }
 
+.menu-links > a:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
 .menu-links [data-resource="history"],
 .menu-links [data-resource="branding"],
 .menu-links [data-resource="github"] { --menu-icon: url("../img/os/github.svg"); }
