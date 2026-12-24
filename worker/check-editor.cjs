@@ -91,6 +91,7 @@ async function check() {
       return route.fulfill({path: path.join(root, file)});
     });
 
+    await require('./check-reserve.cjs')(page, site);
     await require('./check-review.cjs')(page, site);
     const wordpress = JSON.parse(fs.readFileSync('_data/wordpress.json'));
     const medium = JSON.parse(fs.readFileSync('_data/medium.json'));

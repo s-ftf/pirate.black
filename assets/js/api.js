@@ -138,25 +138,34 @@ export function recentMiningPools(group, limit = 5) {
 }
 
 
-// vARRR backing uses exact zatoshi arithmetic.
+// A supply update can be newer than its last observation of the reserve note.
+const RESERVE_TARGET = 1000000000000000n;
+
 export function reserveSupplyIsValid(data, now = Date.now()) {
-  const time = Date.parse(data?.updated_at);
-  return typeof data?.varrr_locked_zat === 'string' && /^\d+$/.test(data.varrr_locked_zat) &&
-    Number.isFinite(time) && time > 0 && time <= now + 120000;
+  const reserve = data?.varrr;
+  if (typeof reserve?.observed_at !== 'string') return false;
+  const time = Date.parse(reserve.observed_at);
+  if (!Number.isFinite(time) || time <= 0 || time > now + 120000) return false;
+  const { balance_zat, note_count, original_note_present, unchanged } = reserve;
+  if (!Number.isSafeInteger(note_count) || note_count < 0 ||
+      typeof original_note_present !== 'boolean' || typeof unchanged !== 'boolean') return false;
+  // With no notes observed, Pirate Watch reports an unknown balance, not zero.
+  if (note_count === 0) return !original_note_present && !unchanged && balance_zat === null;
+  return typeof balance_zat === 'string' && /^\d{1,19}$/.test(balance_zat);
 }
 
 export function reserveCoverage(zat) {
   if (typeof zat !== 'string' || !/^\d+$/.test(zat)) return '—';
-  const target = 1000000000000000n;
-  const points = (BigInt(zat) * 10000n + target / 2n) / target;
+  const points = (BigInt(zat) * 10000n + RESERVE_TARGET / 2n) / RESERVE_TARGET;
   const decimals = (points % 100n).toString().padStart(2, '0').replace(/0+$/, '');
   return `${(points / 100n).toLocaleString('en-US')}${decimals ? `.${decimals}` : ''}%`;
 }
 
-export function reserveComparison(zat) {
-  if (typeof zat !== 'string' || !/^\d+$/.test(zat)) return 'waiting';
-  const amount = BigInt(zat), target = 1000000000000000n;
-  return amount === target ? 'matched' : amount > target ? 'above' : 'below';
+export function reserveComparison(reserve) {
+  if (!reserve.original_note_present) return 'missing';
+  const amount = BigInt(reserve.balance_zat);
+  if (amount !== RESERVE_TARGET) return amount > RESERVE_TARGET ? 'above' : 'below';
+  return reserve.unchanged && reserve.note_count === 1 ? 'matched' : 'changed';
 }
 
 // Shared HTTP policy. Calculator interactions may retry sooner than background polls.
@@ -248,8 +257,8 @@ export const watchNetwork = onUpdate => watchResource({
 });
 
 export const watchReserve = onUpdate => watchResource({
-  url: CONFIG.supplyURL, cacheKey: 'pirate-supply-v1',
-  validate: reserveSupplyIsValid, timestamp: data => Date.parse(data.updated_at), onUpdate
+  url: CONFIG.supplyURL, cacheKey: 'pirate-supply-v2',
+  validate: reserveSupplyIsValid, timestamp: data => Date.parse(data.varrr.observed_at), onUpdate
 });
 
 let calculatorRetryAt = 0;

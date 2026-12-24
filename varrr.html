@@ -9,11 +9,11 @@ permalink: /varrr.html
     <title>
       vARRR | Pirate Chain
     </title>
-    <meta content="Explore vARRR, an independent Verus blockchain backed 1:1 by ARRR. See launch and supply details, mining and staking, and verify the public ARRR reserve." name="description"/>
+    <meta content="Explore vARRR, an independent Verus blockchain with a 1:1 ARRR reserve target. Check the reserve and learn about supply, mining and staking." name="description"/>
     <meta content="website" property="og:type"/>
     <meta content="Pirate Chain" property="og:site_name"/>
     <meta content="vARRR | Pirate Chain" property="og:title"/>
-    <meta content="Explore vARRR, an independent Verus blockchain backed 1:1 by ARRR. See launch and supply details, mining and staking, and verify the public ARRR reserve." property="og:description"/>
+    <meta content="Explore vARRR, an independent Verus blockchain with a 1:1 ARRR reserve target. Check the reserve and learn about supply, mining and staking." property="og:description"/>
     <meta content="https://s-ftf.github.io/pirate.black/varrr.html" property="og:url"/>
     <meta content="https://s-ftf.github.io/pirate.black/assets/img/social/pirate-og-image.png" property="og:image"/>
     <meta content="image/png" property="og:image:type"/>
@@ -22,7 +22,7 @@ permalink: /varrr.html
     <meta content="Pirate wordmark in gold outlines, viewed in perspective with a soft floor reflection." property="og:image:alt"/>
     <meta content="summary_large_image" name="twitter:card"/>
     <meta content="vARRR | Pirate Chain" name="twitter:title"/>
-    <meta content="Explore vARRR, an independent Verus blockchain backed 1:1 by ARRR. See launch and supply details, mining and staking, and verify the public ARRR reserve." name="twitter:description"/>
+    <meta content="Explore vARRR, an independent Verus blockchain with a 1:1 ARRR reserve target. Check the reserve and learn about supply, mining and staking." name="twitter:description"/>
     <meta content="https://s-ftf.github.io/pirate.black/assets/img/social/pirate-og-image.png" name="twitter:image"/>
     <meta content="Pirate wordmark in gold outlines, viewed in perspective with a soft floor reflection." name="twitter:image:alt"/>
     <meta content="#101111" name="theme-color"/>
@@ -44,7 +44,7 @@ permalink: /varrr.html
           "@id": "https://s-ftf.github.io/pirate.black/varrr.html#page",
           "url": "https://s-ftf.github.io/pirate.black/varrr.html",
           "name": "vARRR | Pirate Chain",
-          "description": "Explore vARRR, an independent Verus blockchain backed 1:1 by ARRR. See launch and supply details, mining and staking, and verify the public ARRR reserve.",
+          "description": "Explore vARRR, an independent Verus blockchain with a 1:1 ARRR reserve target. Check the reserve and learn about supply, mining and staking.",
           "inLanguage": "en",
           "isPartOf": {
             "@id": "https://s-ftf.github.io/pirate.black/#website"
@@ -110,7 +110,7 @@ permalink: /varrr.html
           "@type": "Thing",
           "@id": "https://s-ftf.github.io/pirate.black/varrr.html#varrr",
           "name": "vARRR",
-          "description": "An independent Verus blockchain with 1:1 ARRR backing, a 10,000,000 vARRR supply, and proof-of-work and proof-of-stake consensus.",
+          "description": "An independent Verus blockchain with a 1:1 ARRR reserve target, a 10,000,000 vARRR supply, and proof-of-work and proof-of-stake consensus.",
           "url": "https://s-ftf.github.io/pirate.black/varrr.html",
           "sameAs": [
             "https://piratechain.com/v-arrr/"
@@ -122,8 +122,8 @@ permalink: /varrr.html
     <link href="assets/img/pirate-favicon.svg?v=2" rel="icon" sizes="any" type="image/svg+xml"/>
     <link href="assets/css/base.css?v=3" rel="stylesheet"/>
     <link href="{{ '/assets/css/site-menu.css' | relative_url }}" rel="stylesheet"/>
-    <link href="assets/css/varrr.css?v=36" rel="stylesheet"/>
-    <script fetchpriority="low" src="assets/js/site.js?v=16" type="module">
+    <link href="assets/css/varrr.css?v=37" rel="stylesheet"/>
+    <script fetchpriority="low" src="assets/js/site.js?v=18" type="module">
     </script>
   </head>
   <body class="varrr-page">
@@ -149,7 +149,7 @@ permalink: /varrr.html
             <p class="varrr-lead">
               An independent <img alt="Verus" class="varrr-verus-wordmark" height="30" src="assets/img/varrr/verus-wordmark.svg" width="105"/> blockchain
               <br/>
-              with 1:1 ARRR backing
+              with a 1:1 ARRR reserve target
             </p>
             <div class="varrr-actions">
               <a target="_blank" rel="noopener noreferrer" class="varrr-action-primary" href="https://verus.io/wallet">
@@ -341,11 +341,11 @@ permalink: /varrr.html
               The ARRR reserve
             </h2>
             <p>
-              This monitor checks the reported locked balance against the expected
+              Pirate Watch checks for the original
               <strong>
                 10,000,000 ARRR
               </strong>
-              backing vARRR.
+              reserve note and reports the balance it observes at the published address.
             </p>
           </div>
           <div class="varrr-monitor" data-health="waiting" data-reserve-monitor="">
@@ -354,7 +354,7 @@ permalink: /varrr.html
                 RESERVE CHECK
               </span>
               <p class="varrr-monitor-result" data-reserve-result="" role="status">
-                Checking the locked balance…
+                Checking the reserve note…
               </p>
               <p class="varrr-observation">
                 <time aria-label="Reserve observation time" data-stat="reserveDate">
@@ -368,11 +368,12 @@ permalink: /varrr.html
                 </path>
                 <path class="varrr-monitor-check" d="M31 61l11 11 23-25" fill="none" stroke="#6ac58c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
                 </path>
+                <path class="varrr-monitor-warning" d="M48 39v25M48 77v1" fill="none" stroke="#e3a383" stroke-width="5" stroke-linecap="round"/>
               </svg>
               <dl class="varrr-reserve-values">
                 <div>
                   <dt>
-                    Expected locked ARRR
+                    Reserve target (ARRR)
                   </dt>
                   <dd>
                     10,000,000
@@ -380,7 +381,7 @@ permalink: /varrr.html
                 </div>
                 <div>
                   <dt>
-                    Reported locked ARRR
+                    Observed balance (ARRR)
                   </dt>
                   <dd data-stat="locked">
                     —
@@ -393,6 +394,10 @@ permalink: /varrr.html
             </p>
           </div>
           <div class="varrr-reserve-links">
+            <a target="_blank" rel="noopener noreferrer" class="varrr-text-link" href="https://pirate.watch/tx/016edecf4d14cfeb08871378178dfa8f661b916cdc97fcd5858350ca0b7fa357#varrr-title">
+              View on Pirate Watch
+              <span class="external-link-icon" aria-hidden="true"></span>
+            </a>
             <a target="_blank" rel="noopener noreferrer" class="varrr-text-link" href="https://explorer.piratechain.com/tx/016edecf4d14cfeb08871378178dfa8f661b916cdc97fcd5858350ca0b7fa357">
               Original reserve transaction
               <span class="external-link-icon" aria-hidden="true"></span>

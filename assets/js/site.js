@@ -23,7 +23,7 @@ import {
   calculateMining,
   getRelease,
   loadLatestVideo
-} from './api.js?v=7';
+} from './api.js?v=8';
 import { releaseLinks, pairDownloadSignatures } from './wallet-releases.js?v=1';
 
 function element(tag, className, text) {
@@ -125,20 +125,26 @@ function setupReserveStats() {
   const status = monitor.querySelector('[data-data-status]');
   const result = monitor.querySelector('[data-reserve-result]');
   watchReserve(({ data, stale, failed }) => {
-    if (data) {
-      setStat('locked', formatZat(data.varrr_locked_zat, 0), data.updated_at);
-      setStat('reserveRatio', reserveCoverage(data.varrr_locked_zat), data.updated_at);
-      setStat('reserveDate', new Date(data.updated_at).toLocaleString(), data.updated_at);
+    const reserve = data?.varrr;
+    const current = reserve && !stale && !failed;
+    if (reserve) {
+      const observed = reserve.observed_at;
+      const balance = current ? reserve.balance_zat : null;
+      setStat('locked', formatZat(balance, 8).replace(/\.?0+$/, ''), observed);
+      setStat('reserveRatio', reserveCoverage(balance), observed);
+      setStat('reserveDate', new Date(observed).toLocaleString(), observed);
     }
-    const health = data && !stale && !failed ? reserveComparison(data.varrr_locked_zat) : data ? 'stale' : failed ? 'unavailable' : 'waiting';
+    const health = current ? reserveComparison(reserve) : reserve ? 'stale' : failed ? 'unavailable' : 'waiting';
     monitor.dataset.health = health;
     result.textContent = {
-      matched: '100% ARRR exists', above: 'Locked balance is above the target',
-      below: 'Locked balance is below the target', stale: 'Awaiting a fresh reserve observation',
-      unavailable: 'Reserve check currently unavailable', waiting: 'Checking the locked balance…'
+      matched: 'Original reserve note unchanged', missing: 'Original reserve note not observed',
+      changed: 'Reserve notes have changed', above: 'Observed balance is above the target',
+      below: 'Observed balance is below the target', stale: 'Awaiting a fresh reserve observation',
+      unavailable: 'Reserve check currently unavailable', waiting: 'Checking the reserve note…'
     }[health];
-    status.hidden = Boolean(data && !stale && !failed);
-    status.textContent = data ? `Last known · ${new Date(data.updated_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} · Pirate Watch`
+    status.textContent = current
+      ? `${reserve.note_count} ${reserve.note_count === 1 ? 'note' : 'notes'} observed · Pirate Watch`
+      : reserve ? 'Last observation · Pirate Watch'
       : failed ? 'Data unavailable · retrying automatically' : 'Connecting to Pirate Watch…';
   });
 }

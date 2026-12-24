@@ -31,7 +31,18 @@
     {
       "name": "vARRR backing",
       "requests": [{"method": "GET", "url": "https://pirate.watch/api/v1/stats/supply"}],
-      "expected_response": {"varrr_locked_zat": "1000000000000000", "updated_at": "2026-11-11T12:00:00Z"}
+      "expected_response": {
+        "updated_at": "2026-12-24T22:43:36.152360+00:00",
+        "varrr_locked_zat": null,
+        "varrr": {
+          "balance_zat": null,
+          "height": 4269756,
+          "note_count": 0,
+          "observed_at": "2026-12-24T22:42:36.624743Z",
+          "original_note_present": false,
+          "unchanged": false
+        }
+      }
     },
     {
       "name": "Mining calculator",
