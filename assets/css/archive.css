@@ -78,7 +78,16 @@
     letter-spacing: -.025em;
     text-wrap: pretty;
   }
-  p { margin-block: 16px 22px; font-size: 16px; max-width: 64ch; color: var(--copy); }
+  p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    margin-block: 16px 22px;
+    font-size: 16px;
+    max-width: 64ch;
+    color: var(--copy);
+  }
   .topics { display: none; }
   .read-more {
     display: inline-flex;
