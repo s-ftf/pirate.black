@@ -226,7 +226,8 @@ nav.story-actions { border-top: 1px solid var(--rule); margin-top: 64px; }
 /* Editor */
 #loading, #sent { padding-block: 80px; }
 .editor-heading { min-height: 109px; gap: 22px; }
-.editor-heading h1 { margin-right: auto; font-size: clamp(26px, 3vw, 33px); }
+.editor-heading h1 { font-size: clamp(26px, 3vw, 33px); }
+.editor-heading a { margin-right: auto; font-size: 13px; color: var(--gold); padding: 6px 0; }
 #save-status, .stats { font: 11px/1.7 var(--mono); color: var(--muted); }
 .quiet { font-size: 13px; border: 0; background: transparent; color: var(--copy); padding: 6px 0; }
 #article-form { display: grid; grid-template-columns: minmax(0,1fr) 295px; gap: clamp(20px, 3vw, 44px); }
@@ -361,6 +362,7 @@ nav.story-actions { border-top: 1px solid var(--rule); margin-top: 64px; }
   .story header { margin: 18px 0 32px; }
   .prose, #editor .ql-editor { font-size: 16px; }
   .editor-heading { flex-wrap: wrap; gap: 4px; min-height: 0; padding-block: 24px; }
+  .editor-heading h1 { flex-basis: 100%; }
   #save-status { order: 1; flex-basis: 100%; }
   .paper textarea, #editor .ql-editor, .stats { padding-inline: 17px; }
   #editor .ql-editor { min-height: 265px; }

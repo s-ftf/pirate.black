@@ -54,50 +54,16 @@
   #site-menu { right: anchor(--site-menu-toggle right, clamp(12px, 3vw, 40px)); }
 }
 
-#site-menu :is(a, summary) {
+#site-menu a {
   display: flex;
   align-items: center;
   min-height: 44px;
   padding: 6px 0;
 }
 
-#site-menu :is(a, summary):hover { color: #f2de98; }
+#site-menu > a { font-weight: 500; }
+#site-menu a:hover { color: #f2de98; }
 #site-menu :focus-visible { outline-offset: 2px; }
-
-/* Each main link sits beside its disclosure, above the full-width list. */
-.menu-row { display: grid; }
-.menu-row > * { grid-area: 1 / 1; }
-.menu-row > a { place-self: start; z-index: 1; font-weight: 500; }
-.menu-row summary {
-  margin-left: auto;
-  width: fit-content;
-  gap: 12px;
-  color: #b4b7ad;
-  font: 11px var(--mono);
-}
-.menu-row summary::after {
-  content: "";
-  width: 7px;
-  height: 7px;
-  margin: -4px 3px 0 0;
-  border: solid #d8bc6a;
-  border-width: 0 1.5px 1.5px 0;
-  transform: rotate(45deg);
-}
-.menu-row [open] summary::after { transform: rotate(225deg); margin-top: 4px; }
-
-.menu-pages {
-  max-height: min(36dvh, 340px);
-  overflow: auto;
-  scrollbar-width: thin;
-  scrollbar-color: #82744d #101111;
-  padding: 3px 14px;
-  background: #101111;
-  border-radius: 4px;
-  color: #d1d3cb;
-  font-size: 13px;
-  overflow-wrap: anywhere;
-}
 
 .menu-links {
   display: grid;

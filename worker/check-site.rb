@@ -30,13 +30,20 @@ abort "Missing shared footer" unless footer && footer.include?('class="discord-l
 resources = footer[%r{<nav [^>]*id="resources">.*?</nav>}m].scan(/href="([^"]+)"/).flatten
 abort "Expected Blog below Pirate Documents" unless resources.first(2) == ["#{base}/documents/", "#{base}/blog/"]
 menu = home[%r{<div id="site-menu" popover>.*?</nav>}m]
-abort "Missing site menu" unless menu
+abort "Expected a flat site menu" unless menu && !menu.include?("<details")
 destinations = menu.scan(/href="([^"]+)"/).flatten
-missing = footer.scan(/href="([^"]+)"/).flatten - destinations
+pages = %w[/ /documents/ /blog/ /varrr.html /blog/write.html /documents/manage/]
+abort "Unexpected menu pages" unless destinations.grep(%r{\A/}) == pages.map { |path| base + path }
+community, motto = footer.split("<footer", 2)
+missing = community.scan(/href="([^"]+)"/).flatten - destinations
 abort "Menu missing footer links: #{missing.join(', ')}" unless missing.empty?
+abort "Footer motto in menu" if destinations.include?(motto[/href="([^"]+)"/, 1])
+discord = community[/class="discord-link" href="([^"]+)"/, 1]
+abort "Missing Discord feedback link" unless menu.match?(/<a href="#{Regexp.escape(discord)}"[^>]*>Improve this site</)
+editor = File.read("_site/blog/write.html")[%r{<div id="compose".*?<form}m]
+abort "Missing editor writing guide" unless editor&.match?(%r{href="#{base}/blog/contributing\.html"[^>]*>Writing guide<})
 Dir.glob("_site/**/*.html").each do |path|
   url = base + path.delete_prefix("_site").delete_suffix("index.html")
-  abort "Menu missing #{url}" unless destinations.include?(url)
   abort "Missing menu on #{url}" unless File.read(path).include?('popovertarget="site-menu"')
 end
 %w[blog/index.html blog/write.html documents/index.html documents/manage/index.html].each do |file|
