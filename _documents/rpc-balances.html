@@ -1,0 +1,29 @@
+---
+layout: document
+title: "Read balances and unspent notes"
+author: "Pirate Documents"
+description: "Compare z_getbalance, z_getbalances, z_gettotalbalance and z_listunspent to tell confirmed funds from unconfirmed or watch-only notes."
+tags: ["RPC","Balances","Transactions"]
+---
+<p>A shielded payment can create several notes. A balance reports an amount, while a list of notes shows the individual outputs behind it. Check that the node has synced and finished any wallet rescan before reconciling them.</p>
+<h2>z_getbalance</h2>
+<p>Supply a wallet address and optionally a minimum confirmation count. The default is one confirmation. The result is an amount in ARRR for that address. A large total received over time can coexist with a small current balance after spending.</p>
+<h2>z_getbalances</h2>
+<p>Use <code>pirate-cli z_getbalances</code> for one row per address. Pirate 6.0.14 takes an optional <code>includeWatchonly</code> boolean followed by an optional address filter. Older pages list a minimum confirmation argument here, which can cause a parameter error.</p>
+<div class="article-table"><table>
+<thead><tr><th scope="col">Field</th><th scope="col">How to read it</th></tr></thead>
+<tbody>
+<tr><td>balance and notes</td><td>Confirmed amount and number of unspent notes</td></tr>
+<tr><td>unconfirmed and unconfirmednotes</td><td>Pending amount and number of pending notes</td></tr>
+<tr><td>spendable</td><td>Whether the wallet holds the spending key for that address</td></tr>
+</tbody>
+</table></div>
+<h2>z_gettotalbalance</h2>
+<p>Use <code>pirate-cli z_gettotalbalance 5 false</code> to request wallet totals with a five-confirmation filter and watch-only entries excluded. Read the <code>private</code>, <code>transparent</code> and <code>total</code> fields. Set your own confirmation threshold based on your service’s settlement policy.</p>
+<p>An incoming viewing key can reveal a receipt while missing a later spend. Including these records can overstate the amount available.</p>
+<h2>z_listunspent</h2>
+<p>The optional arguments are minimum and maximum confirmations, whether to include watch-only records and a list of addresses. Use <code>pirate-cli z_listunspent 0 0</code> to inspect only unconfirmed notes. They may be unavailable to spend.</p>
+<p>Use the transaction ID together with the output position and pool to distinguish multiple notes in one transaction. Keep these private wallet reports out of tickets and public logs.</p>
+<h2>Version and sources</h2>
+<p>Check the arguments in your node with <code>pirate-cli help z_getbalance</code>. This reference uses the Pirate 6.0.14 <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/wallet/rpcwallet.cpp" rel="noopener noreferrer">wallet methods</a>.</p>
+<p>Adapted from <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/docs/rpc/z_getbalance.md" rel="noopener noreferrer">z_getbalance</a>, <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/docs/rpc/z_getbalances.md" rel="noopener noreferrer">z_getbalances</a>, <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/docs/rpc/z_gettotalbalance.md" rel="noopener noreferrer">z_gettotalbalance</a>, <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/docs/rpc/z_listunspent.md" rel="noopener noreferrer">z_listunspent</a>, <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/docs/rpc/index.md" rel="noopener noreferrer">RPC overview</a> in Pirate Chain Docs. Copyright (c) 2021 Pirate ARRR. <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/LICENSE" rel="noopener noreferrer">MIT license</a>.</p>

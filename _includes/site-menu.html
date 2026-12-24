@@ -1,0 +1,61 @@
+<button class="site-menu-toggle" type="button" popovertarget="site-menu" aria-label="Site menu">
+  <svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+    <path d="M2 6h22M2 13h22M2 20h22"/>
+    <path d="M5 5l16 16M5 21L21 5"/>
+  </svg>
+</button>
+<div id="site-menu" popover>
+  <div class="menu-row">
+    <a href="{{ '/' | relative_url }}">Home</a>
+    <details name="site-pages">
+      <summary>Sections</summary>
+      <div class="menu-pages">
+        <a href="{{ '/#about' | relative_url }}">About Pirate Chain</a>
+        <a href="{{ '/#network' | relative_url }}">Network</a>
+        <a href="{{ '/#stashi' | relative_url }}">Download Stashi</a>
+        <a href="{{ '/#wallets' | relative_url }}">Wallets</a>
+        <a href="{{ '/#exchanges' | relative_url }}">Exchanges</a>
+        <a href="{{ '/#mining' | relative_url }}">Mining</a>
+        <a href="{{ '/#projects' | relative_url }}">Projects</a>
+        <a href="{{ '/#publications' | relative_url }}">Pirate publication</a>
+        <a href="{{ '/#community' | relative_url }}">Community</a>
+      </div>
+    </details>
+  </div>
+  {% assign menu_docs = site.documents | where: 'collection', 'documents' | sort_natural: 'title' %}
+  <div class="menu-row">
+    <a href="{{ '/documents/' | relative_url }}">Pirate Documents</a>
+    <details name="site-pages">
+      <summary>{{ menu_docs.size }} documents</summary>
+      <div class="menu-pages">
+        {% for doc in menu_docs %}
+        <a href="{{ doc.url | relative_url }}">{{ doc.title | escape }}</a>
+        {% endfor %}
+      </div>
+    </details>
+  </div>
+  <div class="menu-row">
+    <a href="{{ '/blog/' | relative_url }}">Blog</a>
+    <details name="site-pages">
+      <summary>{{ site.posts.size }} articles</summary>
+      <div class="menu-pages">
+        {% for post in site.posts %}
+        <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+        {% endfor %}
+      </div>
+    </details>
+  </div>
+  <div class="menu-row"><a href="{{ '/varrr.html' | relative_url }}">vARRR</a></div>
+  <div class="menu-links">
+    <a href="{{ '/blog/write.html' | relative_url }}">Write an article</a>
+    <a href="{{ '/blog/contributing.html' | relative_url }}">Writing guide</a>
+    <a href="{{ '/documents/manage/' | relative_url }}">Manage wiki</a>
+    <a href="{{ '/feed.xml' | relative_url }}">Atom feed</a>
+  </div>
+  <div class="menu-links">
+    {% for resource in site.data.resources %}
+    <a href="{{ resource[1].url | escape }}" target="_blank" rel="noopener noreferrer">{{ resource[1].title | escape }}<span class="external-link-icon" aria-hidden="true"></span></a>
+    {% endfor %}
+  </div>
+</div>
+<script type="module" src="{{ '/assets/js/site-menu.js' | relative_url }}"></script>

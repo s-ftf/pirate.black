@@ -1,0 +1,38 @@
+title: Pirate Chain Community Blog
+description: Stories, guides and project updates from the Pirate Chain community.
+url: https://s-ftf.github.io
+baseurl: /pirate.black
+repository: s-ftf/pirate.black
+lang: en
+timezone: UTC
+permalink: /blog/:year-:month-:day-:slug/
+collections:
+  documents:
+    output: true
+    permalink: /documents/:name/
+plugins:
+  - jekyll-feed
+# Only public settings belong here. See worker/README.md before deployment.
+submission_url: https://pirate-black-blog.sftf-echo.workers.dev/api/submit
+turnstile_site_key: "0x4AAAAAAHAOnX9IV4NFSM-4"
+exclude:
+  - README.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - API_EXAMPLES.json
+  - worker
+  - vendor
+  - node_modules
+  - scripts
+  - tests
+  - tmp
+  - dist
+  - build
+  - coverage
+  - screenshots
+  - docs
+  - test-results
+  - playwright-report
+  - AGENTS.md
+  - venv

@@ -1,0 +1,27 @@
+---
+layout: document
+title: "Trace received, sent and spent amounts for one address"
+author: "Pirate Documents"
+description: "Distinguish z_listreceivedbyaddress, zs_listreceivedbyaddress, zs_listsentbyaddress and zs_listspentbyaddress when reconciling a payment."
+tags: ["RPC","Transactions","Addresses"]
+---
+<p>A received note, a spent input and a payment sent to another address describe different parts of a transaction. A wallet can also receive its own change. Choose the report that answers the question you have.</p>
+<h2>z_listreceivedbyaddress</h2>
+<p>Takes a wallet address and an optional minimum confirmation count, which defaults to one. Use it for a list of receipts and their transaction IDs, amounts and any readable memos. Historical receipts include money that might already have been spent.</p>
+<h2>zs_listreceivedbyaddress</h2>
+<p>Lists decrypted outputs received by the selected address. Match the transaction ID and output against your records. Check the change flag before treating an output as a new deposit. Incoming payments do not establish the sender’s identity.</p>
+<h2>zs_listsentbyaddress</h2>
+<p>Reports outgoing outputs sent to the selected address that the wallet can identify. For a payment dispute, compare the destination and amount to the intended payment and check its confirmation status.</p>
+<h2>zs_listspentbyaddress</h2>
+<p>Lists the inputs spent from the selected address. A single input can cover both a payment and change, so using its full value as the amount paid can overstate a withdrawal.</p>
+<h2>Filter the detailed reports</h2>
+<p>The three <code>zs_</code> methods take the address first, followed by an optional minimum confirmation count, filter type, filter value and result count. The documented minimum defaults to zero. Supply the filter type and value together.</p>
+<ul>
+<li>Choose type <code>1</code> with a number of days for recent activity.</li>
+<li>Choose type <code>2</code> with a confirmation limit or type <code>3</code> with a minimum block height.</li>
+<li>Type <code>0</code> applies no extra filter. A count can cap the report size.</li>
+</ul>
+<p>The detailed reports depend on the wallet’s available keys. If a result is empty, check the scan height and key coverage before concluding that a payment is missing.</p>
+<h2>Version and sources</h2>
+<p>Check the arguments in your node with <code>pirate-cli help z_listreceivedbyaddress</code>. This reference uses the Pirate 6.0.14 <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/wallet/rpcwallet.cpp" rel="noopener noreferrer">wallet methods</a> and <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/wallet/rpcpiratewallet.cpp" rel="noopener noreferrer">wallet reports</a>.</p>
+<p>Adapted from <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/docs/rpc/z_listreceivedbyaddress.md" rel="noopener noreferrer">z_listreceivedbyaddress</a>, <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/docs/rpc/zs_listreceivedbyaddress.md" rel="noopener noreferrer">zs_listreceivedbyaddress</a>, <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/docs/rpc/zs_listsentbyaddress.md" rel="noopener noreferrer">zs_listsentbyaddress</a>, <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/docs/rpc/zs_listspentbyaddress.md" rel="noopener noreferrer">zs_listspentbyaddress</a> in Pirate Chain Docs. Copyright (c) 2021 Pirate ARRR. <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/LICENSE" rel="noopener noreferrer">MIT license</a>.</p>

@@ -1,0 +1,19 @@
+---
+layout: document
+title: "Identify a SevenSeas or PirateOcean backup"
+author: "Pirate Documents"
+description: "Recognize older Pirate full-node wallets and preserve the right data before planning a move to a current release."
+tags: ["Legacy wallets","SevenSeas","PirateOcean","Troubleshooting","Migration"]
+---
+<p>SevenSeas and PirateOcean were early desktop wallets. <a href="https://piratechain.com/blog/how-to-migrate-from-seven-seas-to-pirate-ocean-wallet/" rel="noopener noreferrer">Pirate Chain’s migration announcement</a> describes an earlier transition between them. The <a href="https://github.com/PirateNetwork/PirateOcean" rel="noopener noreferrer">PirateOcean repository</a> is now archived. Leave the old one-click installers and update scripts in the archive.</p>
+<h2>Locate the original node</h2>
+<p><a href="https://github.com/PirateNetwork/SevenSeas" rel="noopener noreferrer">SevenSeas</a> could connect to an existing Pirate daemon or start its own. Look for the computer, user account and data directory that ran that node. An application shortcut alone cannot restore the wallet.</p>
+<ol>
+<li>If the application is still running, close it normally and allow the full node to finish shutting down.</li>
+<li>Preserve the old data directory and any <code>wallet.dat</code> backups on separate private storage. Keep each dated copy distinct. Keep the original password and any separately recorded keys secure.</li>
+<li>Record which program and version created the backup and any custom data directory. Avoid opening the only copy with another release or overwriting a working wallet.</li>
+</ol>
+<h2>Choose the right recovery path</h2>
+<p>A full-node <code>wallet.dat</code> needs a full-node recovery plan. The <a href="https://github.com/PirateNetwork/pirate-wallet-lite-recovery" rel="noopener noreferrer">Lite and Skull Island utility</a> supports different file formats. Renaming a file cannot convert it.</p>
+<p>Read the <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/doc/wallet-backup.md" rel="noopener noreferrer">full-node backup guide</a> and check the <a href="https://github.com/PirateNetwork/pirate/releases" rel="noopener noreferrer">current Pirate full-node releases</a> for compatibility with your old version. If the upgrade path is unclear, ask the maintainers about that version and file type before proceeding. Withhold wallet files, private keys and passwords. After any supported restore, compare known addresses and payments once the scan has finished.</p>
+<p>The <a href="https://github.com/PirateNetwork/docs" rel="noopener noreferrer">early PirateNetwork documentation</a> is useful for identifying old setups. Treat its installation and reset procedures as historical.</p>

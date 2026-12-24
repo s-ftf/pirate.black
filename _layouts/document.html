@@ -1,0 +1,55 @@
+---
+layout: blog
+---
+{% assign slug = page.name | remove: '.html' %}
+{% assign editor = '/blog/write.html' | relative_url | append: '?type=document&edit=' | append: slug %}
+{% assign group = site.data.wiki.collections | where: 'slug', page.wiki_group | first %}
+{% assign wallet = site.data.wiki.wallets | where: 'slug', page.wiki_wallet | first %}
+<div class="wiki-reader">
+  {% include wiki-nav.html %}
+  <article class="story document" data-revision="{{ page.revision }}" data-post="{{ slug | escape }}"
+    {% if wallet %}data-wallet="{{ wallet.slug }}"{% else %}data-collection="{{ group.slug }}"{% endif %}>
+    <div class="story-actions">
+      <nav class="wiki-crumbs" aria-label="Document location">
+        <a href="{{ wiki_home }}">Pirate Documents</a>
+        {% if wallet %}
+          <a href="{{ wiki_home }}#{{ wallet.slug }}">{{ wallet.title | escape }}</a>
+        {% else %}
+          {% if group.parent %}
+          {% assign parent = site.data.wiki.collections | where: 'slug', group.parent | first %}
+          <a href="{{ wiki_home }}#collection/{{ parent.slug }}">{{ parent.title | escape }}</a>
+          {% endif %}
+          <a href="{{ wiki_home }}#collection/{{ group.slug }}">{{ group.title | escape }}</a>
+        {% endif %}
+      </nav>
+      <a class="action outline" href="{{ editor | escape }}">Edit document</a>
+    </div>
+    <header>
+      <div class="byline">{% include byline.html entry=page %}</div>
+      <h1>{{ page.title | escape }}</h1>
+      <p class="summary">{{ page.description | escape }}</p>
+      <div class="topics">{% for tag in page.tags %}<a href="{{ wiki_home }}?tag={{ tag | url_encode }}">{{ tag | escape }}</a>{% endfor %}</div>
+    </header>
+    {% include story.html %}
+    {% if wallet %}
+    <nav class="wallet-series" aria-label="{{ wallet.title | escape }} guides">
+      <strong>{{ wallet.title | escape }}</strong>
+      {% assign subjects = 'installation,usage,troubleshooting' | split: ',' %}
+      {% for topic in subjects %}
+        {% assign guide_id = wallet.slug | append: '-' | append: topic %}
+        {% if guide_id == slug %}<span aria-current="page">{{ topic | capitalize }}</span>
+        {% else %}<a href="{{ wiki_home }}{{ guide_id }}/">{{ topic | capitalize }}</a>{% endif %}
+      {% endfor %}
+    </nav>
+    {% endif %}
+    <nav class="story-actions" aria-label="Document actions">
+      {% if wallet %}
+      <a href="{{ wiki_home }}#{{ wallet.slug }}">← Wallet guides</a>
+      {% else %}
+      <a href="{{ wiki_home }}#collection/{{ group.slug }}">← {{ group.title | escape }}</a>
+      <a class="quiet" href="{{ editor | escape }}&amp;action=delete">Propose deletion</a>
+      {% endif %}
+    </nav>
+  </article>
+</div>
+<script type="module" src="{{ '/assets/js/documents.js' | relative_url }}"></script>

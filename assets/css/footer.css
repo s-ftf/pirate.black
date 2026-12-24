@@ -1,0 +1,262 @@
+/* Community links sit above the sticky MareLiberum footer in base.css. */
+#community {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  padding: 132px 0 160px;
+  background: var(--surface);
+}
+
+#community::before {
+  transform: scaleX(-1);
+}
+
+#community > .wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 1120px;
+}
+
+.discord-row {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 48px;
+}
+
+.discord-link {
+  display: flex;
+  max-width: 100%;
+}
+
+.discord-link img {
+  width: 200px;
+  max-width: 100%;
+  height: auto;
+}
+
+#community .social-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 64px;
+  margin: 0 auto;
+}
+
+.social-links-column,
+.social-x {
+  min-width: 0;
+}
+
+.x-post {
+  position: relative;
+  margin: 0;
+  padding: 18px 20px;
+  max-width: 520px;
+  border: 1px solid #343834;
+  border-radius: 0;
+  background: linear-gradient(145deg, #151817, #0e1010 75%);
+  box-shadow: 8px 16px 28px rgb(0 0 0 / .28), inset 0 1px 0 rgb(216 188 106 / .05);
+  transform: rotate(-1deg);
+  transition: border-color .2s;
+}
+
+.x-post:is(:hover, :focus-within) {
+  border-color: #d8bc6a;
+}
+
+.x-post-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+
+.x-post-profile {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.x-post-avatar {
+  display: block;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.x-post-account {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #929990;
+}
+
+.x-post-account strong {
+  color: #eeeee8;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.x-post-account:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.x-post-brand {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  opacity: .8;
+}
+
+.x-post-brand img {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.x-post:hover .x-post-brand {
+  opacity: 1;
+}
+
+.x-post .x-post-text:not([hidden]) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  margin-left: 48px;
+  color: #d1d3cb;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: normal;
+}
+
+.x-post-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 12px 0 0 48px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.x-post-footer time {
+  color: #8e968c;
+}
+
+.x-post-footer a {
+  color: #d8bc6a;
+  white-space: nowrap;
+}
+
+.x-post-footer a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.x-post-footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#resources {
+  background: var(--surface);
+}
+
+.resource-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  width: 100%;
+}
+
+.resource-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+#resources .resource-group > a {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 32px;
+  width: fit-content;
+  font-weight: 400;
+}
+
+#resources .resource-group img {
+  display: block;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+#resources .resource-github {
+  color: #ecece8;
+}
+
+#resources .resource-github:hover {
+  color: #d8bc6a;
+}
+
+#resources .resource-explorer,
+#resources .resource-varrr {
+  color: #d8bc6a;
+}
+
+#resources .resource-explorer:hover {
+  color: #f2de98;
+}
+
+#resources .resource-varrr img {
+  width: 28px;
+  height: 28px;
+  margin-left: -3px;
+  margin-right: -3px;
+}
+
+@media (max-width: 780px) {
+  .x-post {
+    transform: rotate(-.6deg);
+  }
+
+  #community {
+    padding-top: 100px;
+  }
+
+  #community .social-row {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    max-width: 520px;
+  }
+
+  #resources .resource-links {
+    justify-items: center;
+  }
+}
+
+@media (max-width: 600px) {
+  #resources .resource-links {
+    gap: 16px;
+  }
+
+  #resources .resource-group > a {
+    gap: 8px;
+  }
+}

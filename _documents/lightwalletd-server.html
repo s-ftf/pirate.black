@@ -1,0 +1,21 @@
+---
+layout: document
+title: "Set up a lightwalletd server"
+author: "Pirate Documents"
+description: "Connect a synchronized full node to a light wallet service, prepare indexes and verify the client endpoint."
+tags: ["Reference","Node operators","Installation","lightwalletd"]
+---
+<p><code>lightwalletd</code> serves compact blockchain data to light clients and forwards signed transactions to a full node. Running a server is an operator task. Wallet users connecting to an existing service can follow the <a href="https://piratenetwork.github.io/Stashi-Wallet/" rel="noopener noreferrer">Stashi user guide</a>.</p>
+<h2>Prepare the full node</h2>
+<ol>
+<li>Start with a synchronized <code>pirated</code> node. Protect its configuration and keep RPC access on loopback where both services share a host. Use a dedicated service account and avoid storing spending keys on a public-facing server.</li>
+<li>Compare the required features and indexes with the <a href="https://docs.piratechain.com/docs/guides/lite_daemon/" rel="noopener noreferrer">official operator guide</a>. It lists <code>txindex</code>, <code>addressindex</code>, <code>timestampindex</code> and <code>spentindex</code> and describes the obsolete <code>insightexplorer</code> setting.</li>
+<li>Plan maintenance if enabling indexes on an existing chain. The guide calls for a one-time reindex. Wait for indexing and sync to complete before accepting client traffic.</li>
+</ol>
+<h2>Build the matching service</h2>
+<p>Check the <a href="https://github.com/PirateNetwork/lightwalletd" rel="noopener noreferrer">PirateNetwork lightwalletd repository</a> and its <code>go.mod</code> for the required Go version. Follow <a href="https://go.dev/doc/install" rel="noopener noreferrer">Go’s installation guide</a> and verify <code>go version</code>. From a reviewed source revision, the project documents <code>make build</code> at the repository root. Confirm the resulting binary with <code>lightwalletd --help</code>.</p>
+<h2>Protect the public endpoint</h2>
+<p>Use a valid TLS certificate for the hostname clients will connect to. The service can handle TLS itself or sit behind a gRPC-capable TLS reverse proxy. In the latter case, restrict the upstream listener to loopback on the proxy host. Keep administrative HTTP endpoints, full-node RPC and private certificate keys inaccessible to clients.</p>
+<h2>Confirm operation</h2>
+<p>Check that the service reads the intended configuration, has a writable compact-block cache and reaches the expected block height. Test the public hostname and certificate with a separate client. Monitor sync lag, disk space and certificate renewal. If clients fail to sync, inspect the full-node index status and gRPC forwarding before resetting any wallet.</p>
+<p>Adapted from <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/docs/guides/lite_daemon.md" rel="noopener noreferrer">Lite daemon</a> in Pirate Chain Docs. Copyright (c) 2021 Pirate ARRR. <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/LICENSE" rel="noopener noreferrer">MIT license</a>.</p>

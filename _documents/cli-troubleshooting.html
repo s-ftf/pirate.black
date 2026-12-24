@@ -1,0 +1,24 @@
+---
+layout: document
+title: "Diagnose Pirate Chain node and CLI errors"
+author: "Pirate Documents"
+description: "Separate connection, authentication, sync and wallet problems with local checks that preserve existing node data."
+tags: ["Wallets","CLI / Node","Troubleshooting"]
+---
+<p>Start with the exact error. A client that cannot reach <strong>pirated</strong> needs different checks from a running node that has no peers. Run these commands from the extracted package. In Windows PowerShell use <code>.\pirate-cli.exe</code> in place of <code>./pirate-cli</code>.</p>
+<h2>Couldn’t connect to server</h2>
+<ol>
+<li>Check the terminal where you started <strong>pirated</strong>. If startup stopped, read its first error before starting it again.</li>
+<li>Use the client from the same <a href="https://github.com/PirateNetwork/pirate/releases/latest" rel="noopener noreferrer">release</a> under the same operating system account. Check that any custom data directory, configuration file or RPC port matches.</li>
+<li>If the daemon is still loading, <code>./pirate-cli -rpcwait getblockchaininfo</code> waits for a response. Press Ctrl+C in the client terminal to stop waiting. Leave the daemon terminal alone.</li>
+</ol>
+<p>The <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/bitcoin-cli.cpp" rel="noopener noreferrer">client defaults</a> target the local computer. Keep <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/httpserver.cpp#L345-L366" rel="noopener noreferrer">RPC local</a>. Public access cannot fix a local credentials error.</p>
+<h2>Missing credentials or authorization failed</h2>
+<p>Check which configuration file the client is reading. The daemon and client need the same authentication settings. On Linux the usual location is <code>~/.komodo/PIRATE/PIRATE.conf</code>. Avoid posting that file or typing passwords in commands. Other processes can sometimes <a href="https://cwe.mitre.org/data/definitions/214.html" rel="noopener noreferrer">read command arguments</a>.</p>
+<h2>Cannot obtain a lock on the data directory</h2>
+<p>Another full node or Treasure Chest may already have the <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/init.cpp" rel="noopener noreferrer">directory open</a>. Close the other instance normally and wait for shutdown. Do not remove lock files or replace <code>wallet.dat</code>.</p>
+<h2>Connected to the daemon but behind</h2>
+<p>Run <code>./pirate-cli getconnectioncount</code> and <code>./pirate-cli getblockchaininfo</code>. If the peer count stays at zero, check the computer’s connection. With peers present, compare <strong>blocks</strong> and <strong>headers</strong> over time. A high progress estimate alone cannot establish that the node is current. Check <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/rpc/blockchain.cpp#L1852-L1942" rel="noopener noreferrer">synced and the processed height</a>.</p>
+<h2>Wallet commands are unavailable</h2>
+<p>If the node started with <code>-disablewallet</code>, wallet queries are disabled. A <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/rpc/server.cpp" rel="noopener noreferrer">witness cache or startup message</a> can also mean a command is temporarily unavailable. Allow that work to finish.</p>
+<p>For a backup error, check the <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/doc/wallet-backup.md" rel="noopener noreferrer">export directory and filename rules</a>. Use a private writable directory and a new alphanumeric filename. Preserve the original wallet and every working backup.</p>

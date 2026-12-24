@@ -1,0 +1,25 @@
+---
+layout: document
+title: "Check your wallet backup before switching devices"
+author: "Pirate Documents"
+description: "Make sure you can recover every wallet, seed account and imported key before you retire a phone or computer."
+tags: ["Guides","Wallets","Backups","Recovery"]
+---
+<p>Could you recover every address you use if this device stopped working today? Check each wallet separately while you can still open it. Keep the original device and your existing backups intact throughout the move.</p>
+<h2>Inventory each wallet</h2>
+<p>Give each wallet a short private label. On an offline checklist, record the app, seed language, approximate date of first use, any extra accounts and whether you imported keys. Keep secrets separate from this checklist. Never post it to a support channel.</p>
+<h2>Match each item to its backup</h2>
+<ul>
+<li><strong>Seed-derived accounts</strong> — Verify every word and its position in private. In Stashi, open <strong>Settings → Backups → Backup seed phrase</strong>. The <a href="https://github.com/PirateNetwork/Stashi-Wallet/blob/main/docs/user-guide/security-and-backups.md" rel="noopener noreferrer">backup guide</a> explains how to keep the words offline and away from the unlocked device.</li>
+<li><strong>Imported spending keys</strong> — Check <strong>Settings → Keys &amp; addresses</strong> in Stashi. Each independently imported key needs its own backup. A seed only recreates keys derived from it.</li>
+<li><strong>View-only access</strong> — A viewing key can restore monitoring. Confirm that the separate spending key is still protected wherever you keep it.</li>
+<li><strong>Full-node wallet</strong> — Check the date of the last wallet file backup. Follow the <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/doc/wallet-backup.md" rel="noopener noreferrer">full-node backup instructions</a> after generating new addresses. If the file is encrypted, make sure you still have the passphrase.</li>
+<li><strong>Paper wallet</strong> — Check that every recovery field on the <a href="https://github.com/PirateNetwork/piratepaperwallet/blob/v0.4.0/lib/src/pdf.rs#L163-L245" rel="noopener noreferrer">original sheet</a> is legible. A copy of just the receiving address cannot restore spending access.</li>
+</ul>
+<h2>Verify the move</h2>
+<ol>
+<li>Restore using the verified wallet app on a trusted device. Never enter recovery words on a website. Keep offline keys offline if your goal is only to monitor payments.</li>
+<li>Start scanning before the earliest expected transaction. Check <a href="https://github.com/PirateNetwork/Stashi-Wallet/blob/main/docs/user-guide/migration.md" rel="noopener noreferrer">additional seed accounts and imported keys</a> separately.</li>
+<li>Let the scan finish. Compare the expected receiving addresses, confirmed balances and several past payments with the old wallet. A familiar wallet name alone proves very little.</li>
+</ol>
+<p>If anything is missing, pause the move. Keep both devices and all backups until you know which account or key is missing. The <a href="https://github.com/PirateNetwork/Stashi-Wallet/blob/main/docs/user-guide/troubleshooting.md" rel="noopener noreferrer">recovery checks</a> can help you distinguish a missing key from an incomplete scan.</p>

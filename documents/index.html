@@ -1,0 +1,95 @@
+---
+layout: blog
+library: true
+title: Pirate Documents
+description: Wallet manuals, practical guides and technical references for Pirate Chain.
+---
+{% assign guides = site.documents | where: 'collection', 'documents' | sort_natural: 'title' %}
+<section class="library">
+  <header class="library-header">
+    <div>
+      <h1>Pirate Documents</h1>
+      <p>{{ page.description }}</p>
+    </div>
+    <div role="search" id="doc-search" hidden>
+      <input type="search" placeholder="Search all documents" aria-label="Search all documents" autocomplete="off">
+      <select aria-label="Document topic">
+        <option value="">All topics</option>
+        {% assign tags = guides | map: 'tags' | join: ',' | split: ',' | uniq | sort_natural %}
+        {% for tag in tags %}<option>{{ tag | escape }}</option>{% endfor %}
+      </select>
+    </div>
+  </header>
+  {% if site.data.wiki.wallets.size > 0 %}
+  <section class="wallet-guides" id="wallet-guides">
+    <div class="wallet-title">
+      <h2>Wallet guides</h2>
+      <a class="collections-jump" href="#collections">Collections ↓</a>
+    </div>
+    <div class="wallet-grid">
+      {% for wallet in site.data.wiki.wallets %}
+      <div class="wallet-guide" id="{{ wallet.slug }}">
+        <div class="wallet-heading">
+          <img width="38" height="38" src="{{ '/assets/img/' | append: wallet.icon | relative_url }}" alt="">
+          <h3>{{ wallet.title | escape }}</h3>
+        </div>
+        <p>{{ wallet.description | escape }}</p>
+        <div>
+          {% assign subjects = 'installation,usage,troubleshooting' | split: ',' %}
+          {% for subject in subjects %}
+          {% assign filename = wallet.slug | append: '-' | append: subject | append: '.html' %}
+          {% assign guide = guides | where: 'name', filename | first %}
+          <a class="doc-link" href="{{ guide.url | relative_url }}" data-tags="{{ guide.tags | jsonify | escape }}" data-title="{{ guide.title | escape }}" data-description="{{ guide.description | escape }}" data-wallet="{{ wallet.title | escape }}">{{ subject | capitalize }} <span aria-hidden="true">→</span></a>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <div class="wiki-explorer">
+    {% include wiki-nav.html %}
+    <div class="wiki-panes">
+      <section class="wiki-results" hidden>
+        <div class="wiki-toolbar">
+          <h2 role="status"></h2>
+          <button id="reset-search" class="quiet" type="button">Clear filters</button>
+        </div>
+        <div class="doc-list"></div>
+      </section>
+      {% for group in site.data.wiki.collections %}
+      {% assign parent = site.data.wiki.collections | where: 'slug', group.parent | first %}
+      {% assign children = site.data.wiki.collections | where: 'parent', group.slug %}
+      {% assign entries = guides | where: 'wiki_group', group.slug %}
+      <section class="wiki-folder{% if group.slug == site.data.wiki_tree.first.slug %} default-folder{% endif %}" id="collection/{{ group.slug }}" data-collection="{{ group.slug }}" tabindex="-1">
+        {% if group.parent %}
+          <a class="wiki-parent" href="#collection/{{ group.parent }}">← {{ parent.title | escape }}</a>
+        {% endif %}
+        <div class="wiki-toolbar">
+          <h2>{{ group.title | escape }}</h2>
+          <a class="action outline" href="{{ '/blog/write.html' | relative_url }}?type=document&amp;collection={{ group.slug }}" aria-label="New entry in {{ group.title | escape }}"><span aria-hidden="true">＋</span> New entry</a>
+        </div>
+        <p>{{ group.description | escape }}</p>
+        {% for folder in children %}
+          <a class="subfolder" href="#collection/{{ folder.slug }}">
+            <span class="folder-icon" aria-hidden="true"></span>
+            <span>{{ folder.title | escape }}</span>
+            <span class="wiki-count">{{ guides | where: 'wiki_group', folder.slug | size }}</span><span aria-hidden="true">→</span>
+          </a>
+        {% endfor %}
+        <div class="doc-list">
+          {% for guide in entries %}
+          <a class="doc-link" href="{{ guide.url | relative_url }}" data-tags="{{ guide.tags | jsonify | escape }}">
+            <div><h3>{{ guide.title | escape }}</h3><p>{{ guide.description | escape }}</p></div><span aria-hidden="true">→</span>
+          </a>
+          {% else %}
+            {% if children.size == 0 %}<p class="empty-collection">No entries yet. Choose <strong>New entry</strong> to write the first one.</p>{% endif %}
+          {% endfor %}
+        </div>
+      </section>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<script type="module" src="{{ '/assets/js/documents.js' | relative_url }}"></script>

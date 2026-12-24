@@ -1,0 +1,31 @@
+---
+layout: document
+title: "Find and check PIRATE.conf"
+author: "Pirate Documents"
+description: "Locate the full node’s data directory, match the CLI to the right daemon and protect local RPC access."
+tags: ["Reference","Node operators","Configuration"]
+---
+<p>The project’s Linux guide places the first-run configuration at <code>~/.komodo/PIRATE/PIRATE.conf</code>. A custom <code>-datadir</code>, a different service account or another platform can change where you find it. Treat this file as sensitive because it can contain RPC credentials.</p>
+<h2>Check the active data directory</h2>
+<ol>
+<li>Identify the operating-system account and launch settings used by the running node. If you specified a custom directory, preserve that choice across restarts and use it for the CLI as well.</li>
+<li>Back up the active configuration privately before editing it. Keep a separate, verified wallet backup. A configuration file cannot restore wallet funds.</li>
+<li>Compare the settings below with the options from <code>pirated -help</code> for your release. Protect the file so that only authorized local accounts can read it.</li>
+</ol>
+<h2>Understand the local settings</h2>
+<div class="article-table"><table>
+<thead><tr><th scope="col">Setting</th><th scope="col">Purpose</th></tr></thead>
+<tbody>
+<tr><td>server</td><td>Enables the RPC interface used by clients such as pirate-cli.</td></tr>
+<tr><td>rpcuser and rpcpassword</td><td>Identify and authenticate the client. Keep unique private credentials and avoid copying example values.</td></tr>
+<tr><td>rpcbind</td><td>Controls the listening interface. The local example uses 127.0.0.1.</td></tr>
+<tr><td>rpcallowip</td><td>Restricts which source addresses may call the service. The local example limits access to 127.0.0.1.</td></tr>
+<tr><td>rpcport</td><td>The documented Pirate port is 45453. Make sure both client and daemon agree.</td></tr>
+<tr><td>rpcworkqueue</td><td>Controls the queue for pending RPC work. The example uses 256.</td></tr>
+<tr><td>txindex</td><td>Maintains a transaction index. Changing index settings can require a rebuild.</td></tr>
+</tbody>
+</table></div>
+<h2>If the CLI cannot connect</h2>
+<p>Check the data directory, port, daemon readiness and account permissions before changing network settings. Keep the wallet RPC endpoint private. Do not widen the allowed network or publish credentials to solve a local connection error.</p>
+<p>Compare your installed version with the <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/init.cpp" rel="noopener noreferrer">6.0.14 option definitions</a> and <a href="https://github.com/PirateNetwork/pirate/releases" rel="noopener noreferrer">current node releases</a>.</p>
+<p>Adapted from <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/docs/configuration/index.md" rel="noopener noreferrer">Initial configuration</a> in Pirate Chain Docs. Copyright (c) 2021 Pirate ARRR. <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/LICENSE" rel="noopener noreferrer">MIT license</a>.</p>

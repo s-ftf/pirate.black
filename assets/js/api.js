@@ -3,7 +3,7 @@
  * response validation, and formatting of API values. No UI rendering here.
  */
 
-import { CONFIG } from './config.js?v=2';
+import { CONFIG } from './config.js?v=3';
 
 // Value formatting and response validation.
 export function formatZat(value, decimals = 2) {
@@ -312,10 +312,6 @@ async function loadRSSItems(feed, options) {
   const data = await requestJSON(`${CONFIG.feedService}?rss_url=${encodeURIComponent(feed)}`, options);
   if (data?.status !== 'ok' || !Array.isArray(data.items)) throw new Error('Invalid RSS feed');
   return data.items;
-}
-
-export function loadPublications() {
-  return loadRSSItems(CONFIG.publicationFeed);
 }
 
 export async function loadLatestXPost() {

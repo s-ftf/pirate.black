@@ -1,0 +1,24 @@
+---
+layout: document
+title: "Set up offline recovery for Lite and Skull Island"
+author: "Pirate Documents"
+description: "Prepare a private Windows, Linux or macOS computer to read a supported backup when the original app no longer starts."
+tags: ["Legacy wallets","Pirate Wallet Lite","Skull Island","Installation","Recovery"]
+---
+<p>The <a href="https://github.com/PirateNetwork/pirate-wallet-lite-recovery" rel="noopener noreferrer">Pirate Wallet Lite Recovery utility</a> reads existing backups on a desktop computer. If you already have your phrase and all separate keys, you can go directly to <a href="https://github.com/PirateNetwork/Stashi-Wallet/blob/main/docs/user-guide/migration.md" rel="noopener noreferrer">Stashi’s import guide</a>. For a new wallet, use a supported application.</p>
+<h2>Check the backup first</h2>
+<ul>
+<li>Desktop Lite usually stores <code>arrr-light-wallet.dat</code>. Skull Island uses <code>arrr-wallet.dat</code> and may also have <code>zero_wallet.json</code>.</li>
+<li>Keep the original and one independent backup. Work on a separate copy in a local folder outside any cloud sync service. For a full-node <code>wallet.dat</code>, consult the <a href="https://github.com/PirateNetwork/pirate" rel="noopener noreferrer">Pirate full-node project</a> instead.</li>
+</ul>
+<h2>Prepare the computer while online</h2>
+<ol>
+<li>Use a private computer you control. Check <a href="https://github.com/PirateNetwork/pirate-wallet-lite-recovery/releases" rel="noopener noreferrer">PirateNetwork’s release notes</a> for supported systems, processor types and release status. Check the complete tag against the project’s README, including any suffix indicating an automated build.</li>
+<li>Choose the matching archive for Windows, Linux or macOS. Read the release verification instructions, check its signature and checksum, and stop on any mismatch or if you cannot establish its origin.</li>
+<li>Extract the archive and read the included README and SECURITY files. Install and verify <a href="https://piratenetwork.github.io/Stashi-Wallet/" rel="noopener noreferrer">Stashi</a> separately if you need it.</li>
+</ol>
+<h2>Keep the recovery offline</h2>
+<p>Disconnect from the network. Stop screen sharing, recording, terminal logging and clipboard sync. Use the project’s instructions for your platform and supply only the working copy. Never upload a wallet file to a recovery site.</p>
+<p>The utility can show secrets in clear text on screen. Keep them offline and private. Never redirect the output into a log. Closing the terminal may leave records on the computer.</p>
+<h2>Check what was recovered</h2>
+<p>A partial result, a seed-only file or a viewing key may leave spending keys missing. Keep every backup. Restore into Stashi on a trusted device and allow it to scan the chain before checking the accounts against your records. The recovery tool itself does not need a network connection.</p>

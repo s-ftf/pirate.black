@@ -1,0 +1,236 @@
+---
+layout: blog
+title: Article editor
+editor: true
+permalink: /blog/write.html
+---
+<section id="workspace" data-site="{{ site.url }}{{ site.baseurl }}" data-base="{{ site.baseurl }}"
+  data-endpoint="{{ site.submission_url }}" data-key="{{ site.turnstile_site_key }}" data-repo="{{ site.repository }}">
+  <noscript>Enable JavaScript to use the article editor.</noscript>
+  <p id="loading" role="status">Opening editor…</p>
+  <div id="compose" hidden>
+    <div class="editor-heading">
+      <h1>New article</h1>
+      <span id="save-status" role="status"></span>
+      <button class="quiet" id="reset" type="button">Discard draft</button>
+    </div>
+    <form id="article-form" autocomplete="off">
+      <div class="paper">
+        <textarea id="headline" rows="1" aria-label="Article title" maxlength="140" placeholder="Article title" required></textarea>
+        <textarea id="summary" rows="2" aria-label="Summary" maxlength="300" placeholder="A short summary for readers…" required></textarea>
+        <div id="toolbar" aria-label="Text formatting">
+          <span class="ql-formats">
+            <button type="button" class="ql-header" value="2" title="Heading"></button>
+            <button type="button" class="ql-header" value="3" title="Subheading"></button>
+            <button type="button" class="ql-header" value="4" title="Heading level 4"></button>
+            <button type="button" class="ql-header" value="5" title="Heading level 5"></button>
+            <button type="button" class="ql-header" value="6" title="Heading level 6"></button>
+          </span>
+          <span class="ql-formats">
+            <button type="button" class="ql-bold" title="Bold"></button>
+            <button type="button" class="ql-italic" title="Italic"></button>
+            <button type="button" class="ql-underline" title="Underline"></button>
+            <button type="button" class="ql-strike" title="Strikethrough"></button>
+            <button type="button" class="ql-code" title="Inline code"></button>
+          </span>
+          <span class="ql-formats">
+            <button type="button" class="ql-script" value="super" title="Superscript"></button>
+            <button type="button" class="ql-script" value="sub" title="Subscript"></button>
+            <button type="button" class="ql-blockquote" title="Quote"></button>
+            <button type="button" class="ql-list" value="ordered" title="Numbered list"></button>
+            <button type="button" class="ql-list" value="bullet" title="Bullet list"></button>
+          </span>
+          <span class="ql-formats">
+            <button type="button" class="ql-link" title="Link"></button>
+            <button type="button" class="ql-document" title="Link to a document">
+              <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+                <path d="M3 2h9l5 5v11H3zM12 2v5h5M6 10h8M6 14h6"></path>
+              </svg>
+            </button>
+            <button type="button" class="ql-image" title="Insert image"></button>
+            <button type="button" class="ql-youtube" title="Insert YouTube link">
+              <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="2" y="4" width="16" height="12" rx="2"></rect>
+                <path d="M8 7v6l5-3z" fill="currentColor" stroke="none"></path>
+              </svg>
+            </button>
+            <button type="button" class="ql-table" title="Insert table">
+              <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="2" y="3" width="16" height="14" rx="1.5"></rect>
+                <path d="M2 8h16M2 12.5h16M10 8v9"></path>
+              </svg>
+            </button>
+          </span>
+          <span class="ql-formats">
+            <button type="button" class="ql-divider" title="Insert divider">―</button>
+            <button type="button" class="ql-clean" title="Clear formatting"></button>
+          </span>
+          <span class="ql-formats">
+            <button type="button" title="Undo" id="undo">↶</button>
+            <button type="button" title="Redo" id="redo">↷</button>
+          </span>
+        </div>
+        <div id="editor"></div>
+        <div class="stats"><span id="word-count"></span><span id="image-count"></span></div>
+      </div>
+      <aside class="details">
+        <label id="collection-field" hidden>Collection
+          <select id="collection" disabled>
+            <option value="">Choose a collection</option>
+            {% for root in site.data.wiki.collections %}
+            {% unless root.parent %}
+            <option value="{{ root.slug | escape }}">{{ root.title | escape }}</option>
+            {% assign children = site.data.wiki.collections | where: 'parent', root.slug %}
+            {% for child in children %}
+            <option value="{{ child.slug | escape }}">{{ root.title | escape }} › {{ child.title | escape }}</option>
+            {% endfor %}
+            {% endunless %}
+            {% endfor %}
+          </select>
+        </label>
+        <label id="wallet-field" hidden>Wallet guide
+          <select id="wallet-title" disabled>
+            {% for wallet in site.data.wiki.wallets %}
+            <option value="{{ wallet.slug | escape }}">{{ wallet.title | escape }}</option>
+            {% endfor %}
+          </select>
+          <small>This guide stays with its wallet. Maintainers can manage wallets in Pirate Documents.</small>
+        </label>
+        <label>Author<input id="author" placeholder="Your GitHub username" readonly></label>
+        <label>Topics <span class="hint">Optional</span>
+          <input id="tags" placeholder="Community, Guides" maxlength="4098">
+          <small>Up to 50, separated by commas</small>
+        </label>
+        <div>
+          Cover image <span class="hint">Optional</span>
+          <button id="cover" class="image-button" type="button">
+            <img alt="" hidden>
+            <span>＋ Add cover</span>
+          </button>
+          <small>JPEG, PNG or WebP up to 10 MB</small>
+        </div>
+        <button class="action" type="submit">Review &amp; submit →</button>
+        <p>Your draft stays in this browser. Sign in with GitHub at review to propose a public change.</p>
+      </aside>
+    </form>
+    <p class="notice" id="form-error" role="alert"></p>
+  </div>
+
+  <div id="review" hidden>
+    <article class="story">
+      <header>
+        <div class="byline"><time></time><span id="review-collection" hidden></span><span class="author"></span></div>
+        <h1></h1>
+        <p class="summary"></p>
+        <div class="topics"></div>
+      </header>
+      <img class="cover" alt="" hidden>
+      <div class="prose"></div>
+    </article>
+    <section class="submit-panel" aria-labelledby="submit-heading">
+      <div>
+        <h2 id="submit-heading">Ready for review?</h2>
+        <p>Sign in to open a public pull request under your GitHub account. Anyone can contribute. A maintainer reviews and merges each change.</p>
+        <p>GitHub grants this app write access to public repositories (<code>public_repo</code>). Submitting creates or reuses your public fork and publishes your proposal there, including any images. <a href="{{ '/blog/contributing.html' | relative_url }}">How it works</a></p>
+        <label id="deletion" hidden><input type="checkbox" id="confirm-delete"> I want to propose removing this document from the library.</label>
+        <div id="account">
+          <button id="sign-in" class="action outline" type="button" disabled>Sign in with GitHub</button>
+          <span class="github-person" hidden><img width="28" height="28" alt="" referrerpolicy="no-referrer"><strong></strong></span>
+          <button id="sign-out" class="quiet" type="button" hidden>Sign out</button>
+        </div>
+        <details id="proof-panel" hidden>
+          <summary>Sign this revision with GPG (optional)</summary>
+          <p>Use a key listed on your GitHub account. Download the exact source from the submission service and sign it on your computer. Keep your private key and passphrase on your device.</p>
+          <button class="action outline" id="download-source" type="button">Download source to sign</button>
+          <pre>gpg --armor --detach-sign pirate-source.txt</pre>
+          <label>Detached signature (.asc)<input type="file" id="signature" accept=".asc"></label>
+          <small>After a change or a new UTC publication date, download and sign the new source.</small>
+        </details>
+      </div>
+      <div>
+        <div id="verification"></div>
+        <button class="action" id="submit" type="button" disabled>Open pull request</button>
+        <button type="button" class="quiet" id="back">Continue editing</button>
+      </div>
+      <p class="notice" id="submit-status" role="status"></p>
+    </section>
+  </div>
+  <section id="sent" class="story" hidden>
+    <h1>Submitted for review</h1>
+    <p>Save the link to follow the discussion. A maintainer will review the changes before they appear on the site.</p>
+    <a class="action" target="_blank" rel="noopener noreferrer"></a>
+    <p id="logout-status" role="status"></p>
+  </section>
+</section>
+
+<dialog id="link-dialog" aria-labelledby="link-label">
+  <form id="link-form">
+    <h2 id="link-label">Link to a document</h2>
+    <label>Pirate Documents
+      <select id="document-link" required>
+        <option value="">Choose a guide</option>
+        {% assign documents = site.documents | where: 'collection', 'documents' | sort_natural: 'title' %}
+        {% for guide in documents %}<option value="../documents/{{ guide.name | remove: '.html' | escape }}/">{{ guide.title | escape }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Link text<input id="link-label-text" placeholder="Use the document title" maxlength="300"></label>
+    <div class="dialog-actions">
+      <button type="button" id="cancel-link" class="quiet">Cancel</button>
+      <button type="submit" class="action">Insert link</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="photo-dialog" aria-labelledby="photo-label">
+  <form id="photo-form">
+    <h2 id="photo-label">Add image</h2>
+    <input aria-label="Image file" type="file" accept="image/jpeg,image/png,image/webp" id="file">
+    <small>JPEG, PNG or WebP up to 10 MB. Images are resized and converted to WebP in your browser.</small>
+    <img alt="" hidden>
+    <label>Image description
+      <input id="alt" placeholder="Describe the image for screen readers" maxlength="240" required>
+    </label>
+    <label>Caption <span class="hint">Optional</span>
+      <input id="caption" placeholder="Shown under the image" maxlength="1000">
+    </label>
+    <label>Image link <span class="hint">Optional</span>
+      <input id="photo-link" type="url" placeholder="https://" maxlength="2048">
+    </label>
+    <p class="notice" role="alert"></p>
+    <div class="dialog-actions">
+      <button class="quiet" type="button" id="remove-photo">Remove</button>
+      <button class="quiet" type="button" id="cancel-photo">Cancel</button>
+      <button class="action" type="submit">Save image</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="block-dialog" aria-labelledby="block-label">
+  <form id="block-form">
+    <h2 id="block-label"></h2>
+    <div id="table-options">
+      <label><input id="header-row" type="checkbox"> First row contains column headings</label>
+      <div class="grid-actions">
+        <button type="button" class="quiet" id="add-row">Add row</button>
+        <button type="button" class="quiet" id="remove-row">Remove last row</button>
+        <button type="button" class="quiet" id="add-column">Add column</button>
+        <button type="button" class="quiet" id="remove-column">Remove last column</button>
+      </div>
+      <div class="grid-scroll"><table id="cell-grid" aria-label="Edit table cells"></table></div>
+    </div>
+    <div id="video-options">
+      <label>YouTube link or video ID
+        <input id="youtube-id" placeholder="https://www.youtube.com/watch?v=…" maxlength="2048">
+      </label>
+      <label>Video title
+        <input id="youtube-title" maxlength="300" placeholder="Text shown to readers">
+      </label>
+      <p>Readers can open the video on YouTube. The blog loads no external player.</p>
+    </div>
+    <p class="notice" role="alert"></p>
+    <div class="dialog-actions">
+      <button class="quiet" type="button" id="remove-block">Remove</button>
+      <button class="quiet" type="button" id="cancel-block">Cancel</button>
+      <button class="action" type="submit">Save</button>
+    </div>
+  </form>
+</dialog>
+<script type="module" src="{{ '/assets/js/editor.js' | relative_url }}"></script>

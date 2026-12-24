@@ -1,0 +1,30 @@
+---
+layout: document
+title: "Install the Treasure Chest desktop wallet"
+author: "Pirate Documents"
+description: "Download the signed graphical wallet, set up or restore a wallet, and check when your full node is ready."
+tags: ["Wallets","Treasure Chest","Installation"]
+image: "/assets/img/documents/treasure-chest-installation/80bf555549ef4e3450941eb3.webp"
+image_alt: "Pirate Chain Treasure Chest wallet artwork"
+---
+<p>Treasure Chest stores blockchain data on your computer and checks it locally. The <a href="https://piratechain.com/wallets/" rel="noopener noreferrer">official wallets page</a> recommends a 64-bit system with at least 4 GB of RAM. Leave space for the blockchain to grow. The <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/qt/intro.cpp#L138-L158" rel="noopener noreferrer">setup screen</a> estimates how much room the data directory needs.</p>
+<h2>Download the graphical wallet</h2>
+<ol>
+<li>Open the <a href="https://github.com/PirateNetwork/pirate/releases/latest" rel="noopener noreferrer">latest Pirate Chain release</a> and find the file beginning with <code>pirate-qt-</code>. The similarly named <code>pirate-cli-</code> package contains terminal tools.</li>
+<li>Choose the Windows x86_64 ZIP, a macOS disk image for Apple silicon or Intel, or a Linux ZIP or Debian package for x86_64 or AArch64.</li>
+<li>Use the <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/README.md#signed-releases" rel="noopener noreferrer">signed release instructions</a> to check the file’s hash and signature against the same release. If either check fails, stop.</li>
+<li>Extract the ZIP before launching the <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/README.md#L299-L316" rel="noopener noreferrer">graphical application</a>, or open the disk image or package with your system installer. If you already run a command-line node on the same data directory, shut it down cleanly first.</li>
+</ol>
+<h2>Create or recover a wallet</h2>
+<p>If you expected to see an existing wallet but are asked to create one, pause. Check the data directory and your backups before continuing.</p>
+<ul>
+<li><strong>Starting fresh</strong> — Select <strong>Create a new Wallet</strong> in <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/qt/forms/newwallet.ui" rel="noopener noreferrer">Wallet Setup</a>. Write the 24 words in the order shown, keep them offline and check them before selecting <strong>Done</strong>.</li>
+<li><strong>Restoring</strong> — Select <strong>Restore wallet from seed</strong>. Choose the original phrase language, enter the words privately and select <strong>Restore</strong>. The <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/qt/splashscreen.cpp#L333-L391" rel="noopener noreferrer">restore screen</a> accepts supported 12-, 18- and 24-word phrases.</li>
+</ul>
+<h2>Protect your backup</h2>
+<p>Keep independent backups of any imported spending keys. A seed can recreate only the keys derived from it. The <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/doc/wallet-backup.md" rel="noopener noreferrer">wallet backup guide</a> describes how to protect the wallet file and refresh backups as the wallet changes.</p>
+<p>For local protection, use <strong>Settings → Encrypt Wallet</strong> and keep the passphrase safe. Read the <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/qt/askpassphrasedialog.cpp#L113-L140" rel="noopener noreferrer">encryption warning</a> first. A copy made before encryption remains unencrypted.</p>
+<h2>Check the first sync</h2>
+<p>Leave Treasure Chest running. Hover over the sync indicator to see progress. Wait for <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/qt/pirateoceangui.cpp#L1030-L1174" rel="noopener noreferrer">Up to date</a> before relying on the displayed balance.</p>
+<p>This earlier Pirate Chain walkthrough shows the desktop interface. Use the current download and address options above where the screens differ.</p>
+<p class="article-video"><a href="https://www.youtube.com/watch?v=qNV_uC2BHyg" rel="noopener noreferrer">Pirate Chain’s full node guide to Treasure Chest</a></p>

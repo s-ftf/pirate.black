@@ -1,0 +1,27 @@
+---
+layout: document
+title: "Move from Skull Island on Android to Stashi"
+author: "Pirate Documents"
+description: "Preserve a working Android wallet, identify its backup files and restore its accounts on a supported device."
+tags: ["Legacy wallets","Skull Island","Migration","Usage"]
+---
+<p>Skull Island is the older Android light wallet. <a href="https://piratechain.com/blog/hello-stashi-the-new-unified-harness-with-lightspeed-supernova-sync/" rel="noopener noreferrer">Pirate Chain recommends Stashi</a> for ongoing use. Keep the old phone, app and backups until you have verified every expected account.</p>
+<h2>If you have the 24 words</h2>
+<ol>
+<li>Set up a verified copy of Stashi using its <a href="https://piratenetwork.github.io/Stashi-Wallet/" rel="noopener noreferrer">official guide</a>. You can use a second trusted device to leave the old installation untouched.</li>
+<li>In Stashi choose <strong>Get started → Import existing wallet</strong>. Select the correct language, enter the words in order and set a local passphrase. Never share the words with a support contact.</li>
+<li>Set the scan start before your first payment. Keep Stashi open until the historical scan finishes, then compare the balance and activity with the old records.</li>
+<li>Check the <a href="https://github.com/PirateNetwork/Stashi-Wallet/blob/main/docs/user-guide/migration.md" rel="noopener noreferrer">migration guide</a> for any higher accounts or keys you imported separately. Each of those keys needs its own backup.</li>
+</ol>
+<h2>If all you have is a backup</h2>
+<p>Look on your own computer or backup drive for both filenames. Preserve every original and make separate working copies outside cloud storage.</p>
+<div class="article-table"><table>
+<thead><tr><th scope="col">Filename</th><th scope="col">What the official recovery tool can read</th></tr></thead>
+<tbody>
+<tr><td>zero_wallet.json</td><td>An encrypted seed. A successful restore from this file still leaves separate imported keys unaccounted for.</td></tr>
+<tr><td>arrr-wallet.dat</td><td>The native wallet, which may contain a seed plus separate key records.</td></tr>
+</tbody>
+</table></div>
+<p>Follow the <a href="https://github.com/PirateNetwork/pirate-wallet-lite-recovery#find-and-copy-a-skull-island-backup" rel="noopener noreferrer">Skull Island instructions for the offline desktop utility</a>. Verify recovered addresses against your own records before relying on them.</p>
+<h2>If the files are only on the phone</h2>
+<p>Android keeps wallet data in the app’s private storage. An empty Downloads folder is normal. Do not clear app storage, uninstall the app, root the phone or reset it. Check the <a href="https://github.com/PirateNetwork/pirate-wallet-lite-recovery#export-skull-island-files-from-android" rel="noopener noreferrer">official Android backup notes</a> for compatibility. If no supported export is available, preserve the phone and ask for help without sending any files, words or passwords.</p>

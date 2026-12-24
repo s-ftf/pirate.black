@@ -249,7 +249,22 @@ summary::-webkit-details-marker {
   color: #f2de98;
 }
 
-/* Both pages scroll over the same footer, which reserves its height in the flow. */
+.hero::before,
+#network::before,
+.swaps-section::before,
+#community::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle at 3px 3px, #66695f 1.3125px, transparent 1.5px);
+  background-size: 19px 19px;
+  opacity: .8;
+  -webkit-mask-image: linear-gradient(to left, rgb(0 0 0 / .165), rgb(0 0 0 / .6) 23%, rgb(0 0 0 / .06) 50%, rgb(0 0 0 / .015) 77%, transparent 100%);
+  mask-image: linear-gradient(to left, rgb(0 0 0 / .165), rgb(0 0 0 / .6) 23%, rgb(0 0 0 / .06) 50%, rgb(0 0 0 / .015) 77%, transparent 100%);
+}
+
+/* Page content scrolls over the sticky footer, which reserves its height in the flow. */
 #main {
   position: relative;
   z-index: 1;

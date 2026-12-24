@@ -1,0 +1,29 @@
+---
+layout: document
+title: "Install and start a Pirate Chain node"
+author: "Pirate Documents"
+description: "Get the signed command-line package, start pirated locally and check that pirate-cli can talk to it."
+tags: ["Wallets","CLI / Node","Installation"]
+---
+<p>The command-line package includes two programs you will use together. <strong>pirated</strong> runs the full node. <strong>pirate-cli</strong> sends commands to that running node through its local remote procedure call (RPC) interface.</p>
+<h2>Choose a package</h2>
+<ol>
+<li>Find the latest <a href="https://github.com/PirateNetwork/pirate/releases/latest" rel="noopener noreferrer">signed release</a> and select the ZIP beginning with <code>pirate-cli-</code>. Choose x86_64 for Windows, Linux or Intel Mac, AArch64 for ARM64 Linux, or ARM macOS for Apple silicon.</li>
+<li>Download the matching signatures archive. Follow the <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/README.md#signed-releases" rel="noopener noreferrer">verification instructions</a> for the hash and signature of your ZIP. Stop on a failed check.</li>
+<li>Extract the archive to a folder you control. Open a terminal there. Use one release for both <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/README.md#L299-L316" rel="noopener noreferrer">programs</a>.</li>
+</ol>
+<h2>Decide whether to load a wallet</h2>
+<p>On a new installation the daemon can create a wallet. If you only need to verify blocks and query network status, choose the node-only command below. It disables wallet functions for this run. To use an existing wallet, confirm the <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/util.cpp#L669-L698" rel="noopener noreferrer">data directory</a> and make a <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/doc/wallet-backup.md" rel="noopener noreferrer">backup</a> first.</p>
+<p>Close Treasure Chest or an earlier daemon using that directory and wait for it to exit. A full node needs room for growing blockchain data.</p>
+<h2>Start one instance</h2>
+<p>Choose one command for your platform. Keep this terminal open.</p>
+<ul>
+<li><strong>Linux or macOS, node only</strong> — <code>./pirated -disablewallet</code></li>
+<li><strong>Linux or macOS, with wallet</strong> — <code>./pirated</code></li>
+<li><strong>Windows PowerShell, node only</strong> — <code>.\pirated.exe -disablewallet</code></li>
+<li><strong>Windows PowerShell, with wallet</strong> — <code>.\pirated.exe</code></li>
+</ul>
+<p>Leave the <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/httpserver.cpp#L345-L366" rel="noopener noreferrer">local RPC defaults</a> in place. Opening RPC access to another machine is unnecessary for these steps.</p>
+<h2>Test the connection</h2>
+<p>Open a second terminal in the extracted folder. On Linux or macOS run <code>./pirate-cli getblockchaininfo</code>. On Windows run <code>.\pirate-cli.exe getblockchaininfo</code>. Startup can take time. A reply containing <strong>blocks</strong> and <strong>headers</strong> means the client reached the daemon. Check <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/rpc/blockchain.cpp#L1852-L1942" rel="noopener noreferrer">sync status</a> before using a wallet balance.</p>
+<p>To end a session, run <code>./pirate-cli stop</code> or <code>.\pirate-cli.exe stop</code> and wait for the first terminal to return to its prompt. See the <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/init.cpp" rel="noopener noreferrer">daemon options</a> and <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/rpc/server.cpp" rel="noopener noreferrer">RPC commands</a> for details.</p>

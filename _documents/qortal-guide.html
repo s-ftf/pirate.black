@@ -1,0 +1,23 @@
+---
+layout: document
+title: "Use the ARRR wallet in Qortal"
+author: "Pirate Documents"
+description: "Open Q-Wallets, check the ARRR lightwallet connection and identify which shielded address format the wallet accepts."
+tags: ["Third-party wallets","Qortal","ARRR"]
+---
+<p><a href="https://github.com/Qortal/Q-Wallets" rel="noopener noreferrer">Q-Wallets</a> is Qortal’s multi-coin wallet application. Its supported assets include Pirate Chain. Open the ARRR wallet when checking a Pirate Chain balance. Your QORT account address belongs to a different network.</p>
+<h2>Installation</h2>
+<ol>
+<li>Start with <a href="https://qortal.org/" rel="noopener noreferrer">Qortal</a> or the <a href="https://github.com/Qortal/Qortal-Hub/releases" rel="noopener noreferrer">Qortal Hub desktop releases</a>. Use the package for your operating system and follow its setup instructions.</li>
+<li>Open the Qortal account you used before, or create one for a fresh setup. Save the encrypted account backup and keep its password separately. Read <a href="https://wiki.qortal.org/doku.php?id=account_recovery_backup_file" rel="noopener noreferrer">Qortal’s recovery instructions</a> before relying on a new account.</li>
+<li>Open Q-Wallets through Qortal and select <strong>Pirate Chain (ARRR)</strong>. Wait for the ARRR wallet to connect and finish its own scan. Check the account identity before comparing any balances.</li>
+</ol>
+<h2>Usage</h2>
+<p>Use the ARRR receiving view to display the shielded address or its QR code. Check the complete address after copying it. Use the transaction list for that coin to review entries, dates and fees.</p>
+<p>The <a href="https://github.com/Qortal/Q-Wallets/blob/aa300bb7169e154d113d38d1eb2d4c66391da2cb/src/utils/addressValidation.ts" rel="noopener noreferrer">Q-Wallets address check in the reviewed version</a> accepts Sapling addresses beginning with <code>zs1</code>. This check covers the address format only. If a recipient provides an Ironwood address, confirm support in your release before proceeding. Never edit the prefix to make an address pass validation.</p>
+<h2>Troubleshooting</h2>
+<ul>
+<li><strong>Qortal loads but ARRR keeps syncing.</strong> Check the ARRR status and use the retry control. Its <a href="https://github.com/Qortal/Q-Wallets/blob/aa300bb7169e154d113d38d1eb2d4c66391da2cb/src/pages/arrr/index.tsx" rel="noopener noreferrer">wallet screen</a> has a separate lightwallet server selector. Record the current setting before making changes and use only a server you trust.</li>
+<li><strong>Balances changed after switching accounts.</strong> Confirm the Qortal account and compare the ARRR receiving address with your earlier private records. A new Qortal account has a different wallet.</li>
+<li><strong>The account will not open on a new device.</strong> Preserve the original installation and the encrypted backup. Follow the Qortal recovery steps with the password for that backup. Never post a backup file, password or seed phrase in a public chat.</li>
+</ul>

@@ -1,0 +1,111 @@
+/* The same four stages, viewed from each blockchain. */
+.swap-diagram [role="group"], .diagram-status { display: none; }
+@media screen {
+  .article-table.swap-diagram {
+    --outcome: #9dd8bb;
+    --gap: clamp(5px, 1.4vw, 12px);
+    margin: 30px 0;
+    padding: clamp(8px, 2vw, 18px);
+    border-radius: 10px;
+    border: 1px solid #363b35;
+    background: #141615;
+    overflow: visible;
+  }
+  .swap-diagram[data-outcome="refund"] { --outcome: #efb498; }
+  .swap-diagram[data-outcome="claim"] [data-phase="refund"],
+  .swap-diagram[data-outcome="refund"] [data-phase="claim"] { display: none; }
+  .swap-diagram [role="group"] {
+    display: flex;
+    gap: 4px;
+    width: max-content;
+    max-width: 100%;
+    margin: 6px auto 12px;
+    padding: 4px;
+    border: 1px solid var(--rule);
+    background: var(--bg);
+    border-radius: 8px;
+  }
+  .swap-diagram button {
+    padding: 8px clamp(10px, 2vw, 24px);
+    background: transparent;
+    color: var(--copy);
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 550;
+  }
+  .swap-diagram button:hover { color: var(--gold); }
+  .swap-diagram button[aria-pressed="true"] { color: var(--bg); background: var(--sailboat-gold); }
+  .swap-diagram table {
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: var(--gap);
+    line-height: 1.5;
+  }
+  .swap-diagram :is(th,td) { min-width: 0; vertical-align: middle; border: none; }
+  .swap-diagram th {
+    font-weight: 600;
+    background: none;
+    padding: 5px;
+    text-align: center;
+    color: var(--ink);
+  }
+  .swap-diagram th:first-child { width: 30px; font-size: 0; }
+  .swap-diagram th + th::before {
+    content: "";
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    margin-right: 9px;
+    vertical-align: middle;
+    background: url("../img/pirate-favicon.svg") center / contain no-repeat;
+  }
+  .swap-diagram th:last-child::before {
+    content: "Ł";
+    color: #101b30;
+    border-radius: 50%;
+    font: italic 700 17px/22px var(--sans);
+    background: #a8c4f4;
+  }
+  .swap-diagram tbody tr:nth-child(even) { background: none; }
+  .swap-diagram td:first-child { position: relative; padding: 0; font-size: 0; }
+  .swap-diagram td:first-child::before {
+    content: attr(data-step);
+    position: relative;
+    z-index: 1;
+    display: block;
+    background: #252922;
+    border: 1px solid #545548;
+    border-radius: 50%;
+    text-align: center;
+    color: var(--ink);
+    font: 14px/28px var(--mono);
+  }
+  .swap-diagram [data-phase="fund"] td:first-child::after,
+  .swap-diagram [data-step="3"]::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    height: calc(100% + var(--gap));
+    border-left: 1px solid #545548;
+  }
+  .swap-diagram td + td {
+    padding: clamp(10px, 2vw, 17px);
+    background: #1c1f1d;
+    border-radius: 6px;
+    color: #afb3aa;
+    border-left: 2px solid transparent;
+  }
+  .swap-diagram td.swap-action { background: #242824; color: var(--ink); border-left-color: var(--outcome); }
+  .swap-diagram [data-phase="fund"] .swap-action { border-left-color: var(--gold); }
+  .swap-diagram [data-step="4"] ~ td { color: var(--outcome); }
+  .swap-diagram .diagram-status { display: block; position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+}
+@media screen and (max-width: 520px) {
+  .swap-diagram th + th::before { display: block; margin: 0 auto 6px; }
+  .swap-diagram table, .swap-diagram button { font-size: 13px; }
+  .swap-diagram th:first-child { width: 22px; }
+  .swap-diagram td:first-child::before { font-size: 12px; line-height: 20px; }
+  .swap-diagram td + td { padding: 10px 7px; }
+}

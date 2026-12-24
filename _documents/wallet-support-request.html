@@ -1,0 +1,24 @@
+---
+layout: document
+title: "Ask for wallet help without exposing private data"
+author: "Pirate Documents"
+description: "Write a useful first support message, remove sensitive details and collect a short diagnostic log only if needed."
+tags: ["Guides","Wallets","Privacy","Troubleshooting"]
+---
+<p>Start from the <a href="https://piratechain.com/community/" rel="noopener noreferrer">Pirate Chain community page</a> and follow its support link. If you use a third-party wallet, contact the developer listed for that wallet. Ignore unsolicited private messages offering to fix or validate your wallet.</p>
+<h2>Describe what happened</h2>
+<p>Fill in these details locally. A few precise sentences often give support enough information to suggest the next check.</p>
+<ul>
+<li>Wallet name and version, operating system and installation type, such as Android from Google Play or a Linux AppImage.</li>
+<li>The action you took, what you expected and what appeared instead. Include the exact error after removing private details.</li>
+<li>When the problem started, your time zone and any recent update, restore or connection change.</li>
+<li>For sync issues, the current and target block heights, whether they change over time, and the network mode. Leave out server addresses and credentials.</li>
+</ul>
+<h2>Example first message</h2>
+<blockquote>Stashi on Android stays on Preparing sync after an update. I installed it from Google Play. The block height has stayed the same for 20 minutes with Auto node selection. I checked the clock and free storage, then restarted once. Which network setting should I check next?</blockquote>
+<p>Add your actual software versions and approximate time. Check the <a href="https://github.com/PirateNetwork/Stashi-Wallet/blob/main/docs/user-guide/troubleshooting.md" rel="noopener noreferrer">Stashi troubleshooting checklist</a> for details specific to the problem.</p>
+<h2>Keep private material out of the report</h2>
+<p>Never send a recovery phrase, spending key, passphrase, wallet file or paper wallet PDF. A <a href="https://github.com/PirateNetwork/Stashi-Wallet/blob/main/docs/user-guide/security-and-backups.md" rel="noopener noreferrer">viewing key</a> can reveal payment history. Leave it out along with QR codes, balances, addresses and transaction IDs in a public report. Prefer a typed error over a screenshot of your wallet.</p>
+<p>If a Stashi maintainer needs a log, open <strong>Settings → Advanced → Debug logging</strong>. Read the warning, turn logging on and reproduce the problem once if it is safe. Save a local copy and turn logging off. Avoid repeating a payment to reproduce an error. Review the <a href="https://github.com/PirateNetwork/Stashi-Wallet/blob/main/docs/user-guide/settings-and-verification.md" rel="noopener noreferrer">logging instructions</a> and remove personal details and secrets before sharing any excerpt.</p>
+<h2>If someone asks for remote access</h2>
+<p>End the exchange and return to the official channel yourself. Pirate Chain’s <a href="https://piratechain.com/blog/pirate-chain-news-november-2024-key-insights/" rel="noopener noreferrer">Discord scam warning</a> and the <a href="https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams" rel="noopener noreferrer">FTC’s support scam guide</a> explain why an unexpected offer of help deserves caution.</p>

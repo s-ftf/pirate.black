@@ -1,0 +1,28 @@
+---
+layout: document
+title: "Track an asynchronous wallet operation"
+author: "Pirate Documents"
+description: "Use z_listoperationids and z_getoperationstatus to follow a request. Learn when z_getoperationresult clears its record."
+tags: ["RPC","Transactions","Troubleshooting"]
+---
+<p>Some wallet methods return an operation ID while the node works on the transaction. Record this ID with the original request. The eventual transaction ID is a separate value used to check settlement.</p>
+<h2>z_listoperationids</h2>
+<p>Lists operation IDs the node still knows about. An optional status argument limits the results. For example, <code>pirate-cli z_listoperationids executing</code> lists work in progress.</p>
+<h2>z_getoperationstatus</h2>
+<p>Query one ID or an array of IDs. Omitting the argument checks the known queue. Reading status leaves the record available for another check.</p>
+<div class="article-table"><table>
+<thead><tr><th scope="col">State</th><th scope="col">Next step</th></tr></thead>
+<tbody>
+<tr><td>queued</td><td>Allow the node to pick up the request.</td></tr>
+<tr><td>executing</td><td>Wait for completion and avoid duplicate submissions.</td></tr>
+<tr><td>success</td><td>Record the result. For a payment, check the transaction ID and confirmations separately.</td></tr>
+<tr><td>failed</td><td>Record and investigate the error before deciding whether to retry.</td></tr>
+</tbody>
+</table></div>
+<h2>z_getoperationresult</h2>
+<p>This method returns finished results and removes those entries from memory. Pass an array of IDs to restrict its scope. Omitting the filter can consume completed results for other clients. Coordinate readers and store outcomes before the queue is cleared.</p>
+<h2>When a request disappears</h2>
+<p>A daemon restart or another client collecting results can leave no matching entry. Check the wallet’s outgoing history against the original destination, value, time and any recorded transaction ID. An empty queue gives no assurance that resubmitting is safe.</p>
+<h2>Version and sources</h2>
+<p>Check the arguments in your node with <code>pirate-cli help z_getoperationstatus</code>. This reference uses the Pirate 6.0.14 <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/wallet/rpcwallet.cpp" rel="noopener noreferrer">wallet methods</a>.</p>
+<p>Adapted from <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/docs/rpc/z_getoperationstatus.md" rel="noopener noreferrer">z_getoperationstatus</a>, <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/docs/rpc/z_listoperationids.md" rel="noopener noreferrer">z_listoperationids</a>, <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/docs/rpc/z_getoperationresult.md" rel="noopener noreferrer">z_getoperationresult</a> in Pirate Chain Docs. Copyright (c) 2021 Pirate ARRR. <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/LICENSE" rel="noopener noreferrer">MIT license</a>.</p>

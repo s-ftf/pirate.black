@@ -1,0 +1,22 @@
+---
+layout: document
+title: "Troubleshoot Paper Wallet output and recovery"
+author: "Pirate Documents"
+description: "Resolve missing PDF files, distinguish receiving and viewing codes, and check an existing backup without overwriting it."
+tags: ["Wallets","Paper Wallet","Troubleshooting"]
+---
+<p>If this concerns a wallet you already used, preserve the original paper and digital files. Running the generator again with its default settings creates a different wallet.</p>
+<h2>I see text in the terminal instead of a PDF</h2>
+<p>The <a href="https://github.com/PirateNetwork/piratepaperwallet/blob/v0.4.0/cli/src/main.rs" rel="noopener noreferrer">default output is JSON</a>. Without an output filename the program can display private information on screen. Keep the terminal private. Never paste this output into a support chat or online converter.</p>
+<p>For a fresh wallet, specify <code>--format pdf</code> and an unused output filename ending in <code>.pdf</code>. If you have already shared a receiving address, keep its matching recovery material. Generating another address does not recover the first one.</p>
+<h2>The PDF is missing or will not open</h2>
+<ol>
+<li>Check the terminal for an error. PDF mode requires an output filename. A relative filename points to the directory where you ran the program.</li>
+<li>Check that the private folder is writable and has free space. Open the file with an offline PDF reader. Avoid uploading it for repair.</li>
+<li>If a page is cut off, compare the print with the <a href="https://github.com/PirateNetwork/piratepaperwallet/blob/v0.4.0/lib/src/pdf.rs#L163-L245" rel="noopener noreferrer">PDF layout</a>. Check the address and all private recovery fields for legibility before relying on the paper.</li>
+</ol>
+<h2>The QR code is rejected</h2>
+<p>Check the heading next to the code. A sender needs the Sapling receiving address. A view-only wallet needs the Sapling viewing key. Neither should receive a spending key. If a sender only accepts Ironwood, this <a href="https://github.com/PirateNetwork/piratepaperwallet/blob/v0.4.0/README.md" rel="noopener noreferrer">Sapling generator</a> cannot create that address type.</p>
+<h2>A restored wallet shows no payment</h2>
+<p>Verify the receiving address with the sender. Check the selected wallet, key and scan start height using the <a href="https://github.com/PirateNetwork/Stashi-Wallet/blob/main/docs/user-guide/troubleshooting.md" rel="noopener noreferrer">Stashi recovery checks</a>. Older releases can use different address derivation settings. Keep the original version, address and printed path available privately when consulting the <a href="https://github.com/PirateNetwork/piratepaperwallet/releases/tag/v0.4.0" rel="noopener noreferrer">compatibility notes</a>.</p>
+<p>Avoid entering seed words as command arguments. <a href="https://cwe.mitre.org/data/definitions/214.html" rel="noopener noreferrer">Other processes may see them</a>. For help, use the <a href="https://piratechain.com/community/" rel="noopener noreferrer">official community channels</a> with only the program version, operating system and a redacted error. Never attach the PDF, a key or recovery words.</p>

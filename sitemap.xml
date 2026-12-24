@@ -1,5 +1,14 @@
+---
+---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://s-ftf.github.io/pirate.black/</loc></url>
-  <url><loc>https://s-ftf.github.io/pirate.black/varrr.html</loc></url>
+  <url><loc>{{ '/' | absolute_url }}</loc></url>
+  <url><loc>{{ '/varrr.html' | absolute_url }}</loc></url>
+  <url><loc>{{ '/blog/' | absolute_url }}</loc></url>
+  <url><loc>{{ '/blog/contributing.html' | absolute_url }}</loc></url>
+  <url><loc>{{ '/documents/' | absolute_url }}</loc></url>
+  {% for doc in site.documents %}{% if doc.collection == "documents" %}<url><loc>{{ doc.url | absolute_url | xml_escape }}</loc></url>
+  {% endif %}{% endfor %}
+  {% for post in site.posts %}<url><loc>{{ post.url | absolute_url | xml_escape }}</loc></url>
+  {% endfor %}
 </urlset>

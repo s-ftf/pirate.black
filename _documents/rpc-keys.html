@@ -1,0 +1,27 @@
+---
+layout: document
+title: "Understand spending keys and viewing keys"
+author: "Pirate Documents"
+description: "Compare z_exportkey and z_exportviewingkey with z_importkey and z_importviewingkey, including rescan settings and privacy implications."
+tags: ["RPC","Keys","Recovery"]
+---
+<p>Before an import, identify the access required. A spending key can authorize transfers. A viewing key can expose private financial history. Protect both and use only a trusted local wallet. Never paste either key into a website, a chat or a command that will retain it in history.</p>
+<h2>z_exportkey and z_importkey</h2>
+<p>The export method takes a wallet address and returns its private spending key when available. The import method accepts a compatible spending key, then optional rescan and start-height arguments. Back up any separately imported key independently of the wallet seed.</p>
+<h2>z_exportviewingkey and z_importviewingkey</h2>
+<p>The export method takes an address and returns the corresponding viewing key. Importing it gives visibility within the key’s scope. Spending requires the appropriate private key. A record based only on incoming visibility can miss outgoing activity and overstate the balance.</p>
+<h2>Rescan choices</h2>
+<p>The 6.0.14 help for both import methods describes these choices. Confirm which key types and pools your build supports before relying on them.</p>
+<div class="article-table"><table>
+<thead><tr><th scope="col">Argument</th><th scope="col">Effect</th></tr></thead>
+<tbody>
+<tr><td>whenkeyisnew</td><td>The default requests a scan for a newly added key.</td></tr>
+<tr><td>yes</td><td>Request a scan even when importing an existing key.</td></tr>
+<tr><td>no</td><td>Skip historical scanning. Earlier transactions may be absent.</td></tr>
+<tr><td>startHeight</td><td>Start the scan at this block. The documented default is zero.</td></tr>
+</tbody>
+</table></div>
+<p>Choose a starting height before the first payment you need to see. Let the scan finish and compare a known receipt and any later spends against your private records. A successful import alone cannot establish completeness.</p>
+<h2>Version and sources</h2>
+<p>Check the arguments in your node with <code>pirate-cli help z_exportkey</code>. This reference uses the Pirate 6.0.14 <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/wallet/rpcdump.cpp" rel="noopener noreferrer">key import and export</a>.</p>
+<p>Adapted from <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/docs/rpc/z_exportkey.md" rel="noopener noreferrer">z_exportkey</a>, <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/docs/rpc/z_importkey.md" rel="noopener noreferrer">z_importkey</a>, <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/docs/rpc/z_exportviewingkey.md" rel="noopener noreferrer">z_exportviewingkey</a>, <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/docs/rpc/z_importviewingkey.md" rel="noopener noreferrer">z_importviewingkey</a> in Pirate Chain Docs. Copyright (c) 2021 Pirate ARRR. <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/LICENSE" rel="noopener noreferrer">MIT license</a>.</p>

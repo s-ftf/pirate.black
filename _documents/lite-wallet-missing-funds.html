@@ -1,0 +1,20 @@
+---
+layout: document
+title: "Check a Lite or Skull Island restore with missing payments"
+author: "Pirate Documents"
+description: "Diagnose an empty balance, a partial recovery or a missing address after a legacy wallet import."
+tags: ["Legacy wallets","Pirate Wallet Lite","Skull Island","Troubleshooting","Recovery"]
+---
+<p>Keep the original wallet, phone and backup files. An incomplete scan, an extra account and a separate spending key can all explain a missing balance. Compare the <a href="https://github.com/PirateNetwork/Stashi-Wallet/blob/main/docs/user-guide/migration.md" rel="noopener noreferrer">migration guide</a> with what you restored before changing anything.</p>
+<h2>No transactions appear</h2>
+<ol>
+<li>Check that you selected the intended wallet. Give the initial historical scan time to finish.</li>
+<li>Compare the scan start height with your earliest known payment. A later start can skip earlier funds. Follow <a href="https://piratenetwork.github.io/Stashi-Wallet/" rel="noopener noreferrer">Stashi’s rescan instructions</a> from a height before the first payment. The <a href="https://github.com/PirateNetwork/pirate-wallet-lite-recovery" rel="noopener noreferrer">recovery guide</a> suggests block 1 if the date is unknown.</li>
+<li>Compare a known payment in <strong>Activity</strong> and the addresses in <strong>Settings → Keys &amp; addresses</strong>. The current Receive screen may have a different key selected.</li>
+</ol>
+<h2>One account is missing</h2>
+<p>The documented recovery scan checks the first seed account and legacy Sapling accounts 1 through 5. For higher accounts, open <strong>Seed accounts</strong>, check the next account number and add the next account or a group of five. Let each scan finish. Generating another receiving address will not extend the account search.</p>
+<h2>A separate address is missing</h2>
+<p>Check your private records for a previously imported spending key. It must be restored separately. A viewing key can show activity without giving spending access. Skull Island’s JSON backup can recover the seed alone.</p>
+<h2>The file is unavailable or rejected</h2>
+<p>Check the filename, application and exact error against the <a href="https://github.com/PirateNetwork/pirate-wallet-lite-recovery" rel="noopener noreferrer">official recovery troubleshooting notes</a>. Preserve any other backup copies separately. The utility cannot recover a missing file or forgotten password. Share only a redacted error and app version if you need help. Never grant remote access or send passwords, keys, recovery words or backups.</p>

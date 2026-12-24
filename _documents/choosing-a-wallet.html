@@ -1,0 +1,31 @@
+---
+layout: document
+title: "Choose a Pirate Chain wallet"
+author: "Pirate Documents"
+description: "Compare the desktop, Android, command-line and offline options by the task you want to do and the data you need to keep."
+tags: ["Guides","Wallets","Getting started"]
+---
+<p>If you want to send and receive ARRR on Android or a computer without storing the full blockchain, start with Stashi. If you want to check the blockchain on your own computer, consider Treasure Chest or the command-line node.</p>
+<h2>Match the wallet to the task</h2>
+<div class="article-table"><table>
+<thead><tr><th scope="col">What you need</th><th scope="col">Start with</th><th scope="col">What it requires</th></tr></thead>
+<tbody>
+<tr><td>Pay on Android or desktop</td><td>Stashi</td><td>A connection to a light server</td></tr>
+<tr><td>Run a full node with a desktop interface</td><td>Treasure Chest</td><td>Disk space for the chain and time to sync</td></tr>
+<tr><td>Check node status or use RPC commands</td><td>CLI / Node</td><td>A running daemon and a terminal</td></tr>
+<tr><td>Generate a Sapling address offline</td><td>Paper Wallet</td><td>A private offline computer and secure storage</td></tr>
+</tbody>
+</table></div>
+<p>The <a href="https://piratechain.com/wallets/" rel="noopener noreferrer">official wallet list</a> separates Pirate Chain projects from third-party apps. Check the supported platforms and the developer before installing.</p>
+<h2>How much do you want to run locally?</h2>
+<ul>
+<li><a href="https://piratenetwork.github.io/Stashi-Wallet/" rel="noopener noreferrer">Stashi</a> scans for your payments using a light server. Its <a href="https://github.com/PirateNetwork/Stashi-Wallet/blob/main/docs/user-guide/network-and-sync.md" rel="noopener noreferrer">network settings</a> let you use automatic server selection or a compatible server you trust. The <a href="https://play.google.com/store/apps/details?id=com.pirate.wallet" rel="noopener noreferrer">Android app</a> is published by Pirate Chain Foundation.</li>
+<li><a href="https://github.com/PirateNetwork/pirate/releases/latest" rel="noopener noreferrer">Treasure Chest and CLI</a> share the same full-node project. Choose the Qt download for a graphical interface or the CLI download for terminal access. Both need time to catch up with the chain. For a node that only checks blocks, the <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/init.cpp" rel="noopener noreferrer">daemon options</a> include a mode that leaves the wallet disabled.</li>
+<li><a href="https://github.com/PirateNetwork/piratepaperwallet/blob/v0.4.0/README.md" rel="noopener noreferrer">Paper Wallet</a> creates addresses and recovery material without a network connection. The generator cannot tell you whether a payment has arrived.</li>
+</ul>
+<h2>Do you need to spend from this device?</h2>
+<p>To monitor incoming payments while keeping the spending key elsewhere, consider <a href="https://github.com/PirateNetwork/Stashi-Wallet/blob/main/docs/user-guide/getting-started.md" rel="noopener noreferrer">view-only setup in Stashi</a>. Someone with the viewing key can see activity within its scope. Keep it private.</p>
+<h2>Already have a wallet?</h2>
+<p>Identify the original app and the kind of backup you have before switching. An imported key may have a different backup from the wallet’s seed. Read the <a href="https://github.com/PirateNetwork/Stashi-Wallet/blob/main/docs/user-guide/migration.md" rel="noopener noreferrer">migration guide</a> and keep the original wallet until you have checked the expected addresses, transactions and balance in the new one.</p>
+<h2>Take the next step</h2>
+<p>Start with the installation guide for <a href="{{ '/documents/stashi-installation/' | relative_url }}" rel="noopener noreferrer">Stashi</a>, <a href="{{ '/documents/treasure-chest-installation/' | relative_url }}" rel="noopener noreferrer">Treasure Chest</a>, <a href="{{ '/documents/cli-installation/' | relative_url }}" rel="noopener noreferrer">CLI / Node</a> or <a href="{{ '/documents/paper-wallet-installation/' | relative_url }}" rel="noopener noreferrer">Paper Wallet</a>. Before switching devices, use the <a href="{{ '/documents/wallet-backup-checklist/' | relative_url }}" rel="noopener noreferrer">backup checklist</a>.</p>

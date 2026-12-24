@@ -1,0 +1,23 @@
+---
+layout: document
+title: "Back up a full-node wallet or export its keys"
+author: "Pirate Documents"
+description: "Choose between backupwallet and z_exportwallet. Identify the correct file for z_importwallet and protect private material."
+tags: ["RPC","Backups","Keys"]
+---
+<p>A live node can create a wallet backup or export keys as readable text. Both files can expose control of funds. Choose your recovery method before creating a file.</p>
+<h2>backupwallet</h2>
+<p>This method makes a copy of the node’s <code>wallet.dat</code> while the daemon runs. For the documented setup, start the daemon with <code>-exportdir</code> pointing to a private directory accessible only to the node operator. The method takes a destination filename and returns a path on the node’s computer.</p>
+<ol>
+<li>Choose a new filename. Keep existing backups intact until you have tested the newer copy.</li>
+<li>Verify the returned path and confirm the file exists. Protect an independent offline copy.</li>
+<li>Test recovery on a separate, controlled setup. Keep the original wallet and live data directory untouched.</li>
+</ol>
+<h2>z_exportwallet</h2>
+<p>Takes a filename under the export directory and writes readable key records. Existing files are protected against overwrite. Treat the export as exposed private material even if the original wallet was encrypted. Keep the directory out of cloud sync, web roots and support bundles.</p>
+<h2>z_importwallet</h2>
+<p>Takes the path to a text export from <code>z_exportwallet</code>. A binary backup from <code>backupwallet</code> needs the <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/doc/wallet-backup.md" rel="noopener noreferrer">full-node wallet restoration procedure</a>. Check the source format before proceeding.</p>
+<p>Back up the destination wallet first. After import, let any scan finish and compare the expected addresses, activity and balances. Keep the source backup because a text key export may omit wallet metadata.</p>
+<h2>Version and sources</h2>
+<p>Check the arguments in your node with <code>pirate-cli help backupwallet</code>. This reference uses the Pirate 6.0.14 <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/wallet/rpcwallet.cpp" rel="noopener noreferrer">wallet methods</a> and <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/wallet/rpcdump.cpp" rel="noopener noreferrer">key import and export</a>.</p>
+<p>Adapted from <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/docs/rpc/backupwallet.md" rel="noopener noreferrer">backupwallet</a>, <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/docs/rpc/z_exportwallet.md" rel="noopener noreferrer">z_exportwallet</a>, <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/docs/rpc/z_importwallet.md" rel="noopener noreferrer">z_importwallet</a> in Pirate Chain Docs. Copyright (c) 2021 Pirate ARRR. <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/LICENSE" rel="noopener noreferrer">MIT license</a>.</p>

@@ -1,0 +1,32 @@
+---
+layout: document
+title: "Verify a wallet download before opening it"
+author: "Pirate Documents"
+description: "Check the release signer and SHA-256 checksum for a downloaded wallet, then interpret the result of Stashi’s built-in verification."
+tags: ["Guides","Wallets","Security","Installation"]
+---
+<p>A checksum tells you whether your file matches a particular copy. A signature lets you check who signed that copy, provided you have confirmed the signer’s key. Check both before opening a manually downloaded wallet.</p>
+<h2>Collect the matching files</h2>
+<p>Start on the <a href="https://piratechain.com/wallets/" rel="noopener noreferrer">official wallets page</a>. Choose the wallet, operating system and processor. Keep the downloaded package in its original form. A checksum for a ZIP file applies to that ZIP, even if the application inside has a similar name.</p>
+<ol>
+<li>Download the signatures for the same version as the package. Extract the signature bundle. Leave the application closed.</li>
+<li>Use the instructions for <a href="https://github.com/PirateNetwork/Stashi-Wallet/blob/main/docs/verify-build.md" rel="noopener noreferrer">Stashi</a>, <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/README.md#signed-releases" rel="noopener noreferrer">Treasure Chest and CLI</a> or <a href="https://github.com/PirateNetwork/piratepaperwallet/blob/v0.4.0/SIGNATURES_README" rel="noopener noreferrer">Paper Wallet</a>. Stashi has its own release key, distinct from the full-node project.</li>
+<li>Check the entire signing key fingerprint through an independent official channel. A matching name or a key included with the download is insufficient on its own.</li>
+</ol>
+<h2>Check a Stashi package</h2>
+<p>Use the <a href="https://github.com/PirateNetwork/Stashi-Wallet/blob/main/docs/user-guide/settings-and-verification.md#verify-the-downloaded-release-files" rel="noopener noreferrer">Stashi verification procedure</a> to import the verified public key and check the signature on the checksum list. With <a href="https://www.gnupg.org/documentation/manuals/gnupg/Operational-GPG-Commands.html" rel="noopener noreferrer">GnuPG</a>, give the detached signature first and its signed file second. For example, with both Windows release files in the current folder, you can also check the installer directly.</p>
+<p><code>gpg --verify Stashi-Wallet-windows-installer.exe.sig Stashi-Wallet-windows-installer.exe</code></p>
+<p>Check that the signature is valid under the expected key. If the key is unknown or the signature fails, stop before running the installer.</p>
+<h2>Compare the checksum</h2>
+<p>Open a terminal in the download folder. Replace <code>PACKAGE</code> with the exact filename, keeping the quotes.</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash" rel="noopener noreferrer">Windows PowerShell</a> — <code>Get-FileHash -Algorithm SHA256 -LiteralPath 'PACKAGE'</code></li>
+<li><a href="https://perldoc.perl.org/shasum" rel="noopener noreferrer">macOS</a> — <code>shasum -a 256 'PACKAGE'</code></li>
+<li><a href="https://manpages.debian.org/stable/coreutils/sha256sum.1.en.html" rel="noopener noreferrer">Linux</a> — <code>sha256sum 'PACKAGE'</code></li>
+</ul>
+<p>Compare every character against the matching filename in the verified checksum list. A mismatch means you should leave the file unopened. Recheck the release, architecture and filename, then obtain a fresh copy from the official source.</p>
+<h2>Check an installed copy of Stashi</h2>
+<p>Open <strong>Settings → About → Verify build</strong> and select <strong>Verify now</strong>. The <a href="https://github.com/PirateNetwork/Stashi-Wallet/blob/main/docs/user-guide/settings-and-verification.md" rel="noopener noreferrer">verification guide</a> explains the possible results.</p>
+<figure><a href="https://github.com/PirateNetwork/Stashi-Wallet/blob/v1.3.3/docs/user-guide/images/verify-build-desktop.png" rel="noopener noreferrer"><img src="{{ '/assets/img/documents/verify-wallet-downloads/7a8b481d56197de6763c7147.webp' | relative_url }}" alt="Stashi’s desktop build verification screen showing a Match result and a Verify now button."></a><figcaption>The version and build details in this official Stashi example are sample data.</figcaption></figure>
+<p><strong>Match</strong> means the checked file agrees with the signed release. For <strong>Check unavailable</strong>, check network access and GitHub permissions. For <strong>Unsupported package</strong>, verify the original download manually. For <strong>Mismatch</strong>, stop using that installation for sensitive work.</p>
+<p>Screenshot © 2026 Pirate Chain Developers, <a href="https://github.com/PirateNetwork/Stashi-Wallet/blob/v1.3.3/LICENSE-MIT" rel="noopener noreferrer">MIT license</a>.</p>

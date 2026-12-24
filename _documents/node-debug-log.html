@@ -1,0 +1,25 @@
+---
+layout: document
+title: "Read a Treasure Chest or pirated debug log"
+author: "Pirate Documents"
+description: "Find debug.log on Windows, macOS or Linux, identify the most recent start and prepare a short private diagnostic excerpt."
+tags: ["Guides","Treasure Chest","CLI / Node","Troubleshooting","Privacy"]
+---
+<p>If a node stops syncing or fails to start, the most useful clue is often the first error from the latest run. These steps cover Treasure Chest and the Pirate full-node daemon. For Stashi, follow the separate <a href="{{ '/documents/wallet-support-request/' | relative_url }}" rel="noopener noreferrer">support guide</a>.</p>
+<h2>Find the active log</h2>
+<p>Use the operating-system account that runs the node. The <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/util.cpp#L644-L699" rel="noopener noreferrer">default data directory</a> depends on your system. Start with these locations for the main network.</p>
+<ul>
+<li><strong>Windows</strong> — Paste <code>%APPDATA%\Komodo\PIRATE</code> into File Explorer’s address bar. Open <code>debug.log</code> in a text editor.</li>
+<li><strong>macOS</strong> — In Finder choose <strong>Go → Go to Folder</strong> and enter <code>~/Library/Application Support/Komodo/PIRATE</code>. Open <code>debug.log</code>.</li>
+<li><strong>Linux</strong> — Open <code>~/.komodo/PIRATE/debug.log</code>. In a terminal, <code>tail -n 60 ~/.komodo/PIRATE/debug.log</code> displays the last 60 lines without changing the file.</li>
+</ul>
+<p>Using <code>-datadir</code>? Look in the <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/util.cpp#L775-L800" rel="noopener noreferrer">directory selected at launch</a>. If the file hasn’t changed since your last start, check the command line or service settings. With <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/init.cpp#L633" rel="noopener noreferrer">-printtoconsole</a>, look at the terminal output or service log.</p>
+<h2>Find the first relevant message</h2>
+<ol>
+<li>Search backwards for <code>Pirate version</code>. Check the version and the nearby <code>Using data directory</code> and <code>Using config file</code> entries against your setup. These <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/init.cpp#L1664-L1684" rel="noopener noreferrer">startup messages</a> help distinguish two different installations.</li>
+<li>Find the time when the problem occurred. Read a few lines on either side of the first warning or error. A later shutdown message may just describe the result.</li>
+<li>For a directory lock or stalled sync, check <a href="{{ '/documents/treasure-chest-troubleshooting/' | relative_url }}" rel="noopener noreferrer">Treasure Chest troubleshooting</a>. For a CLI connection failure, compare the active settings with <a href="{{ '/documents/pirate-conf/' | relative_url }}" rel="noopener noreferrer">PIRATE.conf</a>.</li>
+</ol>
+<h2>Share the minimum</h2>
+<p>Copy the relevant lines into a separate local file. Replace usernames, file paths, network addresses, wallet addresses, transaction IDs, amounts and any credentials with descriptive placeholders. Read the copy again before sending it. Keep the full log, wallet file, RPC cookie and configuration private.</p>
+<p>This updates the topic covered by the <a href="https://github.com/PirateNetwork/docs" rel="noopener noreferrer">early PirateNetwork guides</a> using the <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/util.cpp#L233-L244" rel="noopener noreferrer">Pirate 6.0.14 log implementation</a>.</p>

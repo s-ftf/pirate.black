@@ -1,0 +1,25 @@
+---
+layout: document
+title: "Troubleshoot Stashi sync and payments"
+author: "Pirate Documents"
+description: "Find missing history after a restore, check a stalled scan and investigate a payment without sending twice."
+tags: ["Wallets","Stashi","Troubleshooting"]
+---
+<p>First check the active wallet on <strong>Home</strong>. Each wallet has its own keys and scan progress. Open <strong>Activity</strong>, clear any filters and check the sync status.</p>
+<h2>Stuck on Preparing sync</h2>
+<ol>
+<li>Leave the app open for several minutes after an update, key import or account change. Check the device clock, free space and connection.</li>
+<li>Open <strong>Settings → Privacy and Network → Node</strong>. Select <strong>Auto</strong> so Stashi can switch away from a server that is connected but behind.</li>
+<li>Watch whether the scanned height advances. If it stays still, restart Stashi and follow the <a href="https://github.com/PirateNetwork/Stashi-Wallet/blob/main/docs/user-guide/network-and-sync.md" rel="noopener noreferrer">network checks</a> for your connection method.</li>
+</ol>
+<h2>Missing payments after a restore</h2>
+<p>Wait for <strong>Synced</strong>. Check with the sender that the payment went to an address you control. If the old wallet used more than one account, look under <strong>Settings → Keys &amp; addresses</strong>. Follow the <a href="https://github.com/PirateNetwork/Stashi-Wallet/blob/main/docs/user-guide/migration.md" rel="noopener noreferrer">migration steps</a> for higher accounts and separately imported keys. Restoring a seed only restores the keys derived from it.</p>
+<p>The birthday height is the first block the wallet checks. A later starting point can hide older payments.</p>
+<figure><a href="https://github.com/PirateNetwork/Stashi-Wallet/blob/v1.3.3/docs/user-guide/images/birthday-height-desktop.png" rel="noopener noreferrer"><img src="{{ '/assets/img/documents/stashi-troubleshooting/e094298c71cdb7201c847599.webp' | relative_url }}" alt="Stashi Birthday Height screen with Exact block height and Approximate date options."></a><figcaption>Choose a point before the earliest payment you expect. The figures in this guide image are examples.</figcaption></figure>
+<p>Open <strong>Settings → Advanced → Rescan blockchain</strong> and start before the missing payment. Let the rescan finish. Scanning earlier cannot recover a key that the wallet does not have.</p>
+<h2>The payment failed or expired</h2>
+<p>Check its transaction ID in <strong>Activity</strong> and confirm the status with the recipient. If a payment already confirmed, let the wallet finish syncing. Sending it again can pay twice.</p>
+<p>For <strong>insufficient funds</strong>, compare the amount plus fee with confirmed funds available to the selected key. Under <strong>Additional options → Spend from</strong>, check whether you limited the source to one key. Pending payments may already be using those funds.</p>
+<h2>What to include in a support request</h2>
+<p>Follow the <a href="https://github.com/PirateNetwork/Stashi-Wallet/blob/main/docs/user-guide/troubleshooting.md" rel="noopener noreferrer">Stashi troubleshooting guide</a>. Record the app and operating system versions, exact error, sync height and whether node selection is automatic. Omit keys, recovery words, passphrases and personal details.</p>
+<p>Screenshot © 2026 Pirate Chain Developers, <a href="https://github.com/PirateNetwork/Stashi-Wallet/blob/v1.3.3/LICENSE-MIT" rel="noopener noreferrer">MIT license</a>.</p>

@@ -1,0 +1,23 @@
+---
+layout: document
+title: "Identify and check a ZTH Cipher hardware wallet"
+author: "Pirate Documents"
+description: "Understand how Cipher Bridge, Treasure Chest and the signing device work together, and what to verify before connecting them."
+tags: ["Third-party wallets","Hardware wallets","ZTH Cipher"]
+---
+<p>The Zero Transaction History Alliance describes a USB signing device called the Cipher Wallet. Its <a href="https://zthalliance.com/shop/" rel="noopener noreferrer">published setup and beta test</a> describe a Linux computer running Cipher Bridge and Treasure Chest. That demonstration predates the <a href="https://piratechain.com/blog/pirate-chain-monthly-update-october-2026/" rel="noopener noreferrer">Ironwood upgrade</a>. Confirm the current hardware, firmware and host requirements with ZTH before relying on this setup.</p>
+<h2>Installation</h2>
+<ol>
+<li>Identify the exact device revision and ask ZTH for the matching Cipher Bridge distribution and verification instructions. Confirm support for your computer’s operating system, current Treasure Chest release and intended address type. A planned integration is insufficient evidence of compatibility.</li>
+<li>For a confirmed setup, install the verified companion package and connect the device with a USB data cable. Follow the manufacturer’s instructions for your model. The published test used Linux serial-port permissions for a regular user.</li>
+<li>Set the PIN on the device in private. Record the recovery words offline and keep them separate from the device. Stop if a device arrives with preselected words or a companion app asks you to send them to another person.</li>
+</ol>
+<h2>Usage</h2>
+<p>The ZTH demonstration shows the receiving address and QR code on the device. Compare that address with the desktop display. Cipher Bridge can transfer a viewing key to Treasure Chest so the desktop can monitor the address. Keep viewing keys private because they can disclose financial activity.</p>
+<p>For a supported signing operation, the desktop prepares a request and the device asks for approval. Read the complete destination, amount and fee independently. Reject unexpected requests. Check the desktop wallet’s transaction history before repeating an operation that appears to have timed out.</p>
+<h2>Troubleshooting</h2>
+<ul>
+<li><strong>The device powers on but the bridge cannot see it.</strong> Try a known data cable. Check your operating system’s USB or serial access settings against the vendor instructions. Avoid running a wallet with administrator privileges to bypass a permissions error.</li>
+<li><strong>An existing address shows no history.</strong> Confirm that the imported viewing key matches the device address and that the desktop has scanned the period containing the first payment. A new, unused address and a recovered address have different history requirements.</li>
+<li><strong>An update or recovery prompt appears.</strong> Cancel unexpected prompts and check with <a href="https://zthalliance.com/" rel="noopener noreferrer">ZTH Alliance</a>. Keep the original device and backups intact. Avoid flashing firmware intended for a different hardware wallet.</li>
+</ul>

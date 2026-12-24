@@ -1,0 +1,116 @@
+{
+  "wallets": [
+    {
+      "title": "Stashi",
+      "slug": "stashi",
+      "description": "Light wallet for desktop and Android",
+      "icon": "stashi/stashi-gold-mark.svg"
+    },
+    {
+      "title": "Treasure Chest",
+      "slug": "treasure-chest",
+      "description": "Full node with a desktop interface",
+      "icon": "wallets/treasure-chest-gold.svg"
+    },
+    {
+      "title": "CLI / Node",
+      "slug": "cli",
+      "description": "Run a node from the command line",
+      "icon": "wallets/cli-gold.svg"
+    },
+    {
+      "title": "Paper Wallet",
+      "slug": "paper-wallet",
+      "description": "Offline address generator",
+      "icon": "wallets/paper-wallet-gold.svg"
+    }
+  ],
+  "collections": [
+    {
+      "slug": "guides",
+      "title": "Guides",
+      "description": "Choose a wallet, protect your funds and get help.",
+      "parent": null
+    },
+    {
+      "slug": "atomic-swaps",
+      "title": "Atomic swaps",
+      "description": "Follow a trade from the order book to settlement on two chains.",
+      "parent": "guides"
+    },
+    {
+      "slug": "third-party-wallets",
+      "title": "Third-party wallets",
+      "description": "Explore ARRR support in independently developed wallets and trading apps.",
+      "parent": null
+    },
+    {
+      "slug": "hardware",
+      "title": "Hardware wallets",
+      "description": "Check device compatibility and software requirements.",
+      "parent": "third-party-wallets"
+    },
+    {
+      "slug": "legacy-wallets",
+      "title": "Legacy wallets",
+      "description": "Identify older wallets and plan a safe migration.",
+      "parent": null
+    },
+    {
+      "slug": "reference",
+      "title": "Reference",
+      "description": "Read the white paper and explore integration resources.",
+      "parent": null
+    },
+    {
+      "slug": "node-operators",
+      "title": "Node operators",
+      "description": "Build, configure and troubleshoot your Pirate Chain node.",
+      "parent": "reference"
+    },
+    {
+      "slug": "rpc",
+      "title": "RPC reference",
+      "description": "Find commands for balances, addresses, transactions and backups.",
+      "parent": "reference"
+    }
+  ],
+  "entries": {
+    "advanced-node-configuration": "node-operators",
+    "atomic-swaps": "atomic-swaps",
+    "choosing-a-wallet": "guides",
+    "edge-guide": "third-party-wallets",
+    "gleec-dex-guide": "third-party-wallets",
+    "hardware-wallet-guide": "hardware",
+    "integration-service-providers": "reference",
+    "lightwalletd-parameters": "node-operators",
+    "lightwalletd-server": "node-operators",
+    "linux-daemon-builds": "node-operators",
+    "lite-recovery-tool": "legacy-wallets",
+    "lite-wallet-missing-funds": "legacy-wallets",
+    "meshbits-guide": "third-party-wallets",
+    "node-debug-log": "guides",
+    "node-tor-i2p": "node-operators",
+    "pirate-chain-swap-history": "atomic-swaps",
+    "pirate-chain-white-paper": "reference",
+    "pirate-conf": "node-operators",
+    "pirate-wallet-lite-migration": "legacy-wallets",
+    "qortal-guide": "third-party-wallets",
+    "rpc-address-history": "rpc",
+    "rpc-addresses": "rpc",
+    "rpc-backups": "rpc",
+    "rpc-balances": "rpc",
+    "rpc-history": "rpc",
+    "rpc-keys": "rpc",
+    "rpc-operations": "rpc",
+    "rpc-payments": "rpc",
+    "rpc-transaction-builders": "rpc",
+    "sevenseas-pirateocean-backups": "legacy-wallets",
+    "skull-island-migration": "legacy-wallets",
+    "verify-wallet-downloads": "guides",
+    "verus-guide": "third-party-wallets",
+    "wallet-backup-checklist": "guides",
+    "wallet-support-request": "guides",
+    "zth-cipher-guide": "hardware"
+  }
+}

@@ -1,0 +1,9 @@
+{% assign person = include.entry %}
+{% if person.github_login and person.github_id %}
+<a class="github-person" href="https://github.com/{{ person.github_login | escape }}"><img src="https://avatars.githubusercontent.com/u/{{ person.github_id }}?s=64" alt="" width="24" height="24" loading="lazy"><span class="author">{{ person.author | escape }}</span></a>
+{% else %}
+<span class="author">{{ person.author | escape }}</span>
+{% endif %}
+{% if person.editor_login and person.editor_id and include.compact != true %}
+<a class="github-person" href="https://github.com/{{ person.editor_login | escape }}">Edited by <img src="https://avatars.githubusercontent.com/u/{{ person.editor_id }}?s=64" alt="" width="24" height="24" loading="lazy">@{{ person.editor_login | escape }}</a>
+{% endif %}

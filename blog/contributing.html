@@ -1,0 +1,42 @@
+---
+layout: blog
+permalink: /blog/contributing.html
+title: "Contribute to the blog and Pirate Documents"
+description: "Write an article, update a wallet guide or propose a correction for a maintainer to review."
+---
+<article class="story">
+  <header>
+    <h1>{{ page.title }}</h1>
+    <p class="summary">{{ page.description }}</p>
+  </header>
+  <div class="prose">
+    <h2>Choose where to write</h2>
+    <p><a href="{{ '/blog/write.html' | relative_url }}">Write an article</a> for news, announcements and personal stories. For a guide or reference, search <a href="{{ '/documents/' | relative_url }}">Pirate Documents</a> first. If the page exists, choose <strong>Edit document</strong>. Otherwise, open the collection that fits your subject and choose <strong>New entry</strong>.</p>
+    <p>Maintainers with repository write access can propose wallet and collection changes through <a href="{{ '/documents/manage/' | relative_url }}">Manage wiki</a>. Each new wallet comes with starter pages for installation, usage and troubleshooting. Once published, anyone can use <strong>Edit document</strong> to fill them in.</p>
+    <p>Start a guide with the task, the software version and the operating system. Include what the reader should see after each step, what to do if it fails and links to original sources. Add the wallet name as a topic to help people find it.</p>
+    <h2>Prepare the page</h2>
+    <p>The editor saves a draft in this browser. Use headings, lists, tables and quotes to break up longer instructions. To add an inline image, place the cursor where the picture belongs and select <strong>Insert image</strong>. Describe the image and add a caption or link if helpful. Select the picture again to change it. A separate cover appears on blog cards.</p>
+    <p>Use <strong>Link to a document</strong> to connect guides. Select a few words first to use them as the link text, or place the cursor and let the editor insert the guide’s title.</p>
+    <p>For a video, use <strong>Insert YouTube link</strong> and paste the URL, including the start time if needed. The page shows the thumbnail when available and opens the video on YouTube.</p>
+    <p>Check that you can publish each image. Remove sensitive information before uploading. Never include private keys, wallet backups or recovery phrases. Screenshots can reveal balances, addresses and personal details.</p>
+    <h2>Open a pull request</h2>
+    <ol>
+      <li>Choose <strong>Review &amp; submit</strong> and check the preview. To remove an obsolete collection entry, choose <strong>Propose deletion</strong> on its published page and confirm the removal. Wallet guides stay together while the wallet is listed.</li>
+      <li>Sign in with GitHub. Anyone with a GitHub account can propose a change. New pages display your GitHub username and avatar. Edits keep the original author and credit the latest contributor separately.</li>
+      <li>Optionally sign the revision using the steps below. Complete Turnstile and choose <strong>Open pull request</strong>. The editor uses your public fork of the site, creating one if needed. The repository owner uses a new branch in the original repository.</li>
+      <li>Save the pull request link for discussion and sign out. Your proposal is public immediately. A maintainer decides whether to merge it and publish the change on this site. Deleting a document leaves its history and uploaded files in Git.</li>
+    </ol>
+    <p>The editor requests GitHub’s <a href="https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps">public_repo permission</a>, which gives the app write access across your public repositories. You can also contribute through a fork and pull request directly on <a href="https://github.com/{{ site.repository }}">GitHub</a>. Sign out to revoke the editor token. Closing the tab clears your local session. You can review access in <a href="https://github.com/settings/applications">GitHub settings</a>.</p>
+    <h2 id="sign">Sign a revision</h2>
+    <p>If you use GnuPG, <a href="https://docs.github.com/en/authentication/managing-commit-signature-verification/adding-a-gpg-key-to-your-github-account">add your public key to GitHub</a>. In the preview, expand <strong>Sign this revision with GPG</strong> and download the source. This sends the proposal to the submission service for formatting without publishing it. Read the file and sign its exact bytes locally.</p>
+    <p><code>gpg --armor --detach-sign pirate-source.txt</code></p>
+    <p>Upload only <code>pirate-source.txt.asc</code>. Keep your private key on your computer. The service checks the signature against your public GitHub keys. If you change the page, download and sign it again. Each proof applies to one version of the source, including its image references. It is separate from GitHub’s commit verification.</p>
+    <h2 id="verify">Verify a published signature</h2>
+    <ol>
+      <li>At the bottom of the page, save <strong>Signed source</strong> and <strong>Signature</strong> in one folder. Save <strong>Public keys</strong> as <code>author.gpg</code>.</li>
+      <li>Run <code>gpg --show-keys --fingerprint author.gpg</code>. Compare the full fingerprint with one you obtained from the signer independently.</li>
+      <li>Import the public key with <code>gpg --import author.gpg</code> and run <code>gpg --verify pirate-source.txt.asc pirate-source.txt</code>. Check for a good signature from the expected key.</li>
+    </ol>
+    <p>A valid signature links the downloaded source to a key. Read the signed text itself and check its claims and links separately. If the signer has removed a key from GitHub, ask them for a trusted copy of the public key. See the <a href="https://www.gnupg.org/documentation/manuals/gnupg/Operational-GPG-Commands.html">GnuPG command guide</a>.</p>
+  </div>
+</article>

@@ -1,0 +1,21 @@
+{
+  "name": "pirate-black-blog",
+  "main": "index.mjs",
+  "compatibility_date": "2026-04-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "vars": {
+    "SITE_URL": "https://s-ftf.github.io/pirate.black",
+    "REPOSITORY": "s-ftf/pirate.black",
+    "BASE_BRANCH": "main"
+  },
+  "ratelimits": [
+    {
+      "name": "SUBMISSIONS",
+      "namespace_id": "77102",
+      "simple": { "limit": 5, "period": 60 }
+    }
+  ]
+}

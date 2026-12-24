@@ -1,5 +1,5 @@
 /** Main site behavior. Data access lives in api.js; release sorting in wallet-releases.js. */
-import { CONFIG } from './config.js?v=2';
+import { CONFIG } from './config.js?v=3';
 import {
   formatZat,
   formatRoundedARRR,
@@ -22,10 +22,8 @@ import {
   watchMiningPreset,
   calculateMining,
   getRelease,
-  loadLatestVideo,
-  loadPublications,
-  loadLatestXPost
-} from './api.js?v=6';
+  loadLatestVideo
+} from './api.js?v=7';
 import { releaseLinks, pairDownloadSignatures } from './wallet-releases.js?v=1';
 
 function element(tag, className, text) {
@@ -663,42 +661,6 @@ function setupWallets() {
   setupCoreWalletDialogs(loadWallet);
 }
 // Live feeds enhance the editable HTML; a failed request leaves it intact.
-function articleImage(item, local) {
-  if (typeof local === 'string' && /^assets\/img\/publications\/[a-f0-9]{12}\.(png|jpg|webp)$/.test(local)) return local;
-  const content = typeof item.content === 'string' ? item.content : typeof item.description === 'string' ? item.description : '';
-  const candidates = [item.thumbnail, ...[...content.matchAll(/<img\b[^>]*\bsrc=["']([^"']+)["']/gi)].map(match => match[1].replaceAll('&amp;', '&'))];
-  return candidates.map(url => safeURL(url, ['cdn-images-1.medium.com', 'cdn-images-2.medium.com', 'miro.medium.com'])).find(Boolean);
-}
-
-function renderArticles(items) {
-  const container = document.querySelector('#publication-list');
-  if (!container) return false;
-  const articles = items.filter(item => typeof item.title === 'string' && safeURL(item.link, ['medium.com']) && Number.isFinite(Date.parse(item.pubDate))).slice(0, 3);
-  if (articles.length < 3) return false;
-  const fallbackImages = new Map([...container.querySelectorAll('.publication-row')].map(row =>
-    [row.href.split('?')[0], row.querySelector('img')?.getAttribute('src')]));
-  container.replaceChildren(...articles.map(item => {
-    const row = element('a', 'publication-row'); row.href = safeURL(item.link, ['medium.com']);
-    row.setAttribute('itemscope', ''); row.setAttribute('itemtype', 'https://schema.org/Article'); row.setAttribute('itemid', row.href.split('?')[0]);
-    const date = item.pubDate.slice(0, 10);
-    const time = element('time', '', new Date(`${date}T00:00:00Z`).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }));
-    time.dateTime = date; time.setAttribute('itemprop', 'datePublished');
-    const imageURL = articleImage(item, fallbackImages.get(item.link.split('?')[0]));
-    if (imageURL) {
-      const image = element('img', 'publication-thumbnail');
-      image.setAttribute('itemprop', 'image');
-      image.src = imageURL; image.alt = ''; image.loading = 'lazy'; image.width = 528; image.height = 297;
-      row.append(image);
-    } else row.classList.add('publication-without-thumbnail');
-    const copy = element('div', 'publication-copy');
-    const heading = element('h3', '', item.title); heading.setAttribute('itemprop', 'headline');
-    copy.append(time, heading);
-    row.append(copy);
-    return row;
-  }));
-  return true;
-}
-
 function setupVideos() {
   const container = document.querySelector('#videos');
   if (!container) return;
@@ -747,47 +709,6 @@ function lazy(section, task) {
   observer.observe(section);
 }
 
-async function setupXPost() {
-  const card = document.querySelector('#x-feed .x-post');
-  if (!card) return;
-  try {
-    const post = await loadLatestXPost();
-    if (!post) return;
-
-    const description = card.querySelector('.x-post-text');
-    const time = card.querySelector('time');
-    const link = card.querySelector('.x-post-footer a');
-    const date = new Date(post.timestamp);
-    const template = document.createElement('template');
-    template.innerHTML = post.title.replaceAll('<', '&lt;');
-    const headline = template.content.textContent.split('\n').find(line => /\p{L}/u.test(line))?.trim();
-    if (!headline) return;
-
-    description.textContent = headline;
-    time.dateTime = date.toISOString();
-    time.textContent = date.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
-    link.href = post.href;
-    link.textContent = 'View post';
-    description.hidden = false;
-    time.hidden = false;
-  } catch { /* Keep the direct profile link when the feed is unavailable. */ }
-}
-
-function setupMedia() {
-  setupXPost();
-  setupVideos();
-  lazy(document.querySelector('#publications'), async () => {
-    const status = document.querySelector('#publication-status');
-    try {
-      const items = await loadPublications();
-      if (!renderArticles(items)) throw new Error('Insufficient publication entries');
-      status.hidden = true;
-    } catch {
-      status.hidden = false;
-      status.textContent = 'Showing selected articles. Open the publication for the latest.';
-    }
-  });
-}
 // Mining calculator UI. API requests and polling are centralized.
 function calculatorWarning(code) {
   const messages = {
@@ -1116,7 +1037,7 @@ function setupSectionLinks() {
 function initializeSite() {
   setupExternalLinks();
   setupWallets();
-  setupMedia();
+  setupVideos();
   setupCopy();
   setupMiningCalculator();
   setupParallax();

@@ -1,0 +1,27 @@
+---
+layout: document
+title: "Reconcile deposits and withdrawals for a payment service"
+author: "Pirate Documents"
+description: "Track incoming notes, outgoing operations and change without counting the same payment twice. Plan a cutover from an older daemon."
+tags: ["Reference","Integration","Node operators","Migration"]
+---
+<p>The <a href="https://docs.piratechain.com/docs/guides" rel="noopener noreferrer">Pirate operator guides</a> describe a two-node setup. One wallet receives deposits and a separate wallet issues withdrawals. Account for transfers between the two wallets so that internal movements stay separate from customer payments.</p>
+<h2>Check node readiness</h2>
+<p>Use <code>pirate-cli getinfo</code> to check height and connections. Compare <code>pirate-cli getbestblockhash</code> between synced nodes at the same height. Investigate discrepancies before enabling automated credits. Protect the RPC interface and keep RPC credentials out of client applications.</p>
+<h2>Record a deposit</h2>
+<ol>
+<li>Assign the customer a receiving address and persist its association with the account. Diversified addresses allow one account key to serve multiple receiving addresses.</li>
+<li>Compare <code>z_listunspent</code> with the address history from <code>zs_listreceivedbyaddress</code>. A spent note will leave the unspent list, so keep a durable record of previously observed deposits.</li>
+<li>Use <code>zs_gettransaction</code> to check each output. Identify an output by transaction, pool and index. Exclude wallet change and internal transfers, then check whether your service has already credited the output.</li>
+<li>Apply your service’s confirmation policy and handle reorganizations. The project distinguishes <code>confirmations</code> from <code>rawconfirmations</code>. Confirm the semantics in your build before setting thresholds.</li>
+</ol>
+<h2>Follow a withdrawal</h2>
+<p>Save the original request, destination and amount. Associate the <code>z_sendmany</code> operation ID with that request. Poll <code>z_getoperationstatus</code> and persist the result and transaction ID. Check outgoing history before retrying an interrupted request. Restarting the daemon or consuming a result can clear in-memory records.</p>
+<h2>Move from an older daemon</h2>
+<p>The early migration page targets a 5.1 release candidate. Its branch name and flags are historical. Use the <a href="https://github.com/PirateNetwork/pirate/releases" rel="noopener noreferrer">current release’s upgrade notes</a> and verify backup recovery before any change.</p>
+<ul>
+<li>If moving to a new wallet, rescan from before the oldest relevant payment and reconcile pending withdrawals first. Assign one system responsibility for each payment during the transition.</li>
+<li>Validate new addresses before switching deposit instructions. Monitor old addresses for late payments and retain their protected wallet backups.</li>
+<li>Reconcile each wallet independently and compare the combined totals with your ledger before resuming normal processing.</li>
+</ul>
+<p>Adapted from <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/docs/guides/index.md" rel="noopener noreferrer">Operator guides</a>, <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/docs/guides/service_providers.md" rel="noopener noreferrer">Service providers</a>, <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/docs/guides/service_migration.md" rel="noopener noreferrer">Migration</a> in Pirate Chain Docs. Copyright (c) 2021 Pirate ARRR. <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/LICENSE" rel="noopener noreferrer">MIT license</a>.</p>

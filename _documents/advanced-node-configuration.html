@@ -1,0 +1,34 @@
+---
+layout: document
+title: "Configure change, consolidation, sweeps and retention"
+author: "Pirate Documents"
+description: "Compare automatic wallet actions, review PIRATE.conf options for Sapling and Ironwood and recognize settings removed in recent versions."
+tags: ["Reference","Node operators","Configuration","Transactions"]
+---
+<p>High-volume wallets can accumulate many small notes and a long transaction history. These options have different effects. Sweeps move funds, consolidation spends notes to combine them, and retention settings can remove wallet history. Review each change separately with a verified backup and a test environment.</p>
+<h2>Route payment change</h2>
+<p>By default the 6.0.14 wallet derives an internal change address. <code>changeaddress</code> sends change from <code>z_sendmany</code> to a specified Sapling or Ironwood address. The daemon validates the destination and requires the corresponding spending key at startup.</p>
+<h2>Consolidate notes within a pool</h2>
+<div class="article-table"><table>
+<thead><tr><th scope="col">Purpose</th><th scope="col">Sapling option</th><th scope="col">Ironwood option</th></tr></thead>
+<tbody>
+<tr><td>Enable automatic consolidation</td><td>saplingconsolidation</td><td>ironwoodconsolidation</td></tr>
+<tr><td>Fee in the smallest units of ARRR</td><td>saplingconsolidationtxfee</td><td>ironwoodconsolidationtxfee</td></tr>
+<tr><td>Interval in blocks</td><td>saplingconsolidationinterval</td><td>ironwoodconsolidationinterval</td></tr>
+<tr><td>Limit work to one address</td><td>consolidatesaplingaddress</td><td>consolidateironwoodaddress</td></tr>
+</tbody>
+</table></div>
+<p>Both pools default to off. With no address restriction, consolidation works on eligible addresses individually. The shared <code>consolidationtargetqty</code> threshold defaults to 100 notes per address and must be at least two.</p>
+<p>The old <code>consolidation</code>, <code>consolidationtxfee</code> and <code>consolidateaddress</code> settings can prevent startup. Check the pool-specific alternatives before migrating.</p>
+<h2>Sweep to a single destination</h2>
+<p><strong>Setting sweepaddress can enable automatic transfers.</strong> Confirm who controls the full destination, the permitted source wallets and your reconciliation process before saving it. The daemon accepts one destination across pools. It uses <code>sweepinterval</code> for the block interval and <code>sweeptxfee</code> for the transaction fee.</p>
+<p>When sweep is active, enabled consolidation targets the sweep address. Older separate <code>sweepsaplingaddress</code> and <code>sweepironwoodaddress</code> settings have been retired.</p>
+<h2>Retain enough history</h2>
+<ul>
+<li><code>deletetx</code> controls periodic deletion. <code>deleteconflicttx</code> handles conflicted entries separately.</li>
+<li><code>deleteinterval</code> controls how often the routine runs. <code>keeptxnum</code> protects a minimum count of recent transactions and <code>keeptxfornblocks</code> protects recent block history.</li>
+<li>For example, keeping 1,000 transactions protects all 900 entries in a smaller wallet. In a larger wallet, a short deletion interval alone does not override the age limit.</li>
+</ul>
+<h2>Choose the narrowest option</h2>
+<p>For one busy withdrawal address, consider address-specific consolidation. To collect payments at a separate destination, evaluate a sweep and its effect on accounting. To route only payment change, study <code>changeaddress</code>. Verify the <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/init.cpp" rel="noopener noreferrer">release-specific settings</a> and avoid running older examples that replace the entire configuration.</p>
+<p>Adapted from <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/docs/configuration/advanced.md" rel="noopener noreferrer">Advanced configuration</a>, <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/docs/configuration/examples.md" rel="noopener noreferrer">Configuration examples</a> in Pirate Chain Docs. Copyright (c) 2021 Pirate ARRR. <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/LICENSE" rel="noopener noreferrer">MIT license</a>.</p>

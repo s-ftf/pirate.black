@@ -125,36 +125,6 @@
       }
     },
     {
-      "name": "Publications",
-      "requests": [
-        {
-          "method": "GET",
-          "url": "https://api.rss2json.com/v1/api.json",
-          "query": {"rss_url": "https://medium.com/feed/piratechain"}
-        }
-      ],
-      "expected_response": {
-        "status": "ok",
-        "items": [
-          {
-            "title": "Example community update",
-            "link": "https://medium.com/piratechain/example-community-update",
-            "pubDate": "2026-11-11 12:00:00"
-          },
-          {
-            "title": "Example wallet update",
-            "link": "https://medium.com/piratechain/example-wallet-update",
-            "pubDate": "2026-11-10 12:00:00"
-          },
-          {
-            "title": "Example network update",
-            "link": "https://medium.com/piratechain/example-network-update",
-            "pubDate": "2026-11-09 12:00:00"
-          }
-        ]
-      }
-    },
-    {
       "name": "Latest YouTube video",
       "requests": [
         {

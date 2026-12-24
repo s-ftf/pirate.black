@@ -1,0 +1,26 @@
+---
+layout: document
+title: "Set up the Pirate Chain Paper Wallet generator"
+author: "Pirate Documents"
+description: "Verify the signed program, prepare a private offline workspace and check the command options before generating keys."
+tags: ["Wallets","Paper Wallet","Installation"]
+---
+<p>The <a href="https://github.com/PirateNetwork/piratepaperwallet/blob/v0.4.0/README.md" rel="noopener noreferrer">Pirate Chain Paper Wallet</a> program runs in a terminal and creates Sapling addresses offline. It can put the receiving address, viewing key and spending information on the same sheet. Set up a private place to work before opening it.</p>
+<h2>Choose the signed release</h2>
+<ol>
+<li>Open the official <a href="https://github.com/PirateNetwork/piratepaperwallet/releases" rel="noopener noreferrer">Paper Wallet releases</a>. Look at the release label as well as the version number. <a href="https://github.com/PirateNetwork/piratepaperwallet/releases/tag/v0.4.0" rel="noopener noreferrer">Version 0.4.0</a> is the signed stable release used here. Version 0.5.0 is marked as a prerelease.</li>
+<li>Choose the ZIP for your computer. The stable release lists Windows, macOS, Linux and AArch64 packages. Download the corresponding signatures file.</li>
+<li>Follow the <a href="https://github.com/PirateNetwork/piratepaperwallet/blob/v0.4.0/SIGNATURES_README" rel="noopener noreferrer">project’s signature instructions</a> to check the downloaded file. Confirm the signing key through an independent official channel. Stop if you cannot verify the file or identify the correct package.</li>
+</ol>
+<h2>Prepare the offline computer</h2>
+<p>Use a trusted computer you control, disconnected from the network. Transfer the verified archive and extract it in a private local folder outside cloud sync. Have an offline PDF reader ready if you intend to produce a printable backup.</p>
+<p>Plan how you will store the file and the paper. A <a href="https://www.ftc.gov/business-guidance/resources/digital-copier-data-security-guide-businesses" rel="noopener noreferrer">multifunction printer can retain copies</a>. Avoid public printers, print shops and online PDF services.</p>
+<h2>Check that the program opens</h2>
+<p>Open a terminal in the extracted folder. Run the help command for your platform.</p>
+<ul>
+<li><strong>Linux or macOS</strong> — <code>./piratepaperwallet --help</code></li>
+<li><strong>Windows PowerShell</strong> — <code>.\piratepaperwallet.exe --help</code></li>
+</ul>
+<p>Look for the address count option <code>-z</code> and the output format option <code>--format</code>. This checks the program without generating a wallet. Running it with no arguments starts generation and can <a href="https://github.com/PirateNetwork/piratepaperwallet/blob/v0.4.0/cli/src/main.rs" rel="noopener noreferrer">print private details in the terminal</a>.</p>
+<p>The <a href="https://piratechain.com/wallets/" rel="noopener noreferrer">official wallets page</a> links to this independent walkthrough by CoinStove. Refer to the signed release above when choosing files.</p>
+<p class="article-video"><a href="https://www.youtube.com/watch?v=TZtjA8-ljRY" rel="noopener noreferrer">CoinStove’s Pirate Chain Paper Wallet setup walkthrough</a></p>

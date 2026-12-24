@@ -1,17 +1,16 @@
-name: Publish static site
+name: Build and publish site
 
 on:
+  pull_request:
   push:
     branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -19,23 +18,68 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Stage public files
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+          bundler-cache: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --prefix worker --ignore-scripts --no-audit --no-fund
+      - name: Test submissions and editor modules
         run: |
-          mkdir _site
-          cp index.html varrr.html robots.txt sitemap.xml llms.txt .nojekyll _site/
-          cp -r assets _site/
-      - uses: actions/configure-pages@v5
+          node --test worker/*.test.mjs
+          node --check assets/js/editor.js
+          node --check assets/js/github-auth.js
+          node --check assets/js/documents.js
+          node --check assets/js/footer.js
+          node --check assets/js/wiki-model.mjs
+          node --check assets/js/wiki-manage.js
+          node --check assets/js/swap-diagram.js
+          node --check assets/js/editor-images.js
+          node --check assets/js/editor-blocks.js
+          node --check assets/js/blog.js
+          node --check assets/js/video-previews.js
+          node --check worker/cache-youtube.mjs
+      - name: Cache missing YouTube thumbnails for published articles
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: node worker/cache-youtube.mjs
+      - name: Decode article images
+        if: hashFiles('assets/img/blog/**/*.webp') != ''
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y python3-pil
+          /usr/bin/python3 worker/check-images.py
+      - name: Build Jekyll and check published files
+        env:
+          JEKYLL_ENV: production
+        run: |
+          bundle exec jekyll build --strict_front_matter
+          bundle exec ruby worker/check-site.rb
+      - name: Test articles, documents and wiki management in Chrome
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" --ignore-scripts --no-audit --no-fund --no-save playwright-core@1.62.1
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" CHROME_PATH="$(command -v google-chrome)" node worker/check-editor.cjs
       - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: _site
 
   publish:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/configure-pages@v5
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

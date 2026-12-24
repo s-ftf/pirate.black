@@ -1,0 +1,27 @@
+---
+layout: document
+title: "Receive and send ARRR in Treasure Chest"
+author: "Pirate Documents"
+description: "Use the Receive, Z-Send and Transactions tabs to request a payment, review its fee and track confirmation."
+tags: ["Wallets","Treasure Chest","Usage"]
+---
+<p>Start in <strong>Overview</strong>. Wait for the node to report <strong>Up to date</strong>. If the wallet is locked, select <strong>Unlock</strong> and enter its local passphrase. The payment tabs are <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/qt/pirateoceangui.cpp#L1388-L1436" rel="noopener noreferrer">hidden while locked</a>.</p>
+<h2>Give someone a receiving address</h2>
+<ol>
+<li>Open <strong>Receive</strong>. Choose an address you control or select <strong>New</strong> to create one.</li>
+<li>For a new address, check <strong>Address Type</strong>. The <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/qt/editzaddressdialog.cpp#L49-L70" rel="noopener noreferrer">address form</a> offers Ironwood on the current network. Choose Sapling if the sender only supports that type. A label can help you identify the address later.</li>
+<li>Select the address row and choose <strong>Copy</strong>. Check the full address before sharing it. Use the <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/qt/zaddressbookpage.cpp" rel="noopener noreferrer">address copy action</a> only. The key export actions expose private information.</li>
+<li>Look for the incoming payment in <strong>Transactions</strong>. Wait for confirmations and refresh your <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/doc/wallet-backup.md" rel="noopener noreferrer">wallet backup</a> after creating a new address.</li>
+</ol>
+<h2>Review a payment before sending</h2>
+<ol>
+<li>Choose <strong>Z-Send</strong>. Under <strong>Pay From</strong>, select an address with enough available ARRR for the amount and the fee.</li>
+<li>Enter the recipient’s Pirate Chain address in <strong>Pay To</strong>. Compare it with the address they supplied, then enter the amount. Add a memo only when needed.</li>
+<li>Select <strong>Send</strong> to open the <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/qt/zsendcoinsdialog.cpp" rel="noopener noreferrer">confirmation dialog</a>. Verify each destination, the amount, the fee and the total. Cancel if any detail differs.</li>
+<li>Confirm once. Check the result and the entry in <strong>Transactions</strong> before assuming a payment failed.</li>
+</ol>
+<h2>Find the transaction ID</h2>
+<p>Right-click the entry in <strong>Transactions</strong> and choose <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/qt/transactionview.cpp#L400-L414" rel="noopener noreferrer">Copy transaction ID</a>. Use that ID to discuss the payment privately with the recipient. It identifies the transaction without requiring you to send a wallet file, private key or full transaction record.</p>
+<p>When finished, return to <strong>Overview</strong> and use <strong>Lock</strong> if the wallet is encrypted.</p>
+<p>The official walkthrough below shows an earlier interface. The current wallet also supports Ironwood addresses.</p>
+<p class="article-video"><a href="https://www.youtube.com/watch?v=rajQWICWEaU" rel="noopener noreferrer">Pirate Chain’s Treasure Chest wallet user guide</a></p>

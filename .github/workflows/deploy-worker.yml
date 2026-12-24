@@ -1,0 +1,50 @@
+name: Deploy blog submission Worker
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'worker/*.mjs'
+      - 'worker/package*.json'
+      - 'worker/wrangler.jsonc'
+      - 'assets/js/article.mjs'
+      - 'assets/js/wiki-model.mjs'
+      - '_data/wordpress.json'
+      - '.github/workflows/deploy-worker.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pirate-black-blog-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci --prefix worker --ignore-scripts --no-audit --no-fund
+      - run: node --test worker/*.test.mjs
+      - name: Install Wrangler
+        run: npm install --prefix "$RUNNER_TEMP/deploy" --no-audit --no-fund --no-save wrangler@4.177.0
+      - name: Deploy pirate-black-blog
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          if [[ -z "$CLOUDFLARE_ACCOUNT_ID" || -z "$CLOUDFLARE_API_TOKEN" ]]; then
+            echo "::warning::Cloudflare deployment secrets missing. Checking bundle only. See worker/README.md."
+            "$RUNNER_TEMP/deploy/node_modules/.bin/wrangler" deploy --config worker/wrangler.jsonc --dry-run
+          else
+            "$RUNNER_TEMP/deploy/node_modules/.bin/wrangler" deploy --config worker/wrangler.jsonc
+          fi

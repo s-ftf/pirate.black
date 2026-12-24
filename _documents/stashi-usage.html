@@ -1,0 +1,27 @@
+---
+layout: document
+title: "Receive and send ARRR with Stashi"
+author: "Pirate Documents"
+description: "Share a receiving address, review a payment, choose a spending source and check its status on desktop or mobile."
+tags: ["Wallets","Stashi","Usage"]
+---
+<p>Check the wallet name at the top of <strong>Home</strong> before you start. It determines which addresses and funds you can use. If you have several wallets, use the selector to switch. On a phone you may need to scroll to see the controls that appear side by side on desktop.</p>
+<h2>Request a payment</h2>
+<ol>
+<li>Open <strong>Receive</strong> from <strong>Home</strong> or <strong>Wallets</strong>. Check the selected wallet and key.</li>
+<li>Select an existing address or generate a new one. If the sender only supports Sapling, select <strong>Sapling</strong> before copying. For keys that support both, Stashi normally opens on <strong>Ironwood</strong>.</li>
+<li>Share only the payment address or its QR code. Compare the copied address with the one on screen. Keep seed words and keys private.</li>
+<li>In <strong>Activity</strong>, open the incoming payment and check its confirmations. If you use a new address next time, earlier addresses remain valid.</li>
+</ol>
+<h2>Send a payment</h2>
+<ol>
+<li>Open <strong>Send</strong>. Paste the address, scan the recipient’s code or choose a saved contact. Compare the full destination with the address the recipient provided.</li>
+<li>Enter the amount in ARRR. Include a memo only when needed. A person with the relevant viewing key may also be able to read it.</li>
+<li>To use a particular key, expand <strong>Additional options</strong> and choose <strong>Spend from</strong>. With <strong>Auto (all keys)</strong> the wallet can select eligible funds across keys.</li>
+</ol>
+<figure><a href="https://github.com/PirateNetwork/Stashi-Wallet/blob/v1.3.3/docs/user-guide/images/send-desktop.png" rel="noopener noreferrer"><img src="{{ '/assets/img/documents/stashi-usage/df354652cd19d842870919af.webp' | relative_url }}" alt="Stashi Send form with an empty recipient field, amount, memo, Additional options and Review transaction."></a><figcaption>The desktop review panel shows the fee and total. The official guide uses sample amounts.</figcaption></figure>
+<p>Select <strong>Review transaction</strong>. Check the recipient, amount, source, fee and total before approving. If anything looks wrong, go back. A broadcast transaction cannot be cancelled.</p>
+<h2>Check the result</h2>
+<p>Open <strong>Activity</strong> and select the payment to see its status and transaction ID. Keep that ID until the recipient confirms receipt. If the connection dropped while sending, check the original payment before trying again.</p>
+<p>The <a href="https://github.com/PirateNetwork/Stashi-Wallet/blob/main/docs/user-guide/send-receive.md" rel="noopener noreferrer">payment guide</a> covers multiple recipients and the address book. The <a href="https://github.com/PirateNetwork/Stashi-Wallet/blob/main/docs/user-guide/wallet-basics.md" rel="noopener noreferrer">wallet guide</a> explains the activity view and wallet selector.</p>
+<p>Screenshot © 2026 Pirate Chain Developers, <a href="https://github.com/PirateNetwork/Stashi-Wallet/blob/v1.3.3/LICENSE-MIT" rel="noopener noreferrer">MIT license</a>.</p>

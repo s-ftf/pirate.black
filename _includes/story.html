@@ -1,0 +1,25 @@
+  {% if page.sections %}
+  <details class="article-contents">
+    <summary>In this {% if page.collection == "documents" %}document{% else %}article{% endif %}</summary>
+    <nav aria-label="Table of contents">
+      <ol>
+        {% for section in page.sections %}<li><a href="#{{ section.id }}">{{ section.title | escape }}</a></li>{% endfor %}
+      </ol>
+    </nav>
+  </details>
+  {% endif %}
+  {% if page.image %}
+  {% assign cover = page.image | relative_url %}
+  <img class="cover" src="{{ cover }}" alt="{{ page.image_alt | escape }}"{% if page.wordpress_url and content contains cover %} hidden{% endif %}>
+  {% endif %}
+  <div class="prose">{{ content }}</div>
+  {% if page.proof %}
+  {% assign signer = page.editor_login | default: page.github_login %}
+  <aside class="signature" aria-label="GPG signature">
+    <strong>GPG signature · @{{ signer | escape }}</strong>
+    <a download="pirate-source.txt" href="{{ page.proof | append: '.txt' | relative_url }}">Signed source</a>
+    <a download="pirate-source.txt.asc" href="{{ page.proof | append: '.asc' | relative_url }}">Signature</a>
+    <a href="https://github.com/{{ signer | escape }}.gpg">Public keys</a>
+    <a href="{{ '/blog/contributing.html#verify' | relative_url }}">How to verify</a>
+  </aside>
+  {% endif %}

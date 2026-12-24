@@ -1,0 +1,30 @@
+---
+layout: document
+title: "Inspect wallet history and a single transaction"
+author: "Pirate Documents"
+description: "Use getalldata, zs_listtransactions, zs_gettransaction and z_viewtransaction to investigate a payment in a synced wallet."
+tags: ["RPC","Transactions","Reports"]
+---
+<p>A transaction ID identifies a transaction on the chain. Which addresses, amounts and memos you can read depends on the wallet’s keys. Keep the output of these queries private.</p>
+<h2>zs_listtransactions</h2>
+<p>Lists transactions the wallet can decrypt. The arguments are minimum confirmations, filter type, filter value, count and an optional watch-only flag. Supply the filter type and value together.</p>
+<p>For example, <code>pirate-cli zs_listtransactions 1 1 30 200</code> requests up to 200 transactions from the last 30 days with at least one confirmation.</p>
+<div class="article-table"><table>
+<thead><tr><th scope="col">Filter type</th><th scope="col">Meaning of the filter value</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>All transactions. The filter value is ignored.</td></tr>
+<tr><td>1</td><td>Number of days to look back</td></tr>
+<tr><td>2</td><td>Upper bound on the confirmation count</td></tr>
+<tr><td>3</td><td>Earliest block height to include</td></tr>
+</tbody>
+</table></div>
+<h2>getalldata</h2>
+<p>Choose a data type first. Mode <code>0</code> combines addresses, balances, transactions and chain information. Mode <code>1</code> omits transactions. Mode <code>2</code> returns transactions and chain information.</p>
+<p>The optional transaction range accepts <code>0</code> for all history and <code>1</code> through <code>5</code> for the last day, week, 30 days, 90 days or 365 days respectively. A count and watch-only flag can follow. Use the narrowest report that answers your question.</p>
+<h2>zs_gettransaction</h2>
+<p>Pass a single transaction ID to inspect the wallet’s decrypted record. Look for the block, confirmation counts, fee, spent inputs, sent outputs, receipts and any change. Check each output separately when a single transaction has multiple recipients.</p>
+<h2>z_viewtransaction</h2>
+<p>Use this method with a wallet transaction ID for a closer look at shielded spends and outputs. The spend entries can identify a prior transaction and output. Match the pool and output position as well as the transaction ID. A transaction unrelated to this wallet may have no readable details.</p>
+<h2>Version and sources</h2>
+<p>Check the arguments in your node with <code>pirate-cli help zs_listtransactions</code>. This reference uses the Pirate 6.0.14 <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/wallet/rpcpiratewallet.cpp" rel="noopener noreferrer">wallet reports</a> and <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/wallet/rpcwallet.cpp" rel="noopener noreferrer">wallet methods</a>.</p>
+<p>Adapted from <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/docs/rpc/zs_listtransactions.md" rel="noopener noreferrer">zs_listtransactions</a>, <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/docs/rpc/getalldata.md" rel="noopener noreferrer">getalldata</a>, <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/docs/rpc/zs_gettransaction.md" rel="noopener noreferrer">zs_gettransaction</a>, <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/docs/rpc/z_viewtransaction.md" rel="noopener noreferrer">z_viewtransaction</a> in Pirate Chain Docs. Copyright (c) 2021 Pirate ARRR. <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/LICENSE" rel="noopener noreferrer">MIT license</a>.</p>

@@ -1,0 +1,27 @@
+---
+layout: blog
+---
+<article class="story" data-revision="{{ page.revision }}" data-post="{{ page.name | remove: '.html' | escape }}">
+  <div class="story-actions">
+    <a href="{{ '/blog/' | relative_url }}">← All articles</a>
+    <a class="action outline" href="{{ '/blog/write.html' | relative_url }}?edit={{ page.name | remove: '.html' | url_encode }}{% if page.wordpress_url %}&amp;legacy=1{% endif %}">Edit article</a>
+  </div>
+  <header>
+    <div class="byline">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      {% include byline.html entry=page %}
+      {% if page.wordpress_url %}
+      {% assign canonical = page.url | absolute_url %}
+      {% if canonical == page.wordpress_url %}<span>From the archive</span>{% else %}<a class="archive-source" href="{{ page.wordpress_url | escape }}">From the archive ↗</a>{% endif %}
+      {% endif %}
+    </div>
+    <h1>{{ page.title | escape }}</h1>
+    <p class="summary"{% if page.wordpress_url %} hidden{% endif %}>{{ page.description | escape }}</p>
+    <div class="topics">{% for tag in page.tags %}<a href="{{ '/blog/' | relative_url }}?tag={{ tag | url_encode }}">{{ tag | escape }}</a>{% endfor %}</div>
+  </header>
+  {% include story.html %}
+  <nav class="story-actions" aria-label="More articles">
+    <a href="{{ '/blog/' | relative_url }}">← All articles</a>
+    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">{{ page.previous.title | escape }} →</a>{% endif %}
+  </nav>
+</article>

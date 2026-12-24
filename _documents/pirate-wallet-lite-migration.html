@@ -1,0 +1,34 @@
+---
+layout: document
+title: "Move from Pirate Wallet Lite to Stashi"
+author: "Pirate Documents"
+description: "Restore a desktop Lite Wallet from its seed, find the old wallet file and check separately imported keys."
+tags: ["Legacy wallets","Pirate Wallet Lite","Migration","Usage"]
+---
+<p><a href="https://piratechain.com/blog/hello-stashi-the-new-unified-harness-with-lightspeed-supernova-sync/" rel="noopener noreferrer">Pirate Chain recommends Stashi</a> for desktop light wallets. If you still have Pirate Wallet Lite, keep its files intact. You can restore a saved seed without installing the old client or waiting for it to sync.</p>
+<h2>Before changing computers</h2>
+<ol>
+<li>Close Lite and make two separate local copies of <code>arrr-light-wallet.dat</code>. Keep one offline and use the other for any recovery work. Leave the original on the old computer.</li>
+<li>Record the date or block height of your earliest payment and the addresses you expect to see. Check whether you added any extra accounts or imported a key separately.</li>
+<li>Keep the recovery words and any separate spending keys private. Never put them into a website, chat, issue report or document edit.</li>
+</ol>
+<div class="article-table"><table>
+<thead><tr><th scope="col">System</th><th scope="col">Usual Lite folder</th></tr></thead>
+<tbody>
+<tr><td>Windows</td><td>%APPDATA%\Pirate</td></tr>
+<tr><td>macOS</td><td>~/Library/Application Support/Pirate</td></tr>
+<tr><td>Linux</td><td>~/.pirate</td></tr>
+</tbody>
+</table></div>
+<p>If you changed the data directory, check that location and any older user profiles. Keep old copies such as <code>arrr-light-wallet-old.dat</code> separate.</p>
+<h2>Restore a saved phrase</h2>
+<ol>
+<li>Follow the <a href="https://piratenetwork.github.io/Stashi-Wallet/" rel="noopener noreferrer">Stashi installation and verification guide</a>. Open the verified application and choose <strong>Get started → Import existing wallet</strong>.</li>
+<li>Select the phrase language and enter the 24 words in order on your own device. Set a new local passphrase.</li>
+<li>Set the wallet birthday before the earliest payment. If you have no record of the date, the <a href="https://github.com/PirateNetwork/pirate-wallet-lite-recovery" rel="noopener noreferrer">recovery guide</a> recommends using block height 1 for a full scan.</li>
+<li>Allow the historical scan to finish. Compare <strong>Activity</strong>, addresses and balances with your records.</li>
+</ol>
+<h2>If the phrase is missing</h2>
+<p>Keep your existing files. PirateNetwork provides an <a href="https://github.com/PirateNetwork/pirate-wallet-lite-recovery" rel="noopener noreferrer">offline recovery utility</a> for supported Lite backups. Read its requirements first and work only on a copy. It cannot recreate a forgotten password.</p>
+<h2>If only some payments appear</h2>
+<p>Follow <a href="https://github.com/PirateNetwork/Stashi-Wallet/blob/main/docs/user-guide/migration.md" rel="noopener noreferrer">Stashi’s migration instructions</a> to check higher seed accounts and import any separate spending keys. A seed restores the accounts derived from it. A key you imported independently needs its own backup.</p>

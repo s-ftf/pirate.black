@@ -33,11 +33,12 @@
   background: linear-gradient(0deg, var(--varrr-hero-edge), transparent 30%), url("../img/varrr/varrr-bottle-dunes.webp") right center / cover no-repeat;
 }
 
-.varrr-home {
+.varrr-page .site-navigation {
   position: fixed;
   z-index: 1000;
-  top: 20px;
-  right: 24px;
+}
+
+.varrr-home {
   display: inline-flex;
   align-items: center;
   gap: 9px;
@@ -615,11 +616,6 @@
 
   .varrr-feature-grid > article {
     padding: 24px;
-  }
-
-  .varrr-home {
-    top: 13px;
-    right: 12px;
   }
 
   .varrr-launch {

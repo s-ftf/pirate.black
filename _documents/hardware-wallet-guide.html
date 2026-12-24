@@ -1,0 +1,24 @@
+---
+layout: document
+title: "Check a Mullroy Pirate hardware wallet before use"
+author: "Pirate Documents"
+description: "Match the hardware firmware, desktop interface and Treasure Chest versions before attempting to use an older signing device."
+tags: ["Third-party wallets","Hardware wallets","Mullroy"]
+---
+<p>The Pirate hardware wallet developed by Mullroy uses its own desktop control application with Treasure Chest. Identify the device and software before connecting it. The separate ZTH Cipher device has a different companion application.</p>
+<h2>Installation</h2>
+<p><strong>Check compatibility first.</strong> The <a href="https://github.com/mullroy/pirate_hardware_interface/tree/V4.11" rel="noopener noreferrer">maintainer’s version matrix</a> pairs desktop interface 4.10–4.11 with device software 4.7 and Treasure Chest 5.8.2–5.9.0. Pirate Chain subsequently required <a href="https://piratechain.com/blog/pirate-chain-monthly-update-october-2026/" rel="noopener noreferrer">Treasure Chest 6.0.7 or later for Ironwood</a>. The published pairing does not establish compatibility with the upgraded network.</p>
+<ol>
+<li>Record your device version, control application version and Treasure Chest version. Keep any original instructions and recovery materials offline.</li>
+<li>Compare all three versions with the <a href="https://github.com/mullroy/pirate_hardware_interface" rel="noopener noreferrer">control application repository</a> and <a href="https://github.com/mullroy/pirate_hardware_interface/releases" rel="noopener noreferrer">maintainer’s releases</a>. Request confirmation for your exact combination before signing or upgrading.</li>
+<li>The documented interface requires a source build. The project includes separate Linux, macOS and Windows instructions. Avoid unofficial installers and keep your network wallet current. Do not downgrade Treasure Chest to match an older table.</li>
+</ol>
+<h2>Usage</h2>
+<p>Until you have confirmed compatibility, limit activity to checking your records and backups. If your desktop wallet can display payments using a viewing key, that balance alone does not show that the device can sign a transaction.</p>
+<p>With a confirmed setup, follow the maintainer’s instructions for your device revision. Before approving a signing request, check the destination, amount and fee against your own records. Reject a request if the device cannot display enough information for you to verify it.</p>
+<h2>Troubleshooting</h2>
+<ul>
+<li><strong>The control application cannot connect.</strong> Check the USB data cable, operating system instructions and firmware pairing. Stop if the application requests an unexpected update or reset.</li>
+<li><strong>A transaction does not appear.</strong> Check the current wallet history and synchronization status before attempting the same payment again. Retain the error text and version numbers.</li>
+<li><strong>You need recovery help.</strong> Use the <a href="https://github.com/mullroy" rel="noopener noreferrer">developer’s published contact information</a>. Provide only non-sensitive details. Keep recovery words, keys and wallet files private, and preserve the existing device until you have an independently verified recovery path.</li>
+</ul>

@@ -3,6 +3,8 @@
 > An open-source community website about Pirate Chain (ARRR), an electronic cash network using shielded transactions.
 
 ## Pages
+- [Pirate Documents](https://s-ftf.github.io/pirate.black/documents/) includes wallet guides, troubleshooting, node configuration and RPC references.
+- [Community blog](https://s-ftf.github.io/pirate.black/blog/): Community articles, guides and project updates. [Atom feed](https://s-ftf.github.io/pirate.black/feed.xml).
 - [Pirate Chain](https://s-ftf.github.io/pirate.black/): Network fundamentals, open-source wallets, exchanges and atomic swaps, mining, publications, and community links.
 - [vARRR](https://s-ftf.github.io/pirate.black/varrr.html): Verus network features, launch and supply, and public ARRR reserve verification.
 

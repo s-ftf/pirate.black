@@ -1,0 +1,19 @@
+---
+layout: document
+title: "Check a shielded transaction before signing"
+author: "Pirate Documents"
+description: "Follow the handoff between z_createbuildinstructions and z_buildrawtransaction, and recognize older examples with different arguments."
+tags: ["RPC","Transactions","Integration"]
+---
+<p>The preparing wallet chooses the payment details. A signing wallet then uses the builder instructions to create a transaction. Both steps can affect where funds go. Only process instructions you created or can independently verify.</p>
+<h2>z_createbuildinstructions</h2>
+<p>In Pirate 6.0.14, this method expects a source address and a recipient list, followed by optional minimum confirmations and fee. The recipient records carry the destination, ARRR amount and optional hexadecimal memo. The returned <code>transaction</code> field contains the builder instructions encoded as hex.</p>
+<p>The preparing wallet determines the change destination. Check the destination, amount, fee units and change routing before moving instructions between machines. Keep these records private.</p>
+<h2>Recognize the older input format</h2>
+<p>The older documentation shows explicit inputs with a transaction ID and output index. Pirate 6.0.14 has a separate <code>z_createbuildinstructionscoincontrol</code> method for explicit selection. Check that method’s help for its own fee and expiry rules. The argument lists are different.</p>
+<h2>z_buildrawtransaction</h2>
+<p>Takes a single hexadecimal instruction string. The signing wallet follows the change destination embedded by the preparing wallet, even if the signer has its own change configuration.</p>
+<p>The output is raw transaction data ready for a separate broadcast step. Creating it does not confirm a payment. If the instructions are unexpected or fail validation, stop and review the source wallet and transaction details.</p>
+<h2>Version and sources</h2>
+<p>Check the arguments in your node with <code>pirate-cli help z_createbuildinstructions</code>. This reference uses the Pirate 6.0.14 <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/rpc/rawtransaction.cpp" rel="noopener noreferrer">transaction builders</a>.</p>
+<p>Adapted from <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/docs/rpc/z_createbuildinstructions.md" rel="noopener noreferrer">z_createbuildinstructions</a>, <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/docs/rpc/z_buildrawtransaction.md" rel="noopener noreferrer">z_buildrawtransaction</a> in Pirate Chain Docs. Copyright (c) 2021 Pirate ARRR. <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/LICENSE" rel="noopener noreferrer">MIT license</a>.</p>

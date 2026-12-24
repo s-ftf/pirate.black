@@ -1,0 +1,26 @@
+---
+layout: document
+title: "Create and use a Pirate Chain paper wallet"
+author: "Pirate Documents"
+description: "Generate a Sapling address offline, identify which QR code to share and check incoming payments with a viewing key."
+tags: ["Wallets","Paper Wallet","Usage"]
+---
+<p>Work on your trusted offline computer in a private folder. Keep the screen out of view of other people and cameras. The resulting PDF contains everything needed to spend from the address.</p>
+<h2>Generate one new wallet</h2>
+<p>Choose a filename that does not already exist. The following example uses <code>arrr-offline-01.pdf</code>. Run only the command for your platform in the folder containing the verified program.</p>
+<ul>
+<li><strong>Linux or macOS</strong> — <code>./piratepaperwallet -z 1 --format pdf arrr-offline-01.pdf</code></li>
+<li><strong>Windows PowerShell</strong> — <code>.\piratepaperwallet.exe -z 1 --format pdf arrr-offline-01.pdf</code></li>
+</ul>
+<p>When the <a href="https://github.com/PirateNetwork/piratepaperwallet/blob/v0.4.0/README.md" rel="noopener noreferrer">generator</a> asks for extra randomness, type fresh random characters and press Enter. Never use an existing wallet phrase, password or private key for this prompt. Wait for the PDF to finish writing and open it locally while still offline.</p>
+<h2>Read the sheet</h2>
+<p>The <a href="https://github.com/PirateNetwork/piratepaperwallet/blob/v0.4.0/lib/src/pdf.rs#L163-L245" rel="noopener noreferrer">official PDF layout</a> puts several QR codes on one page. Check the printed label before scanning.</p>
+<ul>
+<li><strong>ARRR Receiving Address (Sapling)</strong> — Share only this address or its payment QR code with the sender. Cover the other sections when showing it. Check the copied address against the original.</li>
+<li><strong>Viewing Key</strong> — Keep it private. It can reveal account activity to someone who cannot spend from the address.</li>
+<li><strong>Seed Phrase and private key</strong> — Keep these offline and protected. Never send the PDF or a photograph of the sheet.</li>
+</ul>
+<p>Check the printed copy for clipped text or unreadable characters. Store the paper and any digital backup securely. Use a private printer you control and review <a href="https://www.ftc.gov/business-guidance/resources/digital-copier-data-security-guide-businesses" rel="noopener noreferrer">printer storage risks</a>.</p>
+<h2>Check an incoming payment</h2>
+<p>The generator cannot look up balances. If you choose to monitor the address from another device, use Stashi’s <a href="https://github.com/PirateNetwork/Stashi-Wallet/blob/main/docs/user-guide/getting-started.md" rel="noopener noreferrer">View only setup</a> and enter the Sapling viewing key in the matching field. Set a start height before the first payment. Let the scan finish and check <strong>Activity</strong>. Keep the spending key offline.</p>
+<p>If you later import the spending key into an online wallet, that key is no longer offline. Review <a href="https://github.com/PirateNetwork/Stashi-Wallet/blob/main/docs/user-guide/keys-and-accounts.md" rel="noopener noreferrer">Stashi’s key import guide</a> before making that choice.</p>

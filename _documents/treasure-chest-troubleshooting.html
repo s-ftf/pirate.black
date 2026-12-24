@@ -1,0 +1,27 @@
+---
+layout: document
+title: "Troubleshoot Treasure Chest on desktop"
+author: "Pirate Documents"
+description: "Check missing controls, sync progress and wallet history before rescanning or retrying a payment."
+tags: ["Wallets","Treasure Chest","Troubleshooting"]
+---
+<p>Choose the symptom you see. Keep your original wallet file and <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/doc/wallet-backup.md" rel="noopener noreferrer">backups</a> intact while you diagnose it.</p>
+<h2>Only the Overview tab is visible</h2>
+<p>Select <strong>Unlock</strong> on <strong>Overview</strong>. A <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/qt/pirateoceangui.cpp#L1388-L1436" rel="noopener noreferrer">locked wallet</a> hides Receive, Z-Send, Transactions and several File menu actions. If this is an offline signing computer, leave it offline. The <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/qt/pirateoceangui.cpp#L591-L650" rel="noopener noreferrer">signing layout</a> also hides network-dependent controls by design.</p>
+<h2>The wallet reports that the data directory is locked</h2>
+<p>Treasure Chest and the command-line daemon cannot both use the same <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/init.cpp" rel="noopener noreferrer">data directory</a>. Look for another running copy, including a minimized window. Close it normally and wait for shutdown to finish before starting the wallet again. Leave the lock and wallet files in place.</p>
+<h2>Sync seems stuck</h2>
+<ol>
+<li>Hover over the network icon. Check the connection count and whether network activity is disabled. If this is your normal online wallet, re-enable activity if you disabled it.</li>
+<li>Read the <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/qt/pirateoceangui.cpp#L1030-L1174" rel="noopener noreferrer">sync indicator</a>. Downloading headers, processing blocks and indexing on disk are different steps. Check whether the processed block count advances over time.</li>
+<li>Check free disk space and compare your version with the <a href="https://github.com/PirateNetwork/pirate/releases/latest" rel="noopener noreferrer">current release</a>. A wallet that is still catching up can omit recent payments.</li>
+</ol>
+<h2>A payment is missing after sync</h2>
+<p>Check the address in <strong>Receive</strong> and the transaction ID with the sender. If you restored from seed, make sure the address did not come from a separately imported key. Rescanning cannot supply a missing key.</p>
+<p>If the wallet has the right key and is up to date, unlock it and select <strong>File → Rescan</strong>. The <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/qt/walletview.cpp#L484-L557" rel="noopener noreferrer">rescan controls</a> require the wallet to be idle. Wait for the scan to finish before checking <strong>Transactions</strong> again.</p>
+<h2>Z-Send reports an insufficient balance</h2>
+<p>Compare the <strong>Pay From</strong> balance with the amount plus fee. The <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/qt/zsendcoinsdialog.cpp" rel="noopener noreferrer">send form</a> checks the selected source. If you already confirmed a payment, check <strong>Transactions</strong> and the recipient’s record before another attempt.</p>
+<h2>The Backup Wallet menu item is missing</h2>
+<p>The <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/qt/pirateoceangui.cpp#L475-L476" rel="noopener noreferrer">desktop application hides this command</a>. Review <strong>File → Show Seed Phrase</strong> in private and retain separate backups for imported keys. The <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/doc/wallet-backup.md" rel="noopener noreferrer">official backup guide</a> covers wallet file backups with the command-line client.</p>
+<h2>Need a clearer error message?</h2>
+<p>Use the <a href="{{ '/documents/node-debug-log/' | relative_url }}" rel="noopener noreferrer">debug log guide</a> to identify the first relevant message. Remove personal information before sharing an excerpt.</p>

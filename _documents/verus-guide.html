@@ -1,0 +1,24 @@
+---
+layout: document
+title: "Check ARRR and vARRR in Verus Desktop"
+author: "Pirate Documents"
+description: "Identify the correct chain, protect native wallet files and investigate an apparently empty Verus profile."
+tags: ["Third-party wallets","Verus","vARRR","Desktop"]
+---
+<p>Start with the asset name from your original records. <strong>ARRR</strong> belongs to Pirate Chain. <strong>vARRR</strong> has its own <a href="https://piratechain.com/v-arrr/" rel="noopener noreferrer">blockchain built on Verus</a>. A vARRR wallet cannot receive a native Pirate Chain payment.</p>
+<p>Pirate Chain described <a href="https://piratechain.com/blog/pirate-chain-february-2020-update/" rel="noopener noreferrer">ARRR integration with Verus Desktop in 2020</a> and <a href="https://piratechain.com/blog/pirate-chain-news-march-2024/" rel="noopener noreferrer">vARRR support on desktop and mobile in 2024</a>. Those announcements do not establish native ARRR support in a current Verus release. Check the exact asset and wallet mode in your installed version.</p>
+<h2>Installation</h2>
+<ol>
+<li>Download Verus Desktop for your operating system from <a href="https://verus.io/wallet" rel="noopener noreferrer">Verus</a>. Check the <a href="https://github.com/VerusCoin/Verus-Desktop/releases" rel="noopener noreferrer">release notes</a> for upgrade requirements. Back up any existing wallet files before installing an update.</li>
+<li>Open your existing profile or create a new one. In the wallet view, use the add-coin control to find the exact chain. Read the chain name and ticker together. <strong>Bridge.vARRR</strong> is a separate currency.</li>
+<li>Check the available wallet mode. A full node downloads and validates chain data, while lite mode consults a server. Verus Desktop <a href="https://github.com/VerusCoin/Verus-Desktop/blob/master/routes/api/native/coins.js" rel="noopener noreferrer">stores native wallets in local files</a>. Preserve a separate backup for each native wallet, along with any encryption credentials.</li>
+</ol>
+<h2>Usage</h2>
+<p>Select the chain and wait for synchronization. Open its receiving view and verify the selected account and address. Check whether the other wallet identifies the same chain. Adding both assets to a profile does not convert one into the other.</p>
+<p>If you are checking an older native ARRR wallet, confirm the included Pirate software supports the <a href="https://piratechain.com/blog/pirate-chain-monthly-update-october-2026/" rel="noopener noreferrer">Ironwood network upgrade</a> before relying on the balance or attempting a transaction. If you cannot establish compatibility, preserve a copy of the wallet and ask Verus for current recovery instructions.</p>
+<h2>Troubleshooting</h2>
+<ul>
+<li><strong>Only vARRR appears.</strong> Stop before sharing a deposit address. Use a wallet that explicitly supports native Pirate Chain for an ARRR payment.</li>
+<li><strong>The profile is empty after a reinstall.</strong> Check the profile, chain and wallet mode. Locate the original native wallet backups. Creating a fresh profile does not restore the previous files. Avoid replacing a wallet file until each copy is backed up.</li>
+<li><strong>Synchronization stalls.</strong> Record which chain is affected, the last block height and the Verus Desktop version. Check available disk space and the current release requirements before starting a lengthy rescan. Never upload a wallet file to a support thread.</li>
+</ul>

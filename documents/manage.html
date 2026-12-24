@@ -1,0 +1,116 @@
+---
+layout: blog
+wiki_manage: true
+title: Manage wiki
+permalink: /documents/manage/
+description: Prepare wallet and collection changes for Pirate Documents and submit them together for review.
+---
+<section id="wiki-manager" data-revision="{{ site.data.wiki_revision | escape }}"
+  data-site="{{ site.url | escape }}{{ site.baseurl | escape }}" data-base="{{ site.baseurl | escape }}"
+  data-endpoint="{{ site.submission_url | escape }}" data-key="{{ site.turnstile_site_key | escape }}"
+  data-repo="{{ site.repository | escape }}">
+  <header class="manage-intro">
+    <div>
+      <a href="{{ '/documents/' | relative_url }}">← Pirate Documents</a>
+      <h1>Manage wiki</h1>
+      <p>Propose wallet and collection changes in one GitHub pull request.</p>
+    </div>
+    <a class="action outline" href="https://github.com/{{ site.repository }}/pulls" target="_blank" rel="noopener noreferrer">Review pull requests ↗</a>
+  </header>
+  <noscript>Enable JavaScript to prepare wiki changes.</noscript>
+  <p id="load-status" role="status">Loading the wiki…</p>
+  <div id="workspace" hidden>
+    <div class="manage-columns">
+      <section class="manage-panel" id="composer" aria-labelledby="action-title">
+        <div class="manage-head">
+          <h2 id="action-title" tabindex="-1">New change</h2>
+          <button type="button" class="quiet" id="cancel" hidden>Cancel</button>
+        </div>
+        <div id="choices">
+          {% assign types = 'wallet,collection' | split: ',' %}
+          {% for type in types %}
+          <div class="manage-choice">
+            <h3>
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                {% if type == 'wallet' %}
+                <path d="M20 8H5a2.5 2.5 0 0 1-.5-5H18v5M2.5 5.5V19a2 2 0 0 0 2 2H20v-5m0-8v4"/>
+                <rect x="14" y="12" width="8" height="4" rx="1.5"/>
+                {% else %}
+                <path d="M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1zM2 10h20"/>
+                {% endif %}
+              </svg>
+              {{ type | capitalize }}s <span id="{{ type }}-count"></span>
+            </h3>
+            <div class="manage-tools">
+              <button type="button" data-action="add-{{ type }}" aria-label="Add {{ type }}">Add</button>
+              <button type="button" data-action="edit-{{ type }}" aria-label="Edit {{ type }}">Edit</button>
+              <button type="button" data-action="delete-{{ type }}" aria-label="Delete {{ type }}">Delete</button>
+            </div>
+            {% if type == 'wallet' %}
+            <p>Each wallet has three guides for installation, usage and troubleshooting.</p>
+            {% else %}
+            <p>Group entries by subject. A collection can contain one level of subcollections.</p>
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+        <form id="editor" autocomplete="off" hidden>
+          <label><span id="select-label"></span><select id="selected" required></select></label>
+          <label>Name<input id="title" maxlength="80" required></label>
+          <label>Short description<input id="description" maxlength="300" required></label>
+          <label>URL slug<input id="slug" maxlength="64" pattern="[a-z0-9]+(-[a-z0-9]+)*" required>
+            <small>Use lowercase letters, numbers and single hyphens. This stays the same if you rename it.</small>
+          </label>
+          <label>Wallet icon
+            <span class="icon-choice"><img alt="" width="32" height="32" id="icon-preview"><select id="icon"></select></span>
+          </label>
+          <label>Parent collection<select id="parent"></select></label>
+          <p id="impact"></p>
+          <label>Move existing pages to<select id="move-to" required></select></label>
+          <p id="problem" role="alert"></p>
+          <button class="action" id="save" type="submit">Add to proposal</button>
+        </form>
+      </section>
+
+      <section class="manage-panel" id="proposal" aria-labelledby="proposal-title">
+        <div class="manage-head">
+          <h2 id="proposal-title" tabindex="-1">Your proposal</h2>
+          <span id="total"></span>
+        </div>
+        <p id="empty">Choose a change on this page to start a proposal. The wiki stays as it is until a maintainer merges the pull request.</p>
+        <ol id="actions"></ol>
+        <div id="submission">
+          <p id="local-notice" hidden>Local preview only. You can plan changes here. Open the published wiki to submit them.</p>
+          <p id="auth-notice">Sign in with a GitHub account that has write access to this repository. The app requests write access to public repositories (<code>public_repo</code>). <a href="{{ '/blog/contributing.html' | relative_url }}">How it works</a></p>
+          <button class="action outline" id="sign-in" type="button" disabled>Sign in with GitHub</button>
+          <button class="quiet" id="cancel-login" type="button" hidden>Cancel sign-in</button>
+          <div id="verification"></div>
+          <button class="action" id="submit" type="button" disabled>Open pull request</button>
+        </div>
+        <div id="sent" hidden>
+          <h3>Submitted for review</h3>
+          <a class="action" target="_blank" rel="noopener noreferrer"></a>
+          <a href="{{ '/documents/manage/' | relative_url }}">Start a new proposal</a>
+        </div>
+        <div id="account" hidden>
+          <span class="github-person"><img width="26" height="26" alt="" referrerpolicy="no-referrer"><strong></strong></span>
+          <button type="button" class="quiet" id="sign-out">Sign out</button>
+        </div>
+        <p id="status" role="status"></p>
+      </section>
+    </div>
+
+    <section class="wiki-preview" aria-labelledby="preview-title">
+      <div class="manage-head">
+        <h2 id="preview-title">Current wiki</h2>
+        <span id="page-count"></span>
+      </div>
+      <div class="manage-columns">
+        <div><h3>Wallet guides</h3><ul id="planned-wallets"></ul></div>
+        <div><h3>Collections</h3><ul id="planned-collections"></ul></div>
+      </div>
+    </section>
+  </div>
+</section>
+<script type="application/json" id="wiki-config">{{ site.data.wiki | jsonify | replace: '<', '\u003c' }}</script>
+<script type="module" src="{{ '/assets/js/wiki-manage.js' | relative_url }}"></script>

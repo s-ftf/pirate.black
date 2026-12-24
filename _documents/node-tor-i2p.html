@@ -1,0 +1,21 @@
+---
+layout: document
+title: "Use existing Tor and I2P services with pirated"
+author: "Pirate Documents"
+description: "Connect the full node to system-managed Tor or i2pd and verify what happens when a private network is unavailable."
+tags: ["Reference","Node operators","Configuration","Tor","I2P"]
+---
+<p>The full node can manage bundled Tor and I2P processes. These settings are for operators already managing one or both services independently. Change only the relevant service, keep its control interface local and check the <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/init.cpp" rel="noopener noreferrer">options for your node version</a>.</p>
+<h2>Connect an existing Tor service</h2>
+<ol>
+<li>Confirm your Tor service has a local, authenticated control port. The documented defaults are <code>127.0.0.1:9051</code> for control and <code>127.0.0.1:9050</code> for SOCKS. Those endpoints have different jobs.</li>
+<li>If using cookie authentication, grant the node’s service account only the access it needs to read the control cookie. Keep the cookie and any control credentials private.</li>
+<li>In <code>PIRATE.conf</code>, <code>torautostart=0</code> leaves process management to the system. <code>listenonion=1</code> requests onion service publication. Check <code>torcontrol</code> and <code>torsocksport</code> if you use other ports.</li>
+<li>After a controlled restart, check the local log for successful control authentication. Look for the expected onion service under <code>localaddresses</code> in <code>pirate-cli getnetworkinfo</code>.</li>
+</ol>
+<h2>Connect an existing I2P router</h2>
+<p>Enable the local SAM interface in the router. The documented endpoint is <code>127.0.0.1:7656</code>. With <code>i2pdautostart=0</code>, specify <code>i2psam</code> explicitly. Check <code>i2pacceptincoming</code> against your inbound policy and confirm connectivity in the local node log.</p>
+<h2>Check relay behavior separately</h2>
+<p>Reaching an onion service does not prove that all traffic uses Tor. Review <code>privatetxrelay</code> and <code>privatetxrelayfallback</code> before relying on private relay. With fallback enabled, the node can relay over ordinary peers if no suitable private peer is connected.</p>
+<p>If you operate lightwalletd as well, confirm its published endpoints separately. The <a href="https://docs.piratechain.com/docs/guides/lite_daemon/" rel="noopener noreferrer">light service guide</a> explains how a failed Tor or I2P connection can leave ordinary listeners active.</p>
+<p>Adapted from <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/docs/guides/hidden_services.md" rel="noopener noreferrer">Hidden services</a> in Pirate Chain Docs. Copyright (c) 2021 Pirate ARRR. <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/LICENSE" rel="noopener noreferrer">MIT license</a>.</p>

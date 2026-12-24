@@ -1,0 +1,37 @@
+{% assign wiki_home = '/documents/' | relative_url %}
+<aside class="wiki-sidebar" id="collections">
+  <details class="wiki-drawer" open>
+    <summary>Collections</summary>
+    <nav aria-label="Wiki collections" class="wiki-tree">
+      {% if page.collection == 'documents' %}
+      <a href="{{ wiki_home }}" class="wiki-return">← Pirate Documents</a>
+      {% endif %}
+      {% for root in site.data.wiki_tree %}
+      <div class="wiki-branch">
+        <a href="{{ wiki_home }}#collection/{{ root.slug }}" data-folder="{{ root.slug }}" {% if page.wiki_group == root.slug %}aria-current="location"{% endif %}>
+          <span class="folder-icon" aria-hidden="true"></span>
+          <span>{{ root.title | escape }}</span><span class="wiki-count">{{ root.count }}</span>
+        </a>
+        {% if root.children.size > 0 %}
+        <div class="wiki-children">
+          {% for nested in root.children %}
+          <a href="{{ wiki_home }}#collection/{{ nested.slug }}" data-folder="{{ nested.slug }}" {% if page.wiki_group == nested.slug %}aria-current="location"{% endif %}>
+            <span>{{ nested.title | escape }}</span><span class="wiki-count">{{ nested.count }}</span>
+          </a>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+      {% endfor %}
+      {% if site.data.wiki.wallets.size > 0 %}
+      <a class="wiki-wallet-link" href="{{ wiki_home }}#wallet-guides"{% if page.wiki_wallet %} aria-current="location"{% endif %}>
+        <span class="wallet-icon" aria-hidden="true"></span><span>Wallet guides</span><span class="wiki-count">{{ site.data.wiki.wallets.size | times: 3 }}</span>
+      </a>
+      {% endif %}
+    </nav>
+  </details>
+  <a class="wiki-help" href="{{ '/blog/contributing.html' | relative_url }}">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L17 3a2.8 2.8 0 0 1 4 4L9 19l-5 1ZM15 5l4 4"/></svg>
+    Writing guide
+  </a>
+</aside>

@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -25,10 +27,12 @@
     <meta content="#1d1d1d" name="theme-color"/>
     <meta content="no-referrer" name="referrer"/>
     <link href="https://s-ftf.github.io/pirate.black/" rel="canonical"/>
+    <link href="feed.xml" rel="alternate" type="application/atom+xml" title="Pirate Chain Community Blog"/>
     <link href="https://s-ftf.github.io/pirate.black/sitemap.xml" rel="sitemap" type="application/xml"/>
     <meta content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" name="robots"/>
     <meta content="en_US" property="og:locale"/>
     <meta content="dark" name="color-scheme"/>
+    {% assign latest_articles = site.posts | slice: 0, 3 %}
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -209,26 +213,16 @@
           "@type": "ItemList",
           "@id": "https://s-ftf.github.io/pirate.black/#publication-items",
           "name": "Pirate publication",
-          "numberOfItems": 3,
+          "numberOfItems": {{ latest_articles | size }},
           "itemListElement": [
+            {% for post in latest_articles %}
             {
               "@type": "ListItem",
-              "position": 1,
-              "url": "https://medium.com/piratechain/consensus-exploit-of-14-october-2026-chain-restart-and-what-it-means-for-holders-2eb534e45146",
-              "name": "Consensus exploit of 14 October 2026, chain restart, and what it means for holders"
-            },
-            {
-              "@type": "ListItem",
-              "position": 2,
-              "url": "https://medium.com/piratechain/pirate-chain-monthly-update-january-2024-recap-49e8e451085f",
-              "name": "Pirate Chain Monthly Update January 2024 Recap"
-            },
-            {
-              "@type": "ListItem",
-              "position": 3,
-              "url": "https://medium.com/piratechain/pirate-chain-monthly-update-december-2023-recap-03257c04c8bd",
-              "name": "Pirate Chain Monthly Update December 2023 Recap"
-            }
+              "position": {{ forloop.index }},
+              "url": {{ post.url | absolute_url | jsonify }},
+              "name": {{ post.title | jsonify | replace: '<', '\u003c' }}
+            }{% unless forloop.last %},{% endunless %}
+            {% endfor %}
           ]
         }
       ]
@@ -238,9 +232,11 @@
     <link as="font" crossorigin="" href="assets/fonts/inter.woff2" rel="preload" type="font/woff2"/>
     <script src="assets/js/scroll-position.js?v=2">
     </script>
-    <link href="assets/css/base.css?v=3" rel="stylesheet"/>
-    <link href="assets/css/site.css?v=110" rel="stylesheet"/>
-    <script fetchpriority="low" src="assets/js/site.js?v=15" type="module">
+    <link href="assets/css/base.css?v=4" rel="stylesheet"/>
+    <link href="{{ '/assets/css/site-menu.css' | relative_url }}" rel="stylesheet"/>
+    <link href="assets/css/site.css?v=114" rel="stylesheet"/>
+    <link href="assets/css/footer.css" rel="stylesheet"/>
+    <script fetchpriority="low" src="assets/js/site.js?v=17" type="module">
     </script>
   </head>
   <body>
@@ -258,6 +254,9 @@
     <a class="skip-link" href="#main">
       Skip to content
     </a>
+    <nav class="site-navigation" aria-label="Site navigation">
+      {% include site-menu.html %}
+    </nav>
     <main id="main" itemscope="" itemtype="https://schema.org/CollectionPage" itemid="https://s-ftf.github.io/pirate.black/#page">
       <noscript>
         <p class="no-script wrap">
@@ -515,7 +514,7 @@
                 <a target="_blank" rel="noopener noreferrer" class="release-version" data-wallet-version="" data-no-external-icon="" href="https://github.com/PirateNetwork/Stashi-Wallet/releases/tag/v1.2.6">
                   v1.2.6 (release notes)
                 </a>
-                <a target="_blank" rel="noopener noreferrer" class="stashi-guide" data-no-external-icon="" href="https://piratenetwork.github.io/Stashi-Wallet/">
+                <a class="stashi-guide" data-no-external-icon="" href="documents/#stashi">
                   <img alt="" height="18" src="assets/img/stashi/user-guide.svg?v=5" width="18"/>
                   <span>
                     User guide
@@ -704,6 +703,7 @@
                 Store the blockchain locally and verify it on your own computer while sending and receiving shielded ARRR.
               </p>
               <div class="wallet-links">
+                <a href="documents/#treasure-chest">Wallet guides</a>
                 <a target="_blank" rel="noopener noreferrer" href="https://github.com/PirateNetwork/pirate">
                   Source code <span class="external-link-icon" aria-hidden="true"></span>
                 </a>
@@ -805,7 +805,7 @@
                 <a target="_blank" rel="noopener noreferrer" href="https://github.com/PirateNetwork/piratepaperwallet">
                   Source code <span class="external-link-icon" aria-hidden="true"></span>
                 </a>
-                <a target="_blank" rel="noopener noreferrer" href="https://github.com/PirateNetwork/piratepaperwallet">
+                <a href="documents/#paper-wallet">
                   Documentation <span class="external-link-icon" aria-hidden="true"></span>
                 </a>
               </div>
@@ -835,7 +835,7 @@
                 <a target="_blank" rel="noopener noreferrer" href="https://github.com/PirateNetwork/pirate">
                   Source code <span class="external-link-icon" aria-hidden="true"></span>
                 </a>
-                <a target="_blank" rel="noopener noreferrer" href="https://docs.piratechain.com/">
+                <a href="documents/#cli">
                   Documentation <span class="external-link-icon" aria-hidden="true"></span>
                 </a>
               </div>
@@ -860,17 +860,32 @@
               </a>
             </h2>
             <p>
-              From time to time, centralized exchanges and other third-party services choose to list ARRR. These services can be found online and operate independently of Pirate Chain.
+              Exchanges and other services that list ARRR operate independently of Pirate Chain. Check these market trackers to see which exchanges offer ARRR and which trading pairs they list.
             </p>
+            <nav class="exchange-trackers" aria-label="ARRR exchange listings">
+              <a href="https://coinmarketcap.com/currencies/pirate-chain/#section-coin-markets" target="_blank" rel="noopener noreferrer" aria-label="CoinMarketCap ARRR markets">
+                <img alt="" height="24" width="24" loading="lazy" src="assets/img/swaps/coinmarketcap.png"/>
+                CoinMarketCap
+              </a>
+              <a href="https://www.coingecko.com/en/coins/pirate-chain#markets" target="_blank" rel="noopener noreferrer" aria-label="CoinGecko ARRR markets">
+                <img alt="" height="24" width="24" loading="lazy" src="assets/img/swaps/coingecko.png"/>
+                CoinGecko
+              </a>
+              <a href="https://coinpaprika.com/coin/arrr-pirate#markets" target="_blank" rel="noopener noreferrer" aria-label="CoinPaprika ARRR markets">
+                <img alt="" height="24" width="24" loading="lazy" src="assets/img/swaps/coinpaprika.png"/>
+                CoinPaprika
+              </a>
+            </nav>
           </div>
           <div class="swaps-layout">
             <div class="swaps-copy">
               <h3 id="swaps-title">
-                ARRRtomic swaps
+                ARRRtomic swaps!
               </h3>
               <p class="swaps-description">
-                Atomic-swap support is built into the network, allowing you to exchange ARRR and LTC, across blockchains, directly from your private Pirate Chain wallet.
+                Trade ARRR for Litecoin directly with another person in Stashi. Each blockchain enforces its side of the swap, so neither trader has to hand their coins to an exchange.
               </p>
+              <a class="swaps-guide" href="{{ '/documents/atomic-swaps/' | relative_url }}">Read more about ARRRtomic swaps <span aria-hidden="true">→</span></a>
             </div>
             <a aria-labelledby="swap-stashi-title" class="swap-stashi" href="#stashi">
               <div class="swap-stashi-heading">
@@ -1170,7 +1185,7 @@
           Explore
         </h2>
         <div class="explore-grid">
-          <a target="_blank" rel="noopener noreferrer" class="explore-card" href="https://arrrmada.com/" data-no-external-icon>
+          <a target="_blank" rel="noopener noreferrer" class="explore-card" href="{{ site.data.resources.arrrmada.url }}" data-no-external-icon>
             <div class="explore-card-heading">
               <img alt="" class="explore-card-icon" height="80" loading="lazy" src="assets/img/explore/arrrmada-gold.svg" width="80"/>
               <h3>
@@ -1195,35 +1210,19 @@
         </div>
       </section>
       <section aria-labelledby="publications-title" class="section wrap" id="publications">
-        <h2 id="publications-title">
-          Pirate publication
-        </h2>
-        <div class="publication-list" id="publication-list">
-          <a target="_blank" rel="noopener noreferrer" class="publication-row" href="https://medium.com/piratechain/consensus-exploit-of-14-october-2026-chain-restart-and-what-it-means-for-holders-2eb534e45146?source=rss----b2ed2ef02cf0---4" itemscope="" itemtype="https://schema.org/Article" itemid="https://medium.com/piratechain/consensus-exploit-of-14-october-2026-chain-restart-and-what-it-means-for-holders-2eb534e45146">
-            <img alt="" class="publication-thumbnail" height="297" loading="lazy" src="assets/img/publications/2eb534e45146.webp" width="528" itemprop="image"/>
-            <div class="publication-copy">
-              <time datetime="2026-10-30" itemprop="datePublished">2026-10-30</time>
-              <h3 itemprop="headline">Consensus exploit of 14 October 2026, chain restart, and what it means for holders</h3>
-            </div>
-          </a>
-          <a target="_blank" rel="noopener noreferrer" class="publication-row" href="https://medium.com/piratechain/pirate-chain-monthly-update-january-2024-recap-49e8e451085f?source=rss----b2ed2ef02cf0---4" itemscope="" itemtype="https://schema.org/Article" itemid="https://medium.com/piratechain/pirate-chain-monthly-update-january-2024-recap-49e8e451085f">
-            <img alt="" class="publication-thumbnail" height="297" loading="lazy" src="assets/img/publications/49e8e451085f.webp" width="528" itemprop="image"/>
-            <div class="publication-copy">
-              <time datetime="2024-02-13" itemprop="datePublished">2024-02-13</time>
-              <h3 itemprop="headline">Pirate Chain Monthly Update January 2024 Recap</h3>
-            </div>
-          </a>
-          <a target="_blank" rel="noopener noreferrer" class="publication-row" href="https://medium.com/piratechain/pirate-chain-monthly-update-december-2023-recap-03257c04c8bd?source=rss----b2ed2ef02cf0---4" itemscope="" itemtype="https://schema.org/Article" itemid="https://medium.com/piratechain/pirate-chain-monthly-update-december-2023-recap-03257c04c8bd">
-            <img alt="" class="publication-thumbnail" height="297" loading="lazy" src="assets/img/publications/03257c04c8bd.webp" width="528" itemprop="image"/>
-            <div class="publication-copy">
-              <time datetime="2024-01-08" itemprop="datePublished">2024-01-08</time>
-              <h3 itemprop="headline">Pirate Chain Monthly Update December 2023 Recap</h3>
-            </div>
-          </a>
-        </div>
-        <p class="small muted" hidden="" id="publication-status">
-        </p>
+        <h2 id="publications-title">Pirate publication</h2>
         <div class="video-grid" id="videos">
+          {% for post in latest_articles %}
+          <article class="video-item">
+            <div class="video-player">
+              <a class="publication-card" href="{{ post.url | relative_url }}" aria-label="Read {{ post.title | escape }}" title="{{ post.title | escape }}">
+                <img alt="" width="640" height="360" loading="lazy" decoding="async" src="{{ post.image | default: '/assets/img/pirate-p-gold-scene.svg' | relative_url }}"/>
+              </a>
+            </div>
+            <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+            <p><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time></p>
+          </article>
+          {% endfor %}
           <article class="video-item" data-latest-video="">
             <div class="video-player">
               <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=8bIgfmtZijY" data-video-id="8bIgfmtZijY" aria-label="Play Pirate Chain Podcast | May 2026 (New Tech Explained) on YouTube">
@@ -1267,82 +1266,7 @@
           </a>
         </div>
       </section>
-      <section aria-label="Community and resources" class="section community-section" id="community">
-        <div class="wrap">
-          <div class="discord-row">
-            <a target="_blank" rel="noopener noreferrer" class="discord-link" href="https://discord.com/invite/sqrCJce">
-              <img alt="Pirate Chain Discord" height="242" loading="lazy" src="assets/img/discord.webp" width="877"/>
-            </a>
-          </div>
-          <div class="social-row">
-            <div class="social-x">
-              <div id="x-feed">
-                <article class="x-post" aria-label="Pirate Chain on X">
-                  <div class="x-post-header">
-                    <div class="x-post-profile">
-                      <img alt="" class="x-post-avatar" height="38" loading="lazy" src="assets/img/social/pirate-x-avatar.jpg" width="38"/>
-                      <a class="x-post-account" target="_blank" rel="noopener noreferrer" href="https://x.com/PirateChain">
-                        <strong>Pirate Chain</strong>
-                        <span>@PirateChain</span>
-                      </a>
-                    </div>
-                    <span class="x-post-brand" aria-hidden="true">
-                      <img alt="" height="20" src="assets/img/icons/x-twitter.svg" width="20"/>
-                    </span>
-                  </div>
-                  <p class="x-post-text" hidden></p>
-                  <div class="x-post-footer">
-                    <time hidden></time>
-                    <a target="_blank" rel="noopener noreferrer" href="https://x.com/PirateChain">View latest posts on X</a>
-                  </div>
-                </article>
-              </div>
-            </div>
-            <div class="social-links-column">
-              <nav aria-label="Resources" class="resources-background" id="resources">
-                <div class="resources-section">
-                  <div class="resource-links">
-                    <div class="resource-group">
-                      <a target="_blank" rel="noopener noreferrer" class="resource-github" href="https://github.com/PirateNetwork/pirate-docs">
-                        <img alt="" height="22" src="assets/img/os/github.svg" width="22"/>
-                        Documents
-                      </a>
-                      <a target="_blank" rel="noopener noreferrer" class="resource-github" href="https://xkosiusx.github.io/piratechain-timeline/#">
-                        <img alt="" height="22" src="assets/img/os/github.svg" width="22"/>
-                        Pirate history
-                      </a>
-                      <a target="_blank" rel="noopener noreferrer" class="resource-github" href="https://github.com/PirateNetwork/mediakit">
-                        <img alt="" height="22" src="assets/img/os/github.svg" width="22"/>
-                        Branding
-                      </a>
-                    </div>
-                    <div class="resource-group">
-                      <a target="_blank" rel="noopener noreferrer" class="resource-explorer" href="https://explorer.piratechain.com/">
-                        <img alt="" height="22" src="assets/img/pirate.svg" width="22"/>
-                        Explorer
-                      </a>
-                      <a target="_blank" rel="noopener noreferrer" class="resource-explorer" href="https://explorer.piratechain.com/stats">
-                        <img alt="" height="22" src="assets/img/pirate.svg" width="22"/>
-                        Statistics
-                      </a>
-                      <a class="resource-varrr" href="varrr.html">
-                        <img alt="" height="28" src="assets/img/explore/varrr-gold.svg" width="28"/>
-                        vARRR
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </nav>
-            </div>
-          </div>
-        </div>
-      </section>
     </main>
-    <footer aria-label="Pirate Chain" class="watch-footer home-footer">
-      <a class="footer-link" target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Mare_Liberum">
-        <img alt="" height="32" loading="lazy" src="assets/img/varrr/pirate-skull-gold.svg" width="32"/>
-        <span class="footer-motto">MareLiberum</span>
-      </a>
-    </footer>
+    {% include site-footer.html %}
   </body>
 </html>

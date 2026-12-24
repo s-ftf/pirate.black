@@ -1,0 +1,24 @@
+---
+layout: document
+title: "Build the Pirate daemon on Linux"
+author: "Pirate Documents"
+description: "Check the supported build environment, identify older Ubuntu, Debian and CentOS procedures and verify which daemon and CLI you installed."
+tags: ["Reference","Linux","Installation","Node operators"]
+---
+<p>Start with the <a href="https://github.com/PirateNetwork/pirate#build-pirate" rel="noopener noreferrer">Pirate build instructions</a> for the version and processor you intend to run. If you need a prebuilt package, see the <a href="https://github.com/PirateNetwork/pirate/releases" rel="noopener noreferrer">signed releases</a> and follow the project’s <a href="https://github.com/PirateNetwork/pirate#signed-releases" rel="noopener noreferrer">signature and checksum checks</a>.</p>
+<h2>Build from a reviewed revision</h2>
+<ol>
+<li>On a supported Linux host, use the dependency list for that platform and version. The current x86-64 guide lists Ubuntu 22.04 and 24.04. Use a clean build directory separate from any wallet data.</li>
+<li>Check out the desired release from <a href="https://github.com/PirateNetwork/pirate" rel="noopener noreferrer">PirateNetwork/pirate</a>. Follow its Linux build section for the correct target and parallelism. Avoid mixing source and build products from two releases.</li>
+<li>The project’s <code>./zcutil/fetch-params.sh</code> retrieves Sapling parameters. Check whether the files are already installed. They are required before running the node or tests and can be obtained separately from compilation.</li>
+<li>Confirm the binaries you intend to use with <code>command -v pirated</code> and <code>command -v pirate-cli</code>. Check both versions before connecting to existing data. Keep an independent backup of your wallet and configuration before an upgrade.</li>
+</ol>
+<h2>Recognize historical instructions</h2>
+<p>The early installation pages listed Ubuntu 18.04 and 20.04, Debian 9 and 10, and CentOS Linux 7 and 8. Their dependency names, compiler versions and system-wide shortcuts reflect those distributions.</p>
+<ul>
+<li>Older <strong>Ubuntu and Debian</strong> commands include the general <code>python</code> package. Check the current toolchain and Python 3 dependencies for your release.</li>
+<li>The old <strong>CentOS Linux</strong> procedure installed GCC 8.3 and changed system library paths. <a href="https://www.centos.org/centos-linux-eol/" rel="noopener noreferrer">CentOS Linux has reached end of life</a>. Choose a maintained build environment.</li>
+</ul>
+<h2>First start</h2>
+<p>Confirm the intended data directory and the private RPC configuration. Let the node synchronize before trusting wallet reports. <code>pirate-cli help</code> lists the connected daemon’s supported methods.</p>
+<p>Adapted from <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/docs/installation/index.md" rel="noopener noreferrer">Installation</a>, <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/docs/installation/ubuntu-deb.md" rel="noopener noreferrer">Ubuntu and Debian</a>, <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/docs/installation/centos.md" rel="noopener noreferrer">CentOS</a> in Pirate Chain Docs. Copyright (c) 2021 Pirate ARRR. <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/LICENSE" rel="noopener noreferrer">MIT license</a>.</p>

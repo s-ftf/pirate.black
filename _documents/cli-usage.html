@@ -1,0 +1,29 @@
+---
+layout: document
+title: "Check a node and back up the CLI wallet"
+author: "Pirate Documents"
+description: "Read sync status, create a shielded receiving address and make a wallet file backup without printing private keys."
+tags: ["Wallets","CLI / Node","Usage"]
+---
+<p>Use a terminal in the extracted folder while <strong>pirated</strong> is running. Examples use Linux and macOS. In Windows PowerShell, replace <code>./pirate-cli</code> with <code>.\pirate-cli.exe</code>. Run <code>./pirate-cli help</code> to see which commands this node supports.</p>
+<h2>Is the node current?</h2>
+<ol>
+<li>Run <code>./pirate-cli getconnectioncount</code> for the number of <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/rpc/net.cpp#L46-L65" rel="noopener noreferrer">connected peers</a>.</li>
+<li>Run <code>./pirate-cli getblockchaininfo</code>. The <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/rpc/blockchain.cpp#L1852-L1942" rel="noopener noreferrer">response</a> includes <strong>blocks</strong> for the height your node has processed, <strong>headers</strong> for the best header it knows and <strong>synced</strong> for the node’s sync status.</li>
+<li>If the node is catching up, repeat the check later. Compare the local height with the <a href="https://explorer.piratechain.com/" rel="noopener noreferrer">Pirate Chain explorer</a> without submitting an address or transaction ID.</li>
+</ol>
+<h2>Receive a payment</h2>
+<p>This section needs an enabled wallet. Check its <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/src/wallet/rpcwallet.cpp" rel="noopener noreferrer">wallet commands</a> locally before using them. Keep the terminal private because address lists and balances reveal wallet information.</p>
+<ol>
+<li>Read <code>./pirate-cli help z_getnewaddress</code>. When ready, run <code>./pirate-cli z_getnewaddress</code> once to create a receiving address. This changes the wallet.</li>
+<li>Check the address with <code>./pirate-cli z_listaddresses</code>. Give the sender only their intended address. Refresh the wallet backup after generating an address.</li>
+<li>After the payment confirms, run <code>./pirate-cli z_gettotalbalance</code>. By default this includes funds with at least one confirmation and excludes watch-only addresses.</li>
+</ol>
+<h2>Save a wallet file backup</h2>
+<p>The <a href="https://github.com/PirateNetwork/pirate/blob/v6.0.14-b14db80/doc/wallet-backup.md" rel="noopener noreferrer">Pirate Chain backup instructions</a> cover the Linux client. This procedure copies wallet data without displaying spending keys.</p>
+<ol>
+<li>Set <code>exportdir</code> in <code>PIRATE.conf</code> to a private directory you control. For a standard Linux installation this configuration file lives in <code>~/.komodo/PIRATE/</code>. Restart the daemon cleanly after a configuration change.</li>
+<li>Read <code>./pirate-cli help backupwallet</code>. For an unlocked wallet, choose a new alphanumeric filename. If <code>walletcopy01</code> is unused, run <code>./pirate-cli backupwallet walletcopy01</code>.</li>
+<li>Verify the file at the returned path. Protect it like the original wallet and keep a copy separate from the computer. Use a fresh name for each later backup.</li>
+</ol>
+<p>When you are done running the node, use <code>./pirate-cli stop</code> and wait for shutdown to finish.</p>

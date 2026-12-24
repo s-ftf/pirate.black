@@ -1,0 +1,24 @@
+---
+layout: document
+title: "Find and activate ARRR in Gleec DEX"
+author: "Pirate Documents"
+description: "Check asset availability, distinguish ARRR from vARRR and troubleshoot wallet activation in the Gleec web app."
+tags: ["Third-party wallets","Gleec DEX","ARRR","vARRR"]
+---
+<p><a href="https://piratechain.com/wallets/" rel="noopener noreferrer">Pirate Chain’s directory</a> lists both ARRR and vARRR for Gleec DEX. These assets use different blockchains. The steps below cover the web wallet. Gleec’s help pages still use the earlier Komodo Wallet name.</p>
+<h2>Installation</h2>
+<ol>
+<li>Start on the <a href="https://gleec.com/komodo/wallet/" rel="noopener noreferrer">Gleec wallet page</a> and follow its link to <a href="https://dex.gleec.com/" rel="noopener noreferrer">Gleec DEX</a>. Check the host before creating or opening a wallet. The web version runs in your browser.</li>
+<li>Choose the existing wallet if you have used this device before. For a new wallet, complete setup and keep an offline copy of the recovery phrase in the original order. Anyone with the phrase can access the wallet.</li>
+<li>Check the <a href="https://gleec.com/komodo/wallet/supported-assets/" rel="noopener noreferrer">supported assets list</a> and the asset picker inside your version. Verify that the exact asset is available before relying on the wallet.</li>
+</ol>
+<h2>Usage</h2>
+<p>Open <strong>Wallet → Add assets</strong>. Clear any protocol filters and search for <strong>ARRR</strong>. Select Pirate Chain for native ARRR. Choose <strong>vARRR</strong> only for the <a href="https://piratechain.com/v-arrr/" rel="noopener noreferrer">separate Verus-based chain</a>. Confirm with <strong>Add assets</strong> and wait for activation to finish. Gleec illustrates the <a href="https://gleec.com/komodo/docs/komodo-wallet/web/how-to-activate-assets-in-komodo-web-wallet/" rel="noopener noreferrer">asset selection screen</a>.</p>
+<p>Open the activated coin and select <strong>Receive</strong> to view its address and QR code. Verify the asset and the complete address in both wallets. Switching the displayed coin does not convert your balance. The <a href="https://gleec.com/komodo/docs/komodo-wallet/web/how-to-receive-funds-in-komodo-web-wallet/" rel="noopener noreferrer">receiving guide</a> shows where to find the address.</p>
+<h2>Troubleshooting</h2>
+<p><strong>Restoring a legacy Komodo or Gleec phrase in Stashi produces a different address.</strong> The wallets can derive different keys from the same words. Keep the original wallet intact. Follow the <a href="https://github.com/PirateNetwork/Stashi-Wallet/blob/main/docs/user-guide/migration.md#komodo-and-gleec" rel="noopener noreferrer">Stashi migration guide</a> for the funded ARRR account. It explains how to import that account’s spending key locally, choose a scan start before the first payment and check the specific imported address. Keep a separate offline backup of that key. Never send it to support.</p>
+<ul>
+<li><strong>The asset disappeared on another device.</strong> Check that you opened the same wallet. Gleec remembers activated assets on each device, so you may need to enable the coin again.</li>
+<li><strong>The search has no native ARRR entry.</strong> Check filters and client availability. A custom token contract on another network cannot activate native Pirate Chain.</li>
+<li><strong>Activation stalls or the address fails validation.</strong> Record the browser, exact ticker and error message. Contact <a href="https://gleec.com/komodo/contact/" rel="noopener noreferrer">Gleec</a> to confirm support for the address format. Keep local wallet data intact and never provide the recovery phrase.</li>
+</ul>

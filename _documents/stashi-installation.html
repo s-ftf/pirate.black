@@ -1,0 +1,29 @@
+---
+layout: document
+title: "Install Stashi on desktop or Android"
+author: "Pirate Documents"
+description: "Choose the right Stashi download, back up a new wallet or restore an existing one, and check the first scan."
+tags: ["Wallets","Stashi","Installation"]
+---
+<p>Stashi is a light wallet. It scans for your transactions using a light server, so you can get started without running a full node. Choose the device you plan to use and keep your recovery information offline.</p>
+<h2>Get the right app</h2>
+<ul>
+<li><strong>Android</strong> — Install <a href="https://play.google.com/store/apps/details?id=com.pirate.wallet" rel="noopener noreferrer">Stashi on Google Play</a> and use the store for updates. The official release also offers a V8 APK for 64-bit ARM devices.</li>
+<li><strong>Windows</strong> — Choose the Windows installer from the <a href="https://github.com/PirateNetwork/Stashi-Wallet/releases/latest" rel="noopener noreferrer">Stashi release</a>. The separate component downloads are for developers.</li>
+<li><strong>macOS</strong> — Choose the Mac disk image for Apple silicon or Intel. Check the signing information before opening it.</li>
+<li><strong>Linux</strong> — Use the x86_64 AppImage for a portable copy, the matching AMD64 or ARM64 Debian package, or the Flatpak if your system supports it.</li>
+<li><strong>iPhone and iPad</strong> — The <a href="https://github.com/PirateNetwork/Stashi-Wallet/blob/main/docs/user-guide/getting-started.md" rel="noopener noreferrer">installation guide</a> lists no standalone Stashi app for iOS. The iOS SDK is for developers. See <a href="https://piratechain.com/wallets/" rel="noopener noreferrer">other Pirate Chain wallets</a> for current options.</li>
+</ul>
+<p>For a manual download, follow the <a href="https://github.com/PirateNetwork/Stashi-Wallet/blob/main/docs/user-guide/settings-and-verification.md#verify-the-downloaded-release-files" rel="noopener noreferrer">release verification steps</a> before installation. Confirm the signing key fingerprint independently and check the signature for your file. Stop if verification fails. Never install a wallet sent in a private message.</p>
+<h2>Start a wallet</h2>
+<p>Open Stashi, select <strong>Get started</strong> and choose the option that matches your backup.</p>
+<figure><a href="https://github.com/PirateNetwork/Stashi-Wallet/blob/v1.3.3/docs/user-guide/images/setup-choices-desktop.png" rel="noopener noreferrer"><img src="{{ '/assets/img/documents/stashi-installation/329d483d3445a1be612b84fd.webp' | relative_url }}" alt="Stashi’s first setup screen offers Create new wallet, Import existing wallet and View only."></a><figcaption>The setup choices in the official Stashi guide. On a phone, scroll to see all options.</figcaption></figure>
+<ol>
+<li>For a fresh wallet, select <strong>Create new wallet</strong>. Set a unique local passphrase. This unlocks Stashi on this device.</li>
+<li>Write the 24 recovery words in order, offline and out of sight. Confirm the requested words, check the wallet name and finish setup.</li>
+<li>Store the words securely. Anyone with them can spend the funds. Keep separate backups of any spending keys you import later. See <a href="https://github.com/PirateNetwork/Stashi-Wallet/blob/main/docs/user-guide/security-and-backups.md" rel="noopener noreferrer">Stashi backup guidance</a>.</li>
+</ol>
+<h2>Restore an existing wallet</h2>
+<p>Choose <strong>Import existing wallet</strong>, select the language of your backup and enter the words only inside Stashi. Set a local passphrase. Choose a date or block height before your first payment, or <strong>I do not know</strong> to scan the full history. Choose <strong>View only</strong> instead if you have a viewing key and only need to monitor payments.</p>
+<p>Wait for <strong>Synced</strong>, then check <strong>Activity</strong> and the balance. Keep the old wallet until you have checked your accounts and any <a href="https://github.com/PirateNetwork/Stashi-Wallet/blob/main/docs/user-guide/migration.md" rel="noopener noreferrer">separately imported keys</a>.</p>
+<p>Screenshot © 2026 Pirate Chain Developers, <a href="https://github.com/PirateNetwork/Stashi-Wallet/blob/v1.3.3/LICENSE-MIT" rel="noopener noreferrer">MIT license</a>.</p>

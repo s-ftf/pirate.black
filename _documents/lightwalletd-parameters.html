@@ -1,0 +1,30 @@
+---
+layout: document
+title: "Check lightwalletd settings and ports"
+author: "Pirate Documents"
+description: "Look up gRPC, HTTP, TLS, cache and network options and troubleshoot older lightwalletd service configurations."
+tags: ["Reference","Node operators","Configuration","lightwalletd"]
+---
+<p>Start with <code>lightwalletd --help</code> on the installed binary. Earlier service files used <code>lited</code> and single-dash flags. The newer <a href="https://github.com/PirateNetwork/lightwalletd" rel="noopener noreferrer">PirateNetwork implementation</a> uses double-dash names and a disk cache.</p>
+<h2>Which settings take effect?</h2>
+<p>The documented order is command-line flags, environment variables, YAML configuration, then built-in defaults. <code>--config</code> selects the configuration file. The flag <code>--grpc-bind-addr</code> maps to the YAML key <code>grpc-bind-addr</code> and environment variable <code>GRPC_BIND_ADDR</code>.</p>
+<h2>Listeners and authentication</h2>
+<div class="article-table"><table>
+<thead><tr><th scope="col">Setting</th><th scope="col">Purpose</th></tr></thead>
+<tbody>
+<tr><td>--grpc-bind-addr</td><td>Client gRPC listener. The documented default is 127.0.0.1:9067.</td></tr>
+<tr><td>--http-bind-addr</td><td>Metrics and parameter downloads. The documented default is 127.0.0.1:9068.</td></tr>
+<tr><td>--tls-cert and --tls-key</td><td>Server certificate and protected private key. Keep TLS on every public connection.</td></tr>
+<tr><td>--pirate-conf-path</td><td>Location of the node configuration used for local RPC access.</td></tr>
+</tbody>
+</table></div>
+<p>Direct RPC overrides use <code>--rpcuser</code>, <code>--rpcpassword</code>, <code>--rpchost</code> and <code>--rpcport</code> together. Prefer a protected local configuration to putting passwords in process arguments. Keep testing, insecure logging and mock-node features disabled in production.</p>
+<h2>Data, logs and sync</h2>
+<ul>
+<li><code>--data-dir</code> controls on-disk block storage. Check free space and the service account’s permissions. The old <code>-cache-size</code> setting described an in-memory cache.</li>
+<li><code>--sync-from-height</code> requests another fetch from a chosen height. <code>--redownload</code> rebuilds the cache. Check the upstream node and plan downtime before either operation.</li>
+<li><code>--log-file</code> and <code>--log-level</code> select where and how much to log. Review permissions and retention before enabling additional diagnostics.</li>
+</ul>
+<h2>Optional networks</h2>
+<p><code>--tor-enable</code> uses the Tor control service. <code>--i2p-enable</code> uses the I2P SAM interface. Protect the identity files specified by <code>--tor-keys-file</code> and <code>--i2p-keys-file</code>. Review which ports each network publishes, especially the HTTP listener on Tor. Check both listeners after a restart.</p>
+<p>Adapted from <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/docs/guides/lited_params.md" rel="noopener noreferrer">Lightwalletd parameters</a> in Pirate Chain Docs. Copyright (c) 2021 Pirate ARRR. <a href="https://github.com/PirateNetwork/pirate-docs/blob/308257e22c854e6198e6d4a4299f4c6509cd161c/LICENSE" rel="noopener noreferrer">MIT license</a>.</p>
