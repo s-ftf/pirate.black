@@ -16,9 +16,9 @@
   <div class="menu-links">
     {% for resource in site.data.resources %}
     {% if resource[0] == 'mare' %}{% continue %}{% endif %}
-    <a href="{{ resource[1].url | escape }}" target="_blank" rel="noopener noreferrer">{{ resource[1].title | escape }}<span class="external-link-icon" aria-hidden="true"></span></a>
+    <a href="{{ resource[1].url | escape }}" data-resource="{{ resource[0] | escape }}" target="_blank" rel="noopener noreferrer">{{ resource[1].title | escape }}<span class="external-link-icon" aria-hidden="true"></span></a>
     {% endfor %}
-    <a href="{{ site.data.resources.discord.url | escape }}" target="_blank" rel="noopener noreferrer" title="Share feedback on Discord">Improve this site<span class="external-link-icon" aria-hidden="true"></span></a>
+    <a href="https://github.com/{{ site.repository | escape }}" data-resource="github" target="_blank" rel="noopener noreferrer" title="Contribute on GitHub">Improve this site<span class="external-link-icon" aria-hidden="true"></span></a>
   </div>
 </div>
 <script type="module" src="{{ '/assets/js/site-menu.js' | relative_url }}"></script>

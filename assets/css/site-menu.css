@@ -67,7 +67,7 @@
 
 .menu-links {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   column-gap: 14px;
   padding-top: 8px;
   margin-top: 8px;
@@ -75,9 +75,32 @@
   font-size: 14px;
   color: #d1d3cb;
 }
-.menu-links .external-link-icon { color: #d8bc6a; font-size: 12px; margin-left: 8px; }
+
+.menu-links [data-resource="history"],
+.menu-links [data-resource="branding"],
+.menu-links [data-resource="github"] { --menu-icon: url("../img/os/github.svg"); }
+.menu-links [data-resource="explorer"],
+.menu-links [data-resource="statistics"] { --menu-icon: url("../img/pirate.svg"); }
+.menu-links [data-resource="discord"] { --menu-icon: url("../img/icons/discord.svg"); }
+.menu-links [data-resource="x"] { --menu-icon: url("../img/icons/x-twitter.svg"); }
+.menu-links [data-resource="arrrmada"] { --menu-icon: url("../img/explore/arrrmada-gold.svg"); }
+
+.menu-links [data-resource]::before {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-right: 8px;
+  background: #d8bc6a;
+  -webkit-mask: var(--menu-icon) center / contain no-repeat;
+  mask: var(--menu-icon) center / contain no-repeat;
+}
+
+.menu-links .external-link-icon { color: #d8bc6a; font-size: 12px; margin-left: 6px; }
 
 @media (max-width: 380px) {
-  #site-menu { padding-inline: 12px; font-size: 14px; }
-  .menu-links { font-size: 13px; }
+  #site-menu { padding-inline: 10px; font-size: 14px; }
+  .menu-links { font-size: 13px; column-gap: 8px; }
+  .menu-links [data-resource]::before { width: 16px; height: 16px; margin-right: 5px; }
+  .menu-links .external-link-icon { margin-left: 4px; font-size: 11px; }
 }

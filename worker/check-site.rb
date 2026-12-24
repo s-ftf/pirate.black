@@ -47,7 +47,9 @@ missing = community.scan(/href="([^"]+)"/).flatten - destinations
 abort "Menu missing footer links: #{missing.join(', ')}" unless missing.empty?
 abort "Footer motto in menu" if destinations.include?(motto[/href="([^"]+)"/, 1])
 discord = community[/class="discord-link" href="([^"]+)"/, 1]
-abort "Missing Discord feedback link" unless menu.match?(/<a href="#{Regexp.escape(discord)}"[^>]*>Improve this site</)
+abort "Expected one Discord menu link" unless destinations.count(discord) == 1
+repository = "https://github.com/#{config.fetch("repository")}"
+abort "Missing GitHub contribution link" unless menu.match?(/<a href="#{Regexp.escape(repository)}"[^>]*>Improve this site</)
 editor = File.read("_site/blog/write.html")[%r{<div id="compose".*?<form}m]
 abort "Missing editor writing guide" unless editor&.match?(%r{href="#{base}/blog/contributing\.html"[^>]*>Writing guide<})
 Dir.glob("_site/**/*.html").each do |path|
