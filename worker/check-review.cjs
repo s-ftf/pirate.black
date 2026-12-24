@@ -59,6 +59,23 @@ module.exports = async function checkReview(page, site) {
     await cover.evaluate(img => img.decode());
     assert.equal(await cover.getAttribute('src'), raw + image);
 
+    // Compare an imported article with Jekyll's output, including its byline
+    // and section links. Ignore indentation and the different image hosts.
+    const archive = '2026-12-02-the-price-of-centralization-why-pirate-chain-is-building-beyond-centralized-exchanges';
+    const archived = {filename: '_posts/' + archive + '.html', status: 'modified'};
+    source.set(archived.filename, readFileSync(archived.filename, 'utf8'));
+    const layout = () => page.locator('.story').evaluate(story => ({
+      byline: [...story.querySelector('.byline').children].map(item => item.textContent.trim()),
+      summary: story.querySelector('.summary').textContent,
+      sections: [...story.querySelectorAll('.article-contents a')].map(a => a.hash),
+      images: [...story.querySelectorAll('img:not([hidden])')].map(img => img.src.split('/').pop()),
+      body: story.querySelector('.prose').innerText
+    }));
+    await page.goto(site + 'blog/' + archive + '/');
+    const published = await layout();
+    await open(post.branch, [archived]);
+    assert.deepEqual(await layout(), published);
+
     const branch = 'documents/' + 'a'.repeat(24);
     const guide = makePost({
       original: null, title: 'New wiki entry', description: 'First submission.', tags: ['Guides'],

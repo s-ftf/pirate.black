@@ -113,7 +113,7 @@ function renderStory(data, id, docs) {
     const medium = JSON.parse($('#review-sources').textContent)?.[id];
     if (medium) {
       story.lang = medium.lang;
-      credits.append(link(medium.url, 'Medium edition', 'archive-source'));
+      credits.append(link(medium.url, 'Medium edition ↗', 'archive-source'));
     }
   }
   story.querySelector('h1').textContent = data.title;
