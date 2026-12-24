@@ -1,0 +1,186 @@
+---
+layout: post
+title: "PirateChain raises anchor on the Shopify Plugin"
+author: "PirateChain"
+description: "Shopify merchants could use a script from TuringLabs to accept ARRR directly. The 2019 setup still required the shop owner to confirm payments by hand."
+tags: ["Ecommerce Solution","Privacy","Ecommerce","Cryptocurrency","Pirates"]
+image: "/assets/img/blog/2019-03-16-piratechain-raises-anchor-on-the-shopify-plugin/74b01ff3672f772cdef13eda.webp"
+image_alt: "PirateChain raises anchor on the Shopify Plugin"
+---
+<img src="{{ '/assets/img/blog/2019-03-16-piratechain-raises-anchor-on-the-shopify-plugin/74b01ff3672f772cdef13eda.webp' | relative_url }}" alt="PirateChain raises anchor on the Shopify Plugin">
+<p>Disclaimer: This guide assumes you already have a Shopify shop running. It also assumes you have read through the <a href="https://medium.com/@PirateChain/pirateocean-wallet-guide-1cb80f70364c" rel="noopener noreferrer">PirateOcean wallet setup guide</a> and acquired an ARRR address that begins with zs and backed up the Private keys and/or wallet.dat safely. If you have not yet, please do so first.</p>
+<p>Special thanks to <a href="https://medium.com/u/455aaa288c72" rel="noopener noreferrer">TuringLabs</a> for getting this script done and functional. We did not know it was them at first but we are very grateful for their work on it.</p>
+<h2>Let’s Get StARRRted!</h2>
+<p>This guide will help you accept ARRR cryptocurrency as a payment method on Shopify. Getting a Shopify Cryptocurrency payment method usually requires their centralized service, but with the help of <a href="https://www.humanaction.io/" rel="noopener noreferrer">HumanAction.io</a> and their ARRR Script, we can now provide for all Shopify users to control the payments on their own with no middleman fees!</p>
+<p>Keep in mind, Shopify does not support third party plugins so the payment processing must be acknowledged and completed manually, and we will provide a guide and a quick reference link to provide your customers to in order to achieve this quickly.</p>
+<p>This script will automatically convert the total price of your goods to include shipping into an $ARRR value, and it will provide the buyer with your own address that you have set. The clients should put their TXID in the comments section to facilitate linking orders with payments.</p>
+<p>- Once the order has been placed by the customer, you will receive a notification from Shopify.</p>
+<p>- You will then verify in your wallet that you have received the funds.</p>
+<p>This can take up to 10 minutes so check your wallet and make sure you were paid the proper amount before accepting the order!</p>
+<p>- Once funds are received, be sure to send them to a separate address in this wallet so new orders don’t have their incoming amounts colliding making accounting a bit more work.</p>
+<p>In the next few months, we will work with Shopify to include our payment option as a native option on their plugin which should make this process easier.</p>
+<p>If you experience any issues during this setup guide, you can reach out to our <a href="https://pirate.black/discord/" rel="noopener noreferrer">support community in Discord 24 hours a day.</a></p>
+<h2>Follow these simple steps to add this to your Shopify store:</h2>
+<p><strong>Step One:</strong></p>
+<p>From your Shopify admin home page, click on Settings.</p>
+<figure><img src="{{ '/assets/img/blog/2019-03-16-piratechain-raises-anchor-on-the-shopify-plugin/a4a345611d16e292a8ca79e6.webp' | relative_url }}" alt="Click on settings on your admin home page"><figcaption>Click on settings on your admin home page</figcaption></figure>
+<p><strong>Step Two:</strong></p>
+<p>Click on Payment Providers.</p>
+<figure><img src="{{ '/assets/img/blog/2019-03-16-piratechain-raises-anchor-on-the-shopify-plugin/989df0fffe927dae0607f74d.webp' | relative_url }}" alt="Click on “Payment Providers”"><figcaption>Click on “Payment Providers”</figcaption></figure>
+<p><strong>Step Three:</strong></p>
+<p>In the Manual Payments Menu, use the scroll drop down to choose “Activate a custom payment”</p>
+<p>Name this option — ARRR payment. This is important.</p>
+<p>In the bottom section labelled “Payment instructions” you can include a custom note to your customers about the manual processing.</p>
+<p>“Once your order is complete and you go through the check out process, you will be asked to send an exact amount of ARRR to complete the transaction.</p>
+<p>We will monitor our records and notify you by email once your payment has been received.”</p>
+<figure><img src="{{ '/assets/img/blog/2019-03-16-piratechain-raises-anchor-on-the-shopify-plugin/0b10e222c74052cdb6c52626.webp' | relative_url }}" alt="Make sure to label this ARRR Payment"><figcaption>Make sure to label this ARRR Payment</figcaption></figure>
+<p><strong>Step Four:</strong></p>
+<p>Return to your Shopify Admin page, this time choose “Checkout”.</p>
+<p>At the bottom is a box labelled Additional Scripts. Copy and paste the script at the end of this guide in that box.</p>
+<img src="{{ '/assets/img/blog/2019-03-16-piratechain-raises-anchor-on-the-shopify-plugin/7369d6d3510b43718d19862f.webp' | relative_url }}" alt="Follow these simple steps to add this to your Shopify store: · 5">
+<p><strong>Step Five:</strong></p>
+<p>In this “Additional Scripts” box, you want to edit the address field to show your wallet address you received when setting up your PirateOcean wallet.</p>
+<p>YOUR ADDRESS HERE needs to be replaced with a pirate address that starts with zs.</p>
+<p>It is the 5th line down in the script.</p>
+<p>There is only one place you need to do this.</p>
+<figure><img src="{{ '/assets/img/blog/2019-03-16-piratechain-raises-anchor-on-the-shopify-plugin/49fb28e61fc56b6bf2eb2cc7.webp' | relative_url }}" alt="window.arrrAddress = ‘YOUR ADDRESS HERE’; — Do not put the ‘ or ;"><figcaption>window.arrrAddress = ‘YOUR ADDRESS HERE’; — Do not put the ‘ or ;</figcaption></figure>
+<p>Save your changes, refresh your shop and now at checkout, clients are able to manually choose an ARRR payment option.</p>
+<h2>All Done!</h2>
+<p>If you have any issues, please reach out to our community development and support team in Discord. This can be done on PC or Mobile as Discord also has a mobile app.</p>
+<p>If you wish to support the producer of this Script, please stop by <a href="http://www.humanaction.io/" rel="noopener noreferrer">www.HumanAction.io</a> and purchase some gear, maybe with ARRR. Follow them on Twitter, <a href="http://twitter.com/humanaction" rel="noopener noreferrer">@humanaction</a>.io or in discord <a href="http://twitter.com/human" rel="noopener noreferrer">@human</a> action#7575.</p>
+<p>They have a KMD donation address you can donate to and any assistance I am sure is appreciated.</p>
+<p>RFo1bMdK2jh2ZaeaU6Y7pCvtsaUsnaEbXp — Human Action</p>
+<figure><img src="{{ '/assets/img/blog/2019-03-16-piratechain-raises-anchor-on-the-shopify-plugin/4cfff4ef61f28bbda14e0d52.webp' | relative_url }}" alt="Human Action KMD QR code for donations"><figcaption>Human Action KMD QR code for donations</figcaption></figure>
+<p>Thank you very much for your efforts and your selfless act to provide this plugin to the community.</p>
+<p>We salute you captain!</p>
+<p>Happy shopping, selling and sailing!</p>
+<p>— — — — — — — —Begin Script — — — — — — — — — — — — — — — — — —</p>
+<p><code>&#123;% if &#123;&#123;checkout.transactions[0].gateway}} == &quot;ARRR payment&quot; %}</code></p>
+<p><code>&lt;br&gt;&lt;br&gt;</code></p>
+<p><code>&lt;div id=&quot;root&quot;&gt;&lt;/div&gt;</code></p>
+<p><code>&lt;script&gt;</code></p>
+<p><code>window.arrrAddress = &quot;YOUR ADDRESS HERE&quot;;</code></p>
+<p><code>const app = document.getElementById('root');</code></p>
+<p><code>const container = document.createElement('div');</code></p>
+<p><code>app.setAttribute('class', 'content-box');</code></p>
+<p><code>app.appendChild(container);</code></p>
+<p><code>const container2 = document.createElement('div');</code></p>
+<p><code>container2.setAttribute('class', 'content-box__row');</code></p>
+<p><code>var head = document.createElement('H2');</code></p>
+<p><code>head.textContent = &quot;Payment Required&quot;;</code></p>
+<p><code>app.appendChild(container2);</code></p>
+<p><code>container2.appendChild(head);</code></p>
+<p><code>const container3 = document.createElement('div');</code></p>
+<p><code>container3.setAttribute('class', 'content-box__row');</code></p>
+<p><code>app.appendChild(container3);</code></p>
+<p><code>var request = new XMLHttpRequest();</code></p>
+<p><code>var partial = &#123;&#123;checkout.total_price}};</code></p>
+<p><code>var partstring = partial.toString();</code></p>
+<p><code>var integer = partstring.substring(0, partstring.length - 2);</code></p>
+<p><code>var float = partstring.substring(partstring.length, partstring.length - 2);</code></p>
+<p><code>var amount = parseFloat(integer+'.'+float);</code></p>
+<p><code>var order_number = &#123;&#123;checkout.order_number}};</code></p>
+<p><code>request.open('GET', '</code><a href="https://api.coingecko.com/api/v3/coins/pirate-chain'" rel="noopener noreferrer"><code>https://api.coingecko.com/api/v3/coins/pirate-chain'</code></a><code>, true);</code></p>
+<p><code>request.onload = function () &#123;</code></p>
+<p><code>// Begin accessing JSON data here</code></p>
+<p><code>var data = JSON.parse(this.response);</code></p>
+<p><code>var price = data.market_data.current_price.usd;</code></p>
+<p><code>if (request.status &gt;= 200 &amp;&amp; request.status &lt; 400) &#123;</code></p>
+<p><code>var arrrNeeded = parseInt(amount / price) + 2;</code></p>
+<p><code>arrrNeeded = arrrNeeded.toString();</code></p>
+<p><code>var arrrFormat = arrrNeeded + '.' + order_number;</code></p>
+<p><code>const p = document.createElement('p');</code></p>
+<p><code>p.textContent = `Please send payment of $&#123;arrrFormat} arrr to address: ` + window.arrrAddress;</code></p>
+<p><code>container3.appendChild(p);</code></p>
+<p><code>const br = document.createElement('br');</code></p>
+<p><code>container3.appendChild(br);</code></p>
+<p><code>const p2 = document.createElement('p');</code></p>
+<p><code>p2.textContent = 'This is your order number: &#123;&#123;checkout.order_number}}';</code></p>
+<p><code>container3.appendChild(p2);</code></p>
+<p><code>container3.appendChild(br);</code></p>
+<p><code>const p3 = document.createElement('p');</code></p>
+<p><code>p3.textContent = 'Please complete payment in the next 5 minutes. Please right click the outgoing transaction in your wallet after it is sent and choose, &quot;Copy Transaction ID&quot; and paste that in the order comments.';</code></p>
+<p><code>container3.appendChild(p3);</code></p>
+<p><code>container3.appendChild(br);</code></p>
+<p><code>const qr= document.createElement('img');</code></p>
+<p><code>qr.src = `</code><a href="https://chart.googleapis.com/chart?cht=qr&amp;chl=arrr:`" rel="noopener noreferrer"><code>https://chart.googleapis.com/chart?cht=qr&amp;chl=arrr:`</code></a><code> + window.arrrAddress + `%3amount=$&#123;arrrFormat}&amp;chs=300x300&amp;chld=L|0`;</code></p>
+<p><code>container3.appendChild(qr);</code></p>
+<p><code>} else &#123;</code></p>
+<p><code>const errorMessage = document.createElement('p');</code></p>
+<p><code>errorMessage.textContent = `Sorry it's not working! Try refreshing the page.`;</code></p>
+<p><code>app.appendChild(errorMessage);</code></p>
+<p><code>}</code></p>
+<p><code>}</code></p>
+<p><code>request.send();</code></p>
+<p><code>&lt;/script&gt;</code></p>
+<p><code>&#123;% endif %}</code></p>
+<p>— — — — — — — — — — — End ARRR Script — — — — — — — — — — — — —</p>
+<p>— — — — — — — — — — —Begin VRSC Script — — — — — — — — — — — — —</p>
+<p><code>&#123;% if &#123;&#123;checkout.transactions[0].gateway}} == &quot;VRSC payment&quot; %}</code></p>
+<p><code>&lt;br&gt;&lt;br&gt;</code></p>
+<p><code>&lt;div id=&quot;root&quot;&gt;&lt;/div&gt;</code></p>
+<p><code>&lt;script&gt;</code></p>
+<p><code>window.vrscAddress = &quot;YOUR ADDRESS HERE&quot;;</code></p>
+<p><code>const app = document.getElementById('root');</code></p>
+<p><code>const container = document.createElement('div');</code></p>
+<p><code>app.setAttribute('class', 'content-box');</code></p>
+<p><code>app.appendChild(container);</code></p>
+<p><code>const container2 = document.createElement('div');</code></p>
+<p><code>container2.setAttribute('class', 'content-box__row');</code></p>
+<p><code>var head = document.createElement('H2');</code></p>
+<p><code>head.textContent = &quot;Payment Required&quot;;</code></p>
+<p><code>app.appendChild(container2);</code></p>
+<p><code>container2.appendChild(head);</code></p>
+<p><code>const container3 = document.createElement('div');</code></p>
+<p><code>container3.setAttribute('class', 'content-box__row');</code></p>
+<p><code>app.appendChild(container3);</code></p>
+<p><code>var request = new XMLHttpRequest();</code></p>
+<p><code>var partial = &#123;&#123;checkout.total_price}};</code></p>
+<p><code>var partstring = partial.toString();</code></p>
+<p><code>var integer = partstring.substring(0, partstring.length - 2);</code></p>
+<p><code>var float = partstring.substring(partstring.length, partstring.length - 2);</code></p>
+<p><code>var amount = parseFloat(integer+'.'+float);</code></p>
+<p><code>var order_number = &#123;&#123;checkout.order_number}};</code></p>
+<p><code>request.open('GET', '</code><a href="https://api.coingecko.com/api/v3/coins/verus-coin'" rel="noopener noreferrer"><code>https://api.coingecko.com/api/v3/coins/verus-coin'</code></a><code>, true);</code></p>
+<p><code>request.onload = function () &#123;</code></p>
+<p><code>// Begin accessing JSON data here</code></p>
+<p><code>var data = JSON.parse(this.response);</code></p>
+<p><code>var price = data.market_data.current_price.usd;</code></p>
+<p><code>if (request.status &gt;= 200 &amp;&amp; request.status &lt; 400) &#123;</code></p>
+<p><code>var vrscNeeded = parseInt(amount / price) + 2;</code></p>
+<p><code>vrscNeeded = vrscNeeded.toString();</code></p>
+<p><code>var vrscFormat = vrscNeeded + '.' + order_number;</code></p>
+<p><code>const p = document.createElement('p');</code></p>
+<p><code>p.textContent = `Please send payment of $&#123;vrscFormat} vrsc to address: ` + window.vrscAddress;</code></p>
+<p><code>container3.appendChild(p);</code></p>
+<p><code>const br = document.createElement('br');</code></p>
+<p><code>container3.appendChild(br);</code></p>
+<p><code>const p2 = document.createElement('p');</code></p>
+<p><code>p2.textContent = 'This is your order number: &#123;&#123;checkout.order_number}}';</code></p>
+<p><code>container3.appendChild(p2);</code></p>
+<p><code>container3.appendChild(br);</code></p>
+<p><code>const p3 = document.createElement('p');</code></p>
+<p><code>p3.textContent = 'Please complete payment in the next 15 minutes.';</code></p>
+<p><code>container3.appendChild(p3);</code></p>
+<p><code>container3.appendChild(br);</code></p>
+<p><code>const qr= document.createElement('img');</code></p>
+<p><code>qr.src = `</code><a href="https://chart.googleapis.com/chart?cht=qr&amp;chl=vrsc:`" rel="noopener noreferrer"><code>https://chart.googleapis.com/chart?cht=qr&amp;chl=vrsc:`</code></a><code> + window.vrscAddress + `%3amount=$&#123;vrscFormat}&amp;chs=300x300&amp;chld=L|0`;</code></p>
+<p><code>container3.appendChild(qr);</code></p>
+<p><code>} else &#123;</code></p>
+<p><code>const errorMessage = document.createElement('p');</code></p>
+<p><code>errorMessage.textContent = `Sorry it's not working! Try refreshing the page.`;</code></p>
+<p><code>app.appendChild(errorMessage);</code></p>
+<p><code>}</code></p>
+<p><code>}</code></p>
+<p><code>request.send();</code></p>
+<p><code>&lt;/script&gt;</code></p>
+<p><code>&#123;% endif %}</code></p>
+<p>— — — — — — — — — — — End VRSC Script — — — — — — — — — — — — —</p>
+<p>Thank you for reading,</p>
+<p>Written by <a href="https://twitter.com/2ndOldest" rel="noopener noreferrer">FishyGuts @2ndoldest on Twitter</a> — @FishyGuts#5085 on discord</p>
+<p><strong>Follow PirateChain on Social Media!</strong></p>
+<p><a href="https://twitter.com/PirateChain" rel="noopener noreferrer">Twitter</a></p>
+<p><a href="https://www.instagram.com/piratechain" rel="noopener noreferrer">Instagram</a></p>
+<p><a href="https://www.reddit.com/r/PirateChain" rel="noopener noreferrer">Reddit</a></p>
+<p><a href="https://www.facebook.com/PirateChain/" rel="noopener noreferrer">Facebook</a></p>
+<p><a href="https://pirate.black/discord/" rel="noopener noreferrer">Discord</a></p>

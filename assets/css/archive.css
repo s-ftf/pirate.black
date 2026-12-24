@@ -1,7 +1,7 @@
 #filters {
   display: grid;
   flex: none;
-  grid-template-columns: 180px 160px 116px;
+  grid-template-columns: 170px 144px 150px 106px;
 }
 .archive-results, #pagination {
   display: flex;
@@ -14,7 +14,7 @@
   margin-bottom: 8px;
   font: 12px/1.6 var(--mono);
 }
-.archive-results .quiet { font: 13px var(--sans); color: var(--gold); }
+.archive-results .quiet { margin-left: auto; font: 13px var(--sans); color: var(--gold); }
 .archive-results .quiet:hover { color: var(--gold-light); text-decoration: underline; }
 
 #articles {
@@ -22,24 +22,23 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: clamp(24px, 3vw, 36px);
 }
-.entry { grid-column: 1 / -1; }
-.entry:has(~ .entry:not([hidden])) { margin-bottom: 100px; }
-.read-more { display: none; }
-
-/* Filtering and paging hide entries in place. Only entries following a
-   visible sibling become cards, leaving the first result full width. */
-.entry:not([hidden]) ~ .entry {
+.entry {
   position: relative;
-  grid-column: auto;
+  display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 1fr;
-  align-items: stretch;
-  gap: 0;
-  border: 0;
-  padding: 0;
+  overflow-wrap: anywhere;
   margin-bottom: clamp(32px, 4vw, 52px);
 
-  .entry-art { aspect-ratio: 16/9; }
+  .entry-art {
+    aspect-ratio: 16/9;
+    background: var(--paper);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .entry-art img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .25s; }
+  .entry-art:hover img { transform: scale(1.025); }
+  .entry-art img.placeholder { object-fit: contain; }
   .entry-copy {
     display: flex;
     flex-direction: column;
@@ -68,8 +67,10 @@
     margin: 0 0 10px;
     font-size: clamp(22px, 2.3vw, 28px);
     line-height: 1.24;
+    letter-spacing: -.025em;
+    text-wrap: pretty;
   }
-  p { margin-block: 16px 22px; }
+  p { margin-block: 16px 22px; font-size: 16px; max-width: 64ch; color: var(--copy); }
   .topics { display: none; }
   .read-more {
     display: inline-flex;
@@ -94,12 +95,17 @@
 }
 #pagination button:enabled:hover { color: var(--gold-light); text-decoration: underline; text-underline-offset: 4px; }
 
+@media (min-width: 981px) and (max-width: 1080px) {
+  #filters { grid-template-columns: 180px 160px; }
+}
 @media (max-width: 740px) {
   #articles { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 680px) {
-  #filters { grid-template-columns: 1fr 116px; }
-  #filters input { grid-column: 1 / -1; }
+  #filters { grid-template-columns: 1fr minmax(112px, 40%); }
   #pagination button, #pagination select { font-size: 13px; }
   #pagination select { padding-inline: 5px; }
+}
+@media (max-width: 360px) {
+  #filters input, #filters select { padding-inline: 6px; }
 }

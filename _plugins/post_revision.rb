@@ -6,8 +6,13 @@ require "digest/sha2"
 # The dated filename remains the stable identifier for edits and image folders.
 Jekyll::Hooks.register :site, :post_read do |site|
   archive = site.data.fetch("wordpress", {})
+  medium = site.data.fetch("medium", {})
   site.posts.docs.each do |post|
     id = post.basename_without_ext
+    if (story = medium[id])
+      post.data["medium_url"] = story.fetch("url")
+      post.data["lang"] = story.fetch("lang")
+    end
     next unless archive.key?(id)
 
     path = "/blog/#{id[11..]}/"
@@ -17,6 +22,13 @@ Jekyll::Hooks.register :site, :post_read do |site|
     post.data["permalink"] = path
     post.data["wordpress_url"] = archive[id]
   end
+end
+
+# The layout renders the introduction separately so the editor can reopen the
+# body on its own. Feed readers that display full content need both parts.
+Jekyll::Hooks.register :posts, :post_render do |post|
+  intro = CGI.escapeHTML(post.data.fetch("description"))
+  post.content = "<p>#{intro}</p>\n#{post.content}"
 end
 
 # Git blob IDs let the Worker detect changes to this article since the Pages

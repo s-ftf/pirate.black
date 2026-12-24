@@ -1,0 +1,80 @@
+---
+layout: post
+title: "Pirate has set sail with the VerusPay plugin for Private e commerce!"
+author: "PirateChain"
+description: "When VerusPay added Pirate support, WooCommerce stores gained a way to accept both ARRR and VRSC. Here’s how the team set up the plugin on WordPress."
+tags: ["Pirates","Privacy","Cryptocurrency","Bitcoin","Ecommerce"]
+image: "/assets/img/blog/2019-03-20-pirate-has-set-sail-with-the-veruspay-plugin-for-private-e-commerce/74b01ff3672f772cdef13eda.webp"
+image_alt: "Pirate has set sail with the VerusPay plugin for Private e commerce!"
+---
+<img src="{{ '/assets/img/blog/2019-03-20-pirate-has-set-sail-with-the-veruspay-plugin-for-private-e-commerce/74b01ff3672f772cdef13eda.webp' | relative_url }}" alt="Pirate has set sail with the VerusPay plugin for Private e commerce!">
+<p>Before we start, a very special thanks to Michael Toutonghi, John Westbrook and the rest of the Verus team. They have graciously added us to their plugin, and as opposed to try and compete, we want to support them and their fantastic project! Stop by <a href="http://www.veruscoin.io/" rel="noopener noreferrer">www.veruscoin.io</a> and learn about the future of privacy and Public Blockchain as a Service (PBaaS).</p>
+<h2><strong>Disclaimer:</strong></h2>
+<p>This guide is for specifically setting up just ARRR/VRSC with Veruspay and assumes you already have a Wordpress LAMP Server to use with WooCommerce as an online ecommerce store. It also assumes you have read through the <a href="https://medium.com/@PirateChain/pirateocean-wallet-guide-1cb80f70364c" rel="noopener noreferrer">PirateOcean wallet setup guide</a> and acquired an ARRR address that begins with zs as well as backed up the Private keys and/or wallet.dat safely. If you have not yet, please do so first. Lastly, it is recommended that you become familiar with using a VPS. We will have more on this in a future guide, but this should get you through the needed steps, even if your skill level is basic.</p>
+<p>If you experience any issues during this setup guide, you can reach out to our <a href="https://pirate.black/discord/" rel="noopener noreferrer">support community in Discord 24 hours a day.</a></p>
+<h2><strong>Let’s Get StARRRted!</strong></h2>
+<p>This guide will help you set up Veruspay, which allows you to quickly and easily accept ARRR as a payment option. Getting a Wordpress Cryptocurrency payment method usually requires various plugins, none of which at the time of writing this accept ARRR. Thanks to John Westbrook from Verus, we can now empower all Wordpress users to accept ARRR with no middleman fees, no upfront purchases and automatic order confirmation!</p>
+<p>To setup Veruspay, you will need the following before starting this tutorial:</p>
+<ul>
+<li>A separate VPS to act as a wallet server (minimum 2GB RAM)</li>
+<li>The WooCommerce 2.1+ plugin for your store</li>
+</ul>
+<p>Part 1: Setting up your wallet server</p>
+<p>Once you have created a VPS (we recommend using <a href="https://m.do.co/c/c87b2a81d072" rel="noopener noreferrer">DigitalOcean</a>, which using this link will give you $100 in free credit over 60 days), SSH in and change the root password when prompted. Create a SUDO user (replace USERNAME with a user name of your choice) with the following command:</p>
+<p>adduser USERNAME</p>
+<img src="{{ '/assets/img/blog/2019-03-20-pirate-has-set-sail-with-the-veruspay-plugin-for-private-e-commerce/0d11115ced68709785646e3e.webp' | relative_url }}" alt="Let’s Get StARRRted! · 2">
+<p>Create a password for that user and hit enter.</p>
+<img src="{{ '/assets/img/blog/2019-03-20-pirate-has-set-sail-with-the-veruspay-plugin-for-private-e-commerce/2021357e5c49d58c40151292.webp' | relative_url }}" alt="Let’s Get StARRRted! · 3">
+<p>Then hit enter until it asks you if the information is correct. Type Y and hit enter.</p>
+<img src="{{ '/assets/img/blog/2019-03-20-pirate-has-set-sail-with-the-veruspay-plugin-for-private-e-commerce/5ef18e82476850fb63d61b23.webp' | relative_url }}" alt="Let’s Get StARRRted! · 4">
+<p>Then type in the command:</p>
+<p>usermod -aG sudo USERNAME</p>
+<img src="{{ '/assets/img/blog/2019-03-20-pirate-has-set-sail-with-the-veruspay-plugin-for-private-e-commerce/0ac35bc353e447284cb6d15d.webp' | relative_url }}" alt="Let’s Get StARRRted! · 5">
+<p>Log off and log back in as the new user.</p>
+<img src="{{ '/assets/img/blog/2019-03-20-pirate-has-set-sail-with-the-veruspay-plugin-for-private-e-commerce/28a316bd7e50019aa9c4dc60.webp' | relative_url }}" alt="Let’s Get StARRRted! · 6">
+<p>After you log back in, disable root SSH access using the following commands:</p>
+<p>sudo nano /etc/ssh/sshd_config</p>
+<img src="{{ '/assets/img/blog/2019-03-20-pirate-has-set-sail-with-the-veruspay-plugin-for-private-e-commerce/6dbb40da65c21450cd1a5df7.webp' | relative_url }}" alt="Let’s Get StARRRted! · 7">
+<p>Enter your password, then it will bring you inside this file</p>
+<img src="{{ '/assets/img/blog/2019-03-20-pirate-has-set-sail-with-the-veruspay-plugin-for-private-e-commerce/638e0967adfbd2f8772ecc70.webp' | relative_url }}" alt="Let’s Get StARRRted! · 8">
+<p>You will find and change PermitRootLogin yes to PermitRootLogin no (you will need to press the down arrow to find it) and save with CTRL-O, hit enter, then CTRL-X</p>
+<img src="{{ '/assets/img/blog/2019-03-20-pirate-has-set-sail-with-the-veruspay-plugin-for-private-e-commerce/9135a225388b8a9dc111096c.webp' | relative_url }}" alt="Let’s Get StARRRted! · 9">
+<p>Next, issue the following commands:</p>
+<p>cd ~</p>
+<p>wget <a href="https://veruspay.io/setup/veruspay_chaintools_install.sh" rel="noopener noreferrer">https://veruspay.io/setup/veruspay_chaintools_install.sh</a></p>
+<p>chmod +x veruspay_chaintools_install.sh</p>
+<p>./veruspay_chaintools_install.sh</p>
+<p>The next screen will look like this</p>
+<img src="{{ '/assets/img/blog/2019-03-20-pirate-has-set-sail-with-the-veruspay-plugin-for-private-e-commerce/a0aa81a4bd131a3393286a7b.webp' | relative_url }}" alt="Let’s Get StARRRted! · 10">
+<p>It will prompt you after 30 seconds, asking “Is this server a REMOTE WALLET server”. Type Y or YES to do the remote Wallet Server install.</p>
+<img src="{{ '/assets/img/blog/2019-03-20-pirate-has-set-sail-with-the-veruspay-plugin-for-private-e-commerce/79268c339c119671c54f9a12.webp' | relative_url }}" alt="Let’s Get StARRRted! · 11">
+<p>The next prompt will ask you to enter the IP address of your WooCommerce Veruspay store server. Type in the IP address and hit enter.</p>
+<img src="{{ '/assets/img/blog/2019-03-20-pirate-has-set-sail-with-the-veruspay-plugin-for-private-e-commerce/db18862113244b0a5a0240c4.webp' | relative_url }}" alt="Let’s Get StARRRted! · 12">
+<p>The following Propmt asks if you would like to install a self-signed SSL certificate. Type YES and hit enter.</p>
+<img src="{{ '/assets/img/blog/2019-03-20-pirate-has-set-sail-with-the-veruspay-plugin-for-private-e-commerce/3b7f210cdecb156cc1127843.webp' | relative_url }}" alt="Let’s Get StARRRted! · 13">
+<p>The next prompt asks you about installing the Wallet Daemons. Type Yes and hit enter. The next prompt will ask you if you want to install the Pirate daemon. Type Yes and hit enter. The next prompt will ask you if you want to install the Verus Daemon. This is optional, but if you want to accept Verus, type Yes and hit enter.</p>
+<img src="{{ '/assets/img/blog/2019-03-20-pirate-has-set-sail-with-the-veruspay-plugin-for-private-e-commerce/f2d89abf12fc50a9b8941dc4.webp' | relative_url }}" alt="Let’s Get StARRRted! · 14">
+<p>The script will run for several minutes and take care of everything. Once it is finished, you will see a screen that shows your RPC USER, PASSWORD and ip address. COPY THIS FOR YOUR RECORDS.</p>
+<img src="{{ '/assets/img/blog/2019-03-20-pirate-has-set-sail-with-the-veruspay-plugin-for-private-e-commerce/d57e36653dc31667a9b1fcd3.webp' | relative_url }}" alt="Let’s Get StARRRted! · 15">
+<h2>Part 2: Install the Veruspay Plugin in your store</h2>
+<p>In your store, click on plugins, and click on add new</p>
+<img src="{{ '/assets/img/blog/2019-03-20-pirate-has-set-sail-with-the-veruspay-plugin-for-private-e-commerce/63e4f00995ead11b2558a58b.webp' | relative_url }}" alt="Part 2: Install the Veruspay Plugin in your store · 16">
+<p>Search for Veruspay, click on install then activate</p>
+<img src="{{ '/assets/img/blog/2019-03-20-pirate-has-set-sail-with-the-veruspay-plugin-for-private-e-commerce/83e26afeef2b03b68cac5d69.webp' | relative_url }}" alt="Part 2: Install the Veruspay Plugin in your store · 17">
+<p>Next, click on Woocommerce, then Settings. Next, Click on the payments tab, and click on Manage on the right of Veruspay.</p>
+<img src="{{ '/assets/img/blog/2019-03-20-pirate-has-set-sail-with-the-veruspay-plugin-for-private-e-commerce/112cd9406f29f66bda064b3d.webp' | relative_url }}" alt="Part 2: Install the Veruspay Plugin in your store · 18">
+<p>Click on Wallet settings and fill out the Pirate Wallet IP/Path (Make sure “Enable Pirate ARRR Payments?” is checked).</p>
+<img src="{{ '/assets/img/blog/2019-03-20-pirate-has-set-sail-with-the-veruspay-plugin-for-private-e-commerce/b824b91bd10dda04d4509068.webp' | relative_url }}" alt="Part 2: Install the Veruspay Plugin in your store · 19">
+<p>Click on Message and Content Customizations and fill out as you desire.</p>
+<img src="{{ '/assets/img/blog/2019-03-20-pirate-has-set-sail-with-the-veruspay-plugin-for-private-e-commerce/67919ae36951f2bade5294c1.webp' | relative_url }}" alt="Part 2: Install the Veruspay Plugin in your store · 20">
+<p>Next, Click on Store Options. It is recommended that you not change any settings, aside from “set discount/fee” (if you wish to do so).</p>
+<img src="{{ '/assets/img/blog/2019-03-20-pirate-has-set-sail-with-the-veruspay-plugin-for-private-e-commerce/fdfcd759b0af18cb455def62.webp' | relative_url }}" alt="Part 2: Install the Veruspay Plugin in your store · 21">
+<h2>YARRRR!</h2>
+<p>You are now setup to accept ARRR payments! If you have any issues, please reach out to our community development and support team in Discord. This can be done on PC or Mobile as Discord also has a mobile app.</p>
+<p>Thank you for reading,</p>
+<p>Written by <a href="https://twitter.com/TheInfamousKata" rel="noopener noreferrer">The Infamous Kata on Twitter</a> — @Draeth#3300 on discord</p>
+<p><strong>Follow PirateChain and Kata on Social Media!</strong></p>
+<p><a href="https://twitter.com/PirateChain" rel="noopener noreferrer">Twitter</a></p>
+<p><a href="https://www.instagram.com/piratechain" rel="noopener noreferrer">Instagram</a></p>
+<p><a href="https://www.reddit.com/r/PirateChain" rel="noopener noreferrer">Reddit</a></p>
+<p><a href="https://www.facebook.com/PirateChain/" rel="noopener noreferrer">Facebook</a></p>

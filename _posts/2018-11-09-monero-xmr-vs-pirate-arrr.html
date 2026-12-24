@@ -1,0 +1,105 @@
+---
+layout: post
+title: "Monero (XMR) vs PIRATE (ARRR)"
+author: "Flexatron"
+description: "Monero and Pirate both set out to keep payments confidential. The second comparison in the series looks at what each chain reveals about senders, recipients and amounts."
+tags: ["Comparison","Cryptocurrency","Crypto","Monero","Pirates"]
+image: "/assets/img/blog/2018-11-09-monero-xmr-vs-pirate-arrr/9b2eae9f1a94c5cb6bdc72fd.webp"
+image_alt: "Monero (XMR) vs PIRATE (ARRR)"
+---
+<h3>A technical comparison between the highest valued privacy-centered cryptocurrency Monero and the strongly upcoming privacy-centered cryptocurrency PIRATE.</h3>
+<p>Welcome to the 2nd installment of our technical comparison series featuring no other than Monero!</p>
+<img src="{{ '/assets/img/blog/2018-11-09-monero-xmr-vs-pirate-arrr/9b2eae9f1a94c5cb6bdc72fd.webp' | relative_url }}" alt="Monero (XMR) vs PIRATE (ARRR)">
+<p>As it stands, Monero is the highest valued cryptocurrency focused on privacy. We strive to stay as objective as possible and reference every source. Let me know if anything’s off or outdated in the comments please.</p>
+<p>Let’s STARRRT!</p>
+<h2>XMR</h2>
+<p>Monero is one of the pioneers of the <em>CryptoNote</em> technology which was forked from Bytecoin and therefore it doesn’t need much introduction. According to <a href="https://www.getmonero.org/get-started/what-is-monero/" rel="noopener noreferrer">their website</a> Monero should be the following:</p>
+<blockquote>Monero is the leading cryptocurrency with a focus on private and censorship-resistant transactions. Monero transactions are confidential and untraceable.</blockquote>
+<p>We are gonna dive deeper into these characteristics which are mentioned above.</p>
+<p><strong>Privacy and censorship-resistant</strong></p>
+<p><em>Cryptonote technology</em> is an improvement to the Bitcoin protocol in terms of privacy. Cryptonote transactions combine unlinkable public keys and untraceable <strong>ring signatures</strong> [1]. Since the 19th of October 2018, Monero uses a ring signatures protocol called <em>“</em><a href="https://eprint.iacr.org/2017/1066.pdf" rel="noopener noreferrer"><em>Bulletproof</em></a><em>”.</em></p>
+<p>Bulletproof is a simple and efficient multi-party computation (MPC) protocol that allows multiple parties with secret committed values to jointly generate a single small range proof for all their values, without revealing their values to each other [2]. This protocol is possible without a <em>trusted setup</em>, contrary to Zcash and its forks. The <a href="http://diyhpl.us/~bryan/papers2/bitcoin/snarks/Secure%20sampling%20of%20public%20parameters%20for%20succinct%20zero%20knowledge%20proofs.pdf" rel="noopener noreferrer">trusted setup</a> is a much debated topic with opposing views. Read more about that <a href="https://z.cash.foundation/blog/powers-of-tau/" rel="noopener noreferrer">here</a>.</p>
+<img src="{{ '/assets/img/blog/2018-11-09-monero-xmr-vs-pirate-arrr/aa69ce86348b23a4ee0384da.webp' | relative_url }}" alt="Ring signature blockchain analysis. Source here .">
+<p><em>Ring signature blockchain analysis. Source </em><a href="https://cryptonote.org/inside#untraceable-payments" rel="noopener noreferrer"><em>here</em></a><em>.</em></p>
+<p>Because of the use of ring signatures, analysis of Monero’s blockchain is difficult, as pictured in the figure above. The difficulty of finding the correct sender is increasingly difficult with bigger <a href="https://eprint.iacr.org/2017/1050" rel="noopener noreferrer">ring sizes</a>. The ring size is the total number of possible signers, including yours, which in turn determines the complexity and difficulty of finding the “real output”. A higher ring size number thus provides a higher level of privacy than a lower number. However, it’s not adviced to reuse an odd recognizable ring size number to prevent standing out from other transactions [3].</p>
+<p>Forced usage of ring signatures with unlinkable public keys makes Monero more <em>fungible</em> compared to protocols containing the usage of transparent addresses.</p>
+<p>What’s meant with fungible?</p>
+<p><strong>Fungibility</strong></p>
+<blockquote>In economics, fungibility is the property of a good or a commodity whose individual units are essentially interchangeable. <strong>Wikipedia</strong></blockquote>
+<p>In short, attempting to execute private transactions on a transparent chain can damage the fungibility of the currency. Activity on the blockchain can reveal for instance that one attempted to mix coins. This act in itself could be considered money laundering your coins, or you could receive coins that have been masked as laundered. This brings fungibility risks such as the possibility of blacklisting coins or potentially degrading the value of the coins. It is therefore desirable to use a cryptocurrency which doesn’t have a history of transparent transaction in its blockchain, if you want to conduct private transactions that is.</p>
+<p>Other <em>non-privacy</em> related features of Monero [4]:</p>
+<ul>
+<li>Block time: 2 minutes</li>
+<li>It uses the CryptoNight v8 algorithm for consensus (ASIC resistant)</li>
+<li>Dynamic blocksize</li>
+<li>Dynamic transaction fee (<a href="https://bitinfocharts.com/comparison/monero-transactionfees.html#3m" rel="noopener noreferrer">current fee</a>: roughly 0.02$)</li>
+<li>Unlimited supply (<a href="https://coinmarketcap.com/currencies/monero/" rel="noopener noreferrer">current supply</a>: 16.5M XMR, 18.1M before June 2022, after that 0.3 XMR reward per block infinitely)</li>
+<li>Transaction per second: 4–1600+ TPS (largely limited by storage and bandwidth limitations -&gt; transactions are <a href="https://coinmetrics.io/charts/#assets=btc_log=false_roll=7_left=blockSize_zoom=1539496643116.6194,1541428008019.1262_formula=W1siZGFpbHlfYmxvY2tzaXplIiwiUmVkIiwwLCJYTVIuYmxvY2tTaXplL1hNUi50eENvdW50Il1d" rel="noopener noreferrer">approx. 3 kb</a>)</li>
+</ul>
+<p>Monero is a cryptocurrency with awesome features such as forced anonymity, fungibility and a signature scheme which doesn’t need a trusted setup to work. It has earned its stripes through the years and it’s constantly improving its encryption scheme such as increasing the minimum ring size and lowering the transaction size for scalability and adoption. Monero especially showed to care about its privacy features, when a group of <a href="https://arxiv.org/pdf/1704.04299/" rel="noopener noreferrer">researchers</a> found that 80% of the transactions conducted before February 2017 were relatively easily traceable to the source because of a weak mixin samping distribution scheme part of the Ring CT [5].</p>
+<p>The fundamental problem of coin mixing methods though, is that transaction data is not being hidden through encryption. RingCT is a system of disassociation where information is still visible. Keep in mind that a vulnerability might still be discovered at some point in the future which allows traceability, since Monero’s blockchain provides a record of every transaction that has taken place.</p>
+<p>Another smaller weakness of Monero is an attack where a node can figure out the IP addresses of incoming transaction when the sender uses a light wallet. This is being solved with the development of <a href="https://kovri.io/" rel="noopener noreferrer">Kovri</a>, which is an <a href="https://en.wikipedia.org/wiki/I2P" rel="noopener noreferrer">Invisible Internet Project</a> (I2P) router in C++. With Kovri implemented and activated, transactions would be pushed to the network within I2P. However, I2P speeds are limited so many nodes would likely still sync over clearnet.</p>
+<p>Furthermore, Monero is theoretically subject to potential 51% attack as it is dependent on the security of its own hashrate, however that would be a very <a href="https://freedomnode.com/blog/86/cost-of-51-attack-and-security-of-bitcoin-monero-litecoin-and-other-cryptocurrencies" rel="noopener noreferrer">costly endeavour</a> and thus very unlikely.</p>
+<h2>ARRR</h2>
+<p>PIRATE (ARRR) is an <a href="https://komodoplatform.atlassian.net/wiki/spaces/KPSD/pages/71729160/What+is+a+Parallel+Chain+Asset+Chain" rel="noopener noreferrer">assetchain</a> (independent blockchain) out of the Komodo ecosystem which makes it based on Zcash tech, but with different features which are determined by the parameters set in the Komodo assetchain.</p>
+<p><strong>Zcash technological background and superior privacy tech</strong></p>
+<p>Zcash uses specific zero-knowledge proofs called zk-SNARKs (zero-knowledge succinct non-interactive arguments of knowledge) which allow transaction data to be validated <em>without</em> revealing ANY information about the amount and the parties involved [6]. Zcash allows users to send from either transparent addresses (t-addresses) or shielded addresses (z-addresses). Privacy of Zcash’s shielded transactions is achieved through hashing of the <em>commitments</em>(UTXO) and <em>nullifiers (</em>spent outputs). For each new note created by a shielded payment, a commitment is published which consists of a <em>hash</em> of: the address to which the note was sent, the amount being sent, a unique number “rho” later used to derive the nullifier and a random nonce [7]. The zk-SNARK technology is heralded as superior to Monero’s Ring CT in terms of privacy by a firm in a <a href="https://medium.com/digitalassetresearch/zec-best-in-class-privacy-in-a-public-blockchain-1df2a3728739" rel="noopener noreferrer">recent study</a>.</p>
+<p><strong>What does Monero core dev: </strong><em><strong>Riccardo “fluffypony” Spagni </strong></em><strong>have to say?</strong></p>
+<figure><img src="{{ '/assets/img/blog/2018-11-09-monero-xmr-vs-pirate-arrr/cbc8fae853a84aece5f9c465.webp' | relative_url }}" alt="zk-SNARKS provide a much stronger untraceability characteristic than Monero according to a Core Monero Dev"><figcaption>zk-SNARKS provide a much stronger untraceability characteristic than Monero according to a Core Monero Dev</figcaption></figure>
+<p>Riccardo “fluffypony” Spagni, one of Monero’s <a href="https://www.getmonero.org/community/team/" rel="noopener noreferrer">core devs</a> openly stated zk-SNARKS provide a much stronger untraceability characteristic than Monero.</p>
+<p>Zcash’s zero-knowledge proofs rely on a set of <em>public parameters</em> which allow users to construct and verify private transactions. Due to cryptographic limitations, these parameters must be generated in a setup phase (ceremony): random numbers referred to as “toxic waste” are sampled. In order to ensure the toxic waste does not come into existence and wreaks havoc on the system, Zcash team designed multi-party computation (MPC) protocols which allow multiple independent parties to collaboratively construct the parameters. An improved process and an increased number of participants was used for <a href="https://z.cash/technology/paramgen/" rel="noopener noreferrer">Sapling</a> called <a href="https://z.cash.foundation/blog/powers-of-tau/" rel="noopener noreferrer">Powers of Tau</a>, the world’s largest multi-party computation ceremony. The higher the number of participants the lower the chance they all will collude.</p>
+<p>Shielding addresses in Zcash used to require a significant amount of computational power, which in turn might explain the relative low % of shielded funds in Zcash. With <strong>Sapling </strong>active, this is currently changing: payments involving <strong>Sapling z-addresses</strong> can be constructed in as little as a <em>few seconds</em> and with only 40 megabytes of memory, this should in theory encourage the usage of shielded funds.</p>
+<p>But…</p>
+<p><strong>Fungibility in Zcash with Sapling</strong></p>
+<p>The performance upgrades of <em>Sapling </em>unfortunately<em> </em>comes at a privacy cost. Sapling transactions reveal more metadata than the legacy <em>JoinSplit</em> operations as they show the number of inputs and outputs used. Legacy <em>JoinSplit</em> transactions on the other hand hid the number of inputs and outputs used/sent in a transaction. Researchers and attackers now have an additional method of tracing transactions, as the type of shielded transactions sent can be deduced from the information about the number of in- and outputs. <a href="https://smeiklej.com/files/usenix18.pdf" rel="noopener noreferrer">Previous research</a> before Sapling, had already identified most of the shielded pool as related to “mixing” which greatly hurts the <em>fungibility.</em></p>
+<p><a href="https://www.reddit.com/r/zec/comments/9ql7dn/psa_zcash_sapling_fullyshielded_transactions/" rel="noopener noreferrer">One of the solutions</a> to this <em>fungibility </em>problem would be to restrict the transactions to the usage of shielded <em>only.</em></p>
+<p>So…</p>
+<p>What if we would have a coin with a <em>complete</em> pool of shielded funds?</p>
+<p>That would make Zcash near perfect..</p>
+<figure><img src="{{ '/assets/img/blog/2018-11-09-monero-xmr-vs-pirate-arrr/065d6f61dbb6e698a4eb8054.webp' | relative_url }}" alt="If even the Zcash dev(s) approves.."><figcaption>If even the Zcash dev(s) approves..</figcaption></figure>
+<p><strong>Ultimate Privacy in PIRATE..</strong></p>
+<p>What makes PIRATE unique is that it’s a forced shielded-transactions only blockchain utilizing zk-SNARKS technology (z-transactions) the best privacy tech there is and it is protected by BTC hashrate. PIRATE is mined into a transparent address, but can only go into a shielded address from there [8]. The result of this feature is that atleast 99.99% of ARRR is shielded, dramatically increasing the privacy of the usage of the blockchain for sending funds. Furthermore, PIRATE supports TOR to obfuscate geographic location (IP).</p>
+<p><strong>Security</strong></p>
+<p>PIRATE is protected against majority hash attacks (reorganizations) through bitcoin’s hash rate. Bitcoin network hashrate is insanely high and will probably not be surpassed at any point in the foreseeable future. Delayed proof-of-work utilizes this enormous power of the bitcoin network to protect its blockchain to 51% attacks. Protection is achieved by storing backups of the KMD blockchain onto the Bitcoin blockchain. dPoW has been successfully implemented in Komodo, Game Credits, Einsteinium, Pungo, HUSH and PIRATE.</p>
+<p>Other <em>non-privacy</em> related features of PIRATE [9]:</p>
+<ul>
+<li>Blocktime: 60 seconds</li>
+<li>Mining algorithm: Equihash PoW</li>
+<li>dPoW implementation</li>
+<li>Transaction fee: 0.0001 ARRR</li>
+<li>Max. supply of 200 million ARRR</li>
+<li>Transactions per second: 6–26 TPS (Higher TPS expected with <a href="https://z.cash/blog/cultivating-sapling-faster-zksnarks" rel="noopener noreferrer">Sapling</a>)</li>
+<li>Sapling support in development making shielded tx sizes +- 2000 bytes and a host of other <a href="https://z.cash/upgrade/sapling/" rel="noopener noreferrer">benefits</a>.</li>
+</ul>
+<p><strong>Conclusion</strong></p>
+<p>Monero is a cryptocurrency which has earned its stripes through being one of the most used anonymous coin and continuously improving its privacy tech, such as after being warned by scientists. Monero contains respectable features such as forced anonymity, fungibility and Bulletproof Ring CT (coin mixing) which doesn’t need a trusted setup to work. Problems may arise in the future though because of the inherent properties of coin mixing methods, which is that transaction data is not being hidden through encryption. RingCT is a system of disassociation where information is still visible after mixing and there lies always a risk sophisticated computers and agencies may crack it. Monero is more vulnerable to 51% attacks than PIRATE because PIRATE is protected through bitcoin’s hash rate which is more expensive than Monero’s hashrate right now.</p>
+<p>Another advantage of PIRATE compared to Monero is that PIRATE offers forced anonymity and fungibility with a fully encrypted private blockchain which is made possible by zk-SNARKS, to hide <em>all traces </em>of the transactions and account balances.</p>
+<p>The workings of zk-SNARKS does need a trusted setup. An improved <a href="https://eprint.iacr.org/2017/1050" rel="noopener noreferrer">ceremony process protocol</a> is proposed and an increased number of participants has been used for <a href="https://z.cash/technology/paramgen/" rel="noopener noreferrer">Sapling</a> called <a href="https://z.cash.foundation/blog/powers-of-tau/" rel="noopener noreferrer">Powers of Tau</a>, the world’s largest multi-party computation ceremony.</p>
+<p>PIRATE and Monero both do not have a premine or dev tax such as Zcash, so there are others similarities amongst the two cryptocurrencies as well.</p>
+<p>We are hereby, again, ending the article with a summary of the main conclusion of the comparison:</p>
+<img src="{{ '/assets/img/blog/2018-11-09-monero-xmr-vs-pirate-arrr/77d763b0c1562de6bf7a5ceb.webp' | relative_url }}" alt="ARRR · 5">
+<p>Thanks for reading!</p>
+<p><em>PIRATEchain (Flexatron)</em></p>
+<p>Also, read: <a href="https://medium.com/piratechain/verge-xvg-vs-pirate-arrr-2b87a5cc3175" rel="noopener noreferrer">“Verge (XVG) vs PIRATE (ARRR)”</a></p>
+<p><strong>Links:</strong></p>
+<p>Website: <a href="http://pirate.black/" rel="noopener noreferrer">pirate.black</a></p>
+<p>Discord: <a href="https://t.co/OsfYFB2TP4" rel="noopener noreferrer">https://discord.gg/mBZhZgz</a></p>
+<p>Twitter: <a href="http://twitter.com/PirateChain" rel="noopener noreferrer">@PirateChain</a></p>
+<p>Telegram <a href="https://t.me/piratechain" rel="noopener noreferrer">https://t.me/piratechain</a></p>
+<p>Reddit: <a href="http://www.reddit.com/r/piratechain" rel="noopener noreferrer">www.reddit.com/r/piratechain</a></p>
+<p>Bitcointalk Topic: <a href="https://bitcointalk.org/index.php?topic=4979549.0" rel="noopener noreferrer">https://bitcointalk.org/index.php?topic=4979549.0</a></p>
+<p>MINE PIRATE: <a href="https://medium.com/@flexatron/how-to-mine-pirate-arrr-without-owning-an-expensive-rig-b8c26e409ae5" rel="noopener noreferrer">https://medium.com/@flexatron/how-to-mine-pirate-arrr-without-owning-an-expensive-rig-b8c26e409ae5</a></p>
+<p><strong>BUY ARRR</strong></p>
+<p>Sign up: <a href="https://digitalprice.io/?inviter=4fdaf7" rel="noopener noreferrer">https://digitalprice.io/?inviter=4fdaf7</a></p>
+<p>Buy with BTC: <a href="https://digitalprice.io/order?url=arrr-btc" rel="noopener noreferrer">https://digitalprice.io/order?url=arrr-btc</a></p>
+<p>Buy with KMD: <a href="https://digitalprice.io/order?url=arrr-kmd" rel="noopener noreferrer">https://digitalprice.io/order?url=arrr-kmd</a></p>
+<p><strong>References:</strong></p>
+<p>[1] <a href="https://cryptonote.org/whitepaper.pdf" rel="noopener noreferrer">https://cryptonote.org/whitepaper.pdf</a></p>
+<p>[2] <a href="https://eprint.iacr.org/2017/1066.pdf" rel="noopener noreferrer">https://eprint.iacr.org/2017/1066.pdf</a></p>
+<p>[3] <a href="https://www.getmonero.org/resources/moneropedia/ring-size.html" rel="noopener noreferrer">https://www.getmonero.org/resources/moneropedia/ring-size.html</a></p>
+<p>[4] <a href="https://www.getmonero.org/technical-specs/" rel="noopener noreferrer">https://www.getmonero.org/technical-specs/</a></p>
+<p>[5] <a href="https://arxiv.org/pdf/1704.04299/" rel="noopener noreferrer">https://arxiv.org/pdf/1704.04299/</a></p>
+<p>[6] <a href="https://z.cash/technology/" rel="noopener noreferrer">https://z.cash/technology/</a></p>
+<p>[7] <a href="https://z.cash/technology/zksnarks" rel="noopener noreferrer">https://z.cash/technology/zksnarks</a></p>
+<p>[8] <a href="https://pirate.black/how-to-run-pirate-chain-using-tor/" rel="noopener noreferrer">https://pirate.black/how-to-run-pirate-chain-using-tor/</a></p>
+<p>[9] <a href="https://pirate.black/" rel="noopener noreferrer">https://pirate.black/</a></p>

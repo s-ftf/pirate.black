@@ -16,63 +16,76 @@ permalink: /blog/write.html
       <button class="quiet" id="reset" type="button">Discard draft</button>
     </div>
     <form id="article-form" autocomplete="off">
-      <div class="paper">
-        <textarea id="headline" rows="1" aria-label="Article title" maxlength="140" placeholder="Article title" required></textarea>
-        <textarea id="summary" rows="2" aria-label="Summary" maxlength="300" placeholder="A short summary for readers…" required></textarea>
-        <div id="toolbar" aria-label="Text formatting">
-          <span class="ql-formats">
-            <button type="button" class="ql-header" value="2" title="Heading"></button>
-            <button type="button" class="ql-header" value="3" title="Subheading"></button>
-            <button type="button" class="ql-header" value="4" title="Heading level 4"></button>
-            <button type="button" class="ql-header" value="5" title="Heading level 5"></button>
-            <button type="button" class="ql-header" value="6" title="Heading level 6"></button>
-          </span>
-          <span class="ql-formats">
-            <button type="button" class="ql-bold" title="Bold"></button>
-            <button type="button" class="ql-italic" title="Italic"></button>
-            <button type="button" class="ql-underline" title="Underline"></button>
-            <button type="button" class="ql-strike" title="Strikethrough"></button>
-            <button type="button" class="ql-code" title="Inline code"></button>
-          </span>
-          <span class="ql-formats">
-            <button type="button" class="ql-script" value="super" title="Superscript"></button>
-            <button type="button" class="ql-script" value="sub" title="Subscript"></button>
-            <button type="button" class="ql-blockquote" title="Quote"></button>
-            <button type="button" class="ql-list" value="ordered" title="Numbered list"></button>
-            <button type="button" class="ql-list" value="bullet" title="Bullet list"></button>
-          </span>
-          <span class="ql-formats">
-            <button type="button" class="ql-link" title="Link"></button>
-            <button type="button" class="ql-document" title="Link to a document">
-              <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
-                <path d="M3 2h9l5 5v11H3zM12 2v5h5M6 10h8M6 14h6"></path>
-              </svg>
-            </button>
-            <button type="button" class="ql-image" title="Insert image"></button>
-            <button type="button" class="ql-youtube" title="Insert YouTube link">
-              <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
-                <rect x="2" y="4" width="16" height="12" rx="2"></rect>
-                <path d="M8 7v6l5-3z" fill="currentColor" stroke="none"></path>
-              </svg>
-            </button>
-            <button type="button" class="ql-table" title="Insert table">
-              <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
-                <rect x="2" y="3" width="16" height="14" rx="1.5"></rect>
-                <path d="M2 8h16M2 12.5h16M10 8v9"></path>
-              </svg>
-            </button>
-          </span>
-          <span class="ql-formats">
-            <button type="button" class="ql-divider" title="Insert divider">―</button>
-            <button type="button" class="ql-clean" title="Clear formatting"></button>
-          </span>
-          <span class="ql-formats">
-            <button type="button" title="Undo" id="undo">↶</button>
-            <button type="button" title="Redo" id="redo">↷</button>
-          </span>
+      <div class="editor-fields">
+        <div>
+          <label for="headline">Title</label>
+          <textarea class="paper" id="headline" dir="auto" rows="1" maxlength="140" placeholder="Article title" required></textarea>
         </div>
-        <div id="editor"></div>
-        <div class="stats"><span id="word-count"></span><span id="image-count"></span></div>
+        <div>
+          <span class="hint" id="summary-count"></span>
+          <label for="summary" id="summary-label">Introduction</label>
+          <textarea class="paper" id="summary" dir="auto" rows="3" aria-describedby="summary-help" placeholder="Write a short opening paragraph…" required></textarea>
+          <p id="summary-help">This appears below the title, on blog cards, in the feed and in link previews.</p>
+        </div>
+        <div>
+          <div class="body-label" id="body-label">Article body</div>
+          <div class="paper">
+            <div id="toolbar" aria-label="Text formatting">
+              <span class="ql-formats">
+                <button type="button" class="ql-header" value="2" title="Heading"></button>
+                <button type="button" class="ql-header" value="3" title="Subheading"></button>
+                <button type="button" class="ql-header" value="4" title="Heading level 4"></button>
+                <button type="button" class="ql-header" value="5" title="Heading level 5"></button>
+                <button type="button" class="ql-header" value="6" title="Heading level 6"></button>
+              </span>
+              <span class="ql-formats">
+                <button type="button" class="ql-bold" title="Bold"></button>
+                <button type="button" class="ql-italic" title="Italic"></button>
+                <button type="button" class="ql-underline" title="Underline"></button>
+                <button type="button" class="ql-strike" title="Strikethrough"></button>
+                <button type="button" class="ql-code" title="Inline code"></button>
+              </span>
+              <span class="ql-formats">
+                <button type="button" class="ql-script" value="super" title="Superscript"></button>
+                <button type="button" class="ql-script" value="sub" title="Subscript"></button>
+                <button type="button" class="ql-blockquote" title="Quote"></button>
+                <button type="button" class="ql-list" value="ordered" title="Numbered list"></button>
+                <button type="button" class="ql-list" value="bullet" title="Bullet list"></button>
+              </span>
+              <span class="ql-formats">
+                <button type="button" class="ql-link" title="Link"></button>
+                <button type="button" class="ql-document" title="Link to a document">
+                  <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+                    <path d="M3 2h9l5 5v11H3zM12 2v5h5M6 10h8M6 14h6"></path>
+                  </svg>
+                </button>
+                <button type="button" class="ql-image" title="Insert image"></button>
+                <button type="button" class="ql-youtube" title="Insert YouTube link">
+                  <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <rect x="2" y="4" width="16" height="12" rx="2"></rect>
+                    <path d="M8 7v6l5-3z" fill="currentColor" stroke="none"></path>
+                  </svg>
+                </button>
+                <button type="button" class="ql-table" title="Insert table">
+                  <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <rect x="2" y="3" width="16" height="14" rx="1.5"></rect>
+                    <path d="M2 8h16M2 12.5h16M10 8v9"></path>
+                  </svg>
+                </button>
+              </span>
+              <span class="ql-formats">
+                <button type="button" class="ql-divider" title="Insert divider">―</button>
+                <button type="button" class="ql-clean" title="Clear formatting"></button>
+              </span>
+              <span class="ql-formats">
+                <button type="button" title="Undo" id="undo">↶</button>
+                <button type="button" title="Redo" id="redo">↷</button>
+              </span>
+            </div>
+            <div id="editor"></div>
+            <div class="stats"><span id="word-count"></span><span id="image-count"></span></div>
+          </div>
+        </div>
       </div>
       <aside class="details">
         <label id="collection-field" hidden>Collection

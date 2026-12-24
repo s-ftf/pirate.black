@@ -1,0 +1,91 @@
+---
+layout: post
+title: "DASH vs PIRATE (ARRR)"
+author: "Flexatron"
+description: "What can a public list of the largest Dash balances tell us about privacy? The fourth comparison in the series looks at masternodes, PrivateSend and Pirate’s shielded payments."
+tags: ["Comparison","Dash","Pirates","Anonymous","Bitcoin"]
+image: "/assets/img/blog/2019-01-07-dash-vs-pirate-arrr/0236d49661fa8761660c8bd2.webp"
+image_alt: "Comparison between DASH and PIRATE (ARRR)"
+---
+<h3>A technical comparison between strongly named and highly valued privacy centered cryptocurrency DASH and the strongly upcoming private cryptocurrency PIRATE.</h3>
+<p>It is time for the 4th installment of the “Pirate VS. series” with the one and only DASH cryptocurrency!</p>
+<p>DASH is well known as the pioneer of the Masternode technology with a whopping number of 4871 active Masternodes which enable their decentralized governance structure for funding projects and other functions. Furthermore, it currently boasts a 12th spot at <a href="https://coinmarketcap.com/currencies/dash/#markets" rel="noopener noreferrer">CoinmarketCap</a> with a 700M dollar marketcap.</p>
+<figure><img src="{{ '/assets/img/blog/2019-01-07-dash-vs-pirate-arrr/0236d49661fa8761660c8bd2.webp' | relative_url }}" alt="Comparison between DASH and PIRATE (ARRR)"><figcaption>Comparison between DASH and PIRATE (ARRR)</figcaption></figure>
+<p><strong>DASH</strong></p>
+<p>DASH is a litecoin fork starting out as early as january 2014 while it was still named Xcoin. Later it would brand to Darkcoin and back then it used to have a negative connotation in the media as a darkweb coin. The third and final rebrand gave birth to the more mass-appealling name “DASH”, short for <em>Digital Cash</em>.</p>
+<p>Currently, DASH focuses their branding more on the ease of use of crypto for the mainstream folks with shorter confirmation times.</p>
+<p>I will go briefly into all of DASH’s aspects and will dive a bit deeper in the privacy aspect of the coinc.</p>
+<p><strong>Governance structure</strong></p>
+<p>DASH is foremost proud of their “decentralized governance structure” also referred to as a <em>Decentralized Autonomous Organization </em>or DAO. 1/10th of DASH’s block rewards go to an “escrow” within the blockchain of which the purpose of the funds can be voted on by the masternodes. Masternodes ofcourse need an incentive to run and as such block rewards are split as follows:</p>
+<ul>
+<li>Mining reward for Proof-of-Work: 45%</li>
+<li>Masternode reward for Proof-of-Service: 45%</li>
+<li>Decentralized governance budget: 10%.</li>
+</ul>
+<p>When the amounts of projects grew,<a href="https://docs.dash.org/en/stable/governance/understanding.html" rel="noopener noreferrer"> funding organizations such as the Dash Core Group,</a> Inc. were created to act as contractors for the distribution of funds to many smaller decentralized projects. If this is good for decentralization is another question you should ask yourself though..</p>
+<p><strong>Privacy</strong></p>
+<p>The first thing I did was looking up the <a href="https://www.coinexplorer.net/DASH/richlist" rel="noopener noreferrer">richlist of DASH</a>. The richlist looks like the following image:</p>
+<figure><img src="{{ '/assets/img/blog/2019-01-07-dash-vs-pirate-arrr/b2e888dc0a0c88caf75fcf43.webp' | relative_url }}" alt="DASH richlist, does it look private to you?"><figcaption>DASH richlist, does it look private to you?</figcaption></figure>
+<p>A large part of privacy is the characteristics of the account balances: are account balances visible?</p>
+<p>Changes in states of account balances can be used to decipher where transactions went. Also, displaying account balances is not private in of itself.</p>
+<p><strong>Privatesend</strong> is a feature enabled by the Masternode network of DASH which uses a coin-mixing mechanism called <em>CoinJoin</em> with some modifications to improve obfuscation of the sender of the transaction.</p>
+<p>DASH’s CoinJoin requires activity on the chain, i.e., you need other users to mix with. It could therefore take a while before your DASH are fully mixed or “anonymized”. Depending on the amount in the transaction this can even take <em>minutes to hours</em>. Unlike the traditional <a href="https://en.bitcoin.it/wiki/CoinJoin" rel="noopener noreferrer">CoinJoin mechanism</a> , DASH doesn’t use centralized mixers but mixing achieved through its Masternode network. This does raise some questions regarding privacy as Masternodes can follow the sender and receiver of the transactions being mixed together. Furthermore, many Masternodes are <a href="https://twitter.com/JEhrenhofer/status/993549474009092096" rel="noopener noreferrer">run by Virtual Private Servers</a> which can be compromised relatively easy by governments.</p>
+<p>DASH allows both <em>transparent</em> and <em>private transactions</em>, this greatly hurts fungibility of DASH. In an ecosystem where both types of addresses exists, there is a probability for tainted funds and untainted funds to mix, which may get you into trouble if you use them.</p>
+<p>Other technical characteristics of DASH:</p>
+<ul>
+<li>2.5 minute block-time</li>
+<li>Mining algorithm: X11-PoW</li>
+<li>First Block on 2014–01–19</li>
+<li>18.9 million max. supply and approx. 8.5M circulating</li>
+<li>Max. blocksize: 2 MB</li>
+<li>56 TPS max.</li>
+<li>InstantSend: 2 sec. confirmation time</li>
+<li>High early emission</li>
+</ul>
+<p><strong>InstantSend </strong>is a Masternode-enabled feature of DASH which enables confirmation times of under 2 seconds by locking in the transaction among a random set of 10 Masternodes.</p>
+<p>One unfortunate bad aftertaste of DASH is the initial distribution which enabled miners to instamine around <a href="https://dashpay.atlassian.net/wiki/spaces/OC/pages/19759164/Dash+Instamine+Issue+Clarification" rel="noopener noreferrer">2 million of DASH in 2 days</a>. To put it in perspective: a masternode costs 1000 DASH or around 80K dollars now and there are only around 8.5M DASH in circulation.</p>
+<p><strong>PIRATE (ARRR) privacy tech</strong></p>
+<p>Pirate uses <strong>Zcash’s </strong><em>zero-knowledge proofs </em>called<em> </em><strong>zk-SNARKs</strong><em> </em>(<a href="https://z.cash/technology/zksnarks" rel="noopener noreferrer">zero-knowledge succinct non-interactive arguments of knowledge</a>) which allow transaction data to be validated <em><strong>without</strong></em> revealing <em><strong>any information</strong></em> about the amount and the parties involved.</p>
+<p><strong>Sapling</strong></p>
+<p>What makes PIRATE unique is that it’s a<strong> forced</strong> shielded transactions blockchain, thus utilizing zk-SNARKS technology (z-transactions) which is arguably the best privacy tech there is.</p>
+<p>PIRATE is mined into a transparent address, but can only go into a shielded address from there. The result of this feature is that atleast 99.99% of ARRR is shielded, dramatically increasing the privacy of the usage of the blockchain for sending funds.</p>
+<p>Now that Pirate uses<strong> </strong><a href="https://z.cash/upgrade/sapling/" rel="noopener noreferrer"><em>Sapling</em></a><em> </em>(<a href="https://dexstats.info/pirateswap.php" rel="noopener noreferrer">conversion to Sapling is over 80%!</a>), shielding of transactions is limited to the order of <em>seconds</em>.</p>
+<p><strong>Security</strong></p>
+<p>Furthermore, the PirateChain is protected by BTC hashrate through <a href="https://komodoplatform.com/security-delayed-proof-of-work-dpow/" rel="noopener noreferrer"><strong>delayed-Proof-of-Work</strong></a> (dPoW). <a href="https://komodoplatform.com/security-delayed-proof-of-work-dpow/" rel="noopener noreferrer">This mechanism</a> ensures Piratechain is immune to reorganizations of the network because it is protect by BTC’s hashrate, KMD’s hashrate and it’s own hashrate. Protection is achieved by storing blockhashes (chainstate backups) of the PIRATE chain in the KMD blockchain, of which the latter has blockhashes stored into the Bitcoin blockchain.</p>
+<figure><img src="{{ '/assets/img/blog/2019-01-07-dash-vs-pirate-arrr/564ad9ad1401ce17772f6abf.webp' | relative_url }}" alt="PIRATE utilizes delayed Proof-of-Work"><figcaption>PIRATE utilizes delayed Proof-of-Work</figcaption></figure>
+<p><strong>Other </strong><em><strong>non-privacy</strong></em><strong> related features of PIRATE:</strong></p>
+<ul>
+<li>Blocktime: 60 seconds</li>
+<li>Mining algorithm: Equihash PoW</li>
+<li>dPoW security</li>
+<li>Transaction fee: 0.0001 ARRR</li>
+<li>Max. supply of 200 million ARRR</li>
+<li>Transactions per second: 34 TPS max.</li>
+<li>Tx size: 2kb-200 kb.</li>
+<li>Sending to 100 addresses simultaneously in one transaction.</li>
+<li>PIRATE supports TOR to obfuscate geographic location (IP)</li>
+</ul>
+<p><strong>Conclusion</strong></p>
+<figure><img src="{{ '/assets/img/blog/2019-01-07-dash-vs-pirate-arrr/cd55e06849b3cde49e20685e.webp' | relative_url }}" alt="DASH vs PIRATE"><figcaption>DASH vs PIRATE</figcaption></figure>
+<p>DASH’s anonymity feature is not very strong compared to Pirate. The PrivateSend option is dependent on user activity which can’t guarantee your transaction is included in the next block and can take a while of you are unlucky. Furthermore, DASH allows sending to transparent addresses which greatly hurts fungibility. A quick look at the richlist can give you an estimation of wealth of its users, not very private.</p>
+<p>Pirate has the stronger privacy tech and fungibility of the blockchain.</p>
+<p>The DAO consisting of the Masternodes on the network is an interesting feature to say the least, it greatly improves vigor of the community. However a lot of the rewards go to the <a href="https://bitcoinmagazine.com/articles/battle-privacycoins-why-dash-not-really-private/" rel="noopener noreferrer">Dash Core Group</a> as well making it a bit more centralized again.</p>
+<p>Pirate has to thrive from donations from its community and percentages of pool fees.</p>
+<p>The focus of DASH has been more geared towards ease of use and mainstream adoption. This is understandable as its privacy feature is not their strongest asset. For focussing on scalability it also doesn’t exhibit a high transactions per second limit which is 56 TPS, this is somewhat comparable to PIRATE.</p>
+<p>As long as BTC’s hashrate is higher than DASH’s, Piratechain will be more secure than DASH as well thanks to delayed proof-of-work.</p>
+<p>Thanks for reading and follow the links for more info about Pirate!</p>
+<p><strong>Cheers!</strong></p>
+<p><em>Flexatron</em></p>
+<p><strong>ATTENTION: Convert to Sapling before 10 February: </strong><a href="https://dexstats.info/pirateswap.php" rel="noopener noreferrer">https://dexstats.info/pirateswap.php</a></p>
+<p><strong>Links:</strong></p>
+<p>Website: <a href="http://pirate.black/" rel="noopener noreferrer">pirate.black</a></p>
+<p>Discord: <a href="https://t.co/OsfYFB2TP4" rel="noopener noreferrer">https://discord.gg/mBZhZgz</a></p>
+<p>Twitter: <a href="http://twitter.com/PirateChain" rel="noopener noreferrer">@PirateChain</a></p>
+<p>Telegram <a href="https://t.me/piratechain" rel="noopener noreferrer">https://t.me/piratechain</a></p>
+<p>Reddit: <a href="http://www.reddit.com/r/piratechain" rel="noopener noreferrer">www.reddit.com/r/piratechain</a></p>
+<p>Bitcointalk Topic: <a href="https://bitcointalk.org/index.php?topic=4979549.0" rel="noopener noreferrer">https://bitcointalk.org/index.php?topic=4979549.0</a></p>
+<p>MINE PIRATE: <a href="https://medium.com/@flexatron/how-to-mine-pirate-arrr-without-owning-an-expensive-rig-b8c26e409ae5" rel="noopener noreferrer">https://medium.com/@flexatron/how-to-mine-pirate-arrr-without-owning-an-expensive-rig-b8c26e409ae5</a></p>
+<p><strong>BUY ARRR</strong></p>
+<p>Sign up: <a href="https://digitalprice.io/?inviter=4fdaf7" rel="noopener noreferrer">https://digitalprice.io/?inviter=4fdaf7</a></p>
+<p>Buy with BTC: <a href="https://digitalprice.io/order?url=arrr-btc" rel="noopener noreferrer">https://digitalprice.io/order?url=arrr-btc</a></p>
+<p>Buy with KMD: <a href="https://digitalprice.io/order?url=arrr-kmd" rel="noopener noreferrer">https://digitalprice.io/order?url=arrr-kmd</a></p>

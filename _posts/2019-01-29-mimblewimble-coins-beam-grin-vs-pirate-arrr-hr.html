@@ -1,0 +1,109 @@
+---
+layout: post
+title: "MimbleWimble coins (BEAM, Grin) vs. PIRATE (ARRR)"
+author: "PeLe"
+description: "U vrijeme izlaska Beama i Grina članovi zajednice Pirate istražili su kako protokol MimbleWimble objedinjuje transakcije i koje podatke o plaćanju zadržava blockchain."
+tags: ["International","MimbleWimble","Bitcoin","Pirate Chain","Cryptocurrency"]
+image: "/assets/img/blog/2019-01-29-mimblewimble-coins-beam-grin-vs-pirate-arrr-hr/c2bfb49a613d050554f7e713.webp"
+image_alt: "Pirate (ARRR) vs. MimbleWimble (BEAM, Grin)"
+---
+<h3>Tehnička usporedba dugo očekivane implementacije MimbleWimble-a nazvanih BEAM &amp; Grin i nove privatnošću orijentirane kripto valute PIRATE.</h3>
+<p><strong>PAŽNJA: Prebacite Pirate u Sapling prije 10. veljače: </strong><a href="https://dexstats.info/pirateswap.php" rel="noopener noreferrer"><strong>https://dexstats.info/pirateswap.php</strong></a></p>
+<p>Dobro došli u 5. izdanje “Pirate VS. serije”. Ovo izdanje je posebno, jer imamo dvije nove MimbleWimble implementacije nazvane BEAM i Grin.</p>
+<p>Mnogo je iščekivanja bilo do samog puštanja MimbleWimble novčića za privatnost, pa da vidimo jesu li dorasli hype-u!</p>
+<figure><img src="{{ '/assets/img/blog/2019-01-29-mimblewimble-coins-beam-grin-vs-pirate-arrr-hr/c2bfb49a613d050554f7e713.webp' | relative_url }}" alt="Pirate (ARRR) vs. MimbleWimble (BEAM, Grin)"><figcaption>Pirate (ARRR) vs. MimbleWimble (BEAM, Grin)</figcaption></figure>
+<p><strong>Mimblewimble: Povjerljive transakcije</strong></p>
+<p>MimbleWimble je dugo očekivani protokol, jer je dobio dosta pozornosti i hype-a zbog BEAM i Grin.</p>
+<p>Protokol sprječava da blockchain uklovi osobne podatke kao što su korištene <em>adrese</em> i poslani <em>iznosi</em>, pa se zato i zove “<em>MimbleWimble</em>”.</p>
+<p>MimbleWimble kombinira modificiranu verziju povjerljivih transakcija koje potječu iz <a href="https://eprint.iacr.org/2015/1098.pdf" rel="noopener noreferrer">Shen Noetera</a> kako bi se sakrili iznosi i “jednosmjerni zbirni potpisi” (OWAS) koji potječu od <a href="https://download.wpsoftware.net/bitcoin/wizardry/horasyuanmouton-owas.pdf" rel="noopener noreferrer">dr. Yuan Horas Moutona</a> kako bi se kombinirale transakcije.</p>
+<p>Ova <em>posebna</em> osobina, koja spaja transakcije kada je izlaz izravno utrošen na ulazu drugog, čini MimbleWimble implementacije skalabilnijim na lancu od Bitcoin-a. Samo mali dio podataka koji se zove <em>kernel</em> (oko 100 bajta) mora ostati za svaku transakciju, te 3kB po nepotrošenom izlazu. To smanjuje potrebnu pohranu bloka.</p>
+<p>Postoje 2 glavna svojstva MimbleWimble koji čine MimbleWimble privatnim novčićima:</p>
+<ol>
+<li>Nema vidljivih adresa na blockchainu.</li>
+<li>Nema vidljivih iznosa na blockchainu.</li>
+</ol>
+<p>Na primjer, možete pogledati istraživač blokova BEAM-a <a href="https://explorer.beam.mw/" rel="noopener noreferrer">OVDJE</a>.</p>
+<p>Ova značajka je slična Pirateovim transakcijama gdje su adrese zaštićene i nijedan iznos nije vidljiv na <a href="https://explorer.pirate.black/" rel="noopener noreferrer">blockchainu</a>.</p>
+<p><strong>Po defaultu privatno</strong></p>
+<p>Nadalje, kao i kod Pirata, transakcije koje provodi MimbleWimble protokol su po <em>defaultu</em> privatne, što je vrlo <strong>bitno</strong> za anonimnost korisnika i zamjenjivost novčića.</p>
+<p>Veliki palac gore!</p>
+<p><strong>BEAM ili Grin?</strong></p>
+<p>BEAM i Grin se razlikuju u njihovoj tokenomici. BEAM ima za cilj potaknuti razvoj kroz primjenu naknade od 20% od blok nagrade za osnivače, dok Grin ovisi npr. o naporima zajednice i prodaji robe. Također raspored emisija novčića se razlikuje između oba projekta:</p>
+<p><em><strong>BEAM</strong></em></p>
+<ul>
+<li><em>Smanjenje</em> block nagrada:</li>
+</ul>
+<p>100 BEAM-a u <strong>prvoj godini</strong>, zatim 50 BEAM, 25 BEAM itd. slijedeće 4 godine.</p>
+<ul>
+<li>1 minutno vrijeme bloka</li>
+<li>20% naknade osnivačima</li>
+<li>Maksimalna količina 262.8 milijuna BEAM.</li>
+<li>Algoritam konsenzusa: Equihash PoW</li>
+<li>Programirano u C ++</li>
+</ul>
+<p>Smešni detalji: BEAM-ovi su denominirani u 100.000.000 Grotha, nazvanih po <a href="http://www0.cs.ucl.ac.uk/staff/j.groth/" rel="noopener noreferrer">Jensu Grothu</a>, renomiranom računalnom znanstveniku, i kriptografu koji je postavio neke temelje za <em>zero knowledge proof</em>, tehnologija privatnosti koja se koristi u PIRATE!</p>
+<p><em><strong>Grin</strong></em></p>
+<ul>
+<li><em>Konstantna</em> blok nagrada od 60 grina</li>
+<li>1 minutno vrijeme bloka</li>
+<li>Nema naknade za osnivače</li>
+<li>Neograničena koločina (!)</li>
+<li>Algoritam konsenzusa: Cuckoo Cycle PoW</li>
+<li>Programirano u Rust-u</li>
+</ul>
+<p><strong>Je li MimbleWimble med i mlijeko?</strong></p>
+<p>Svakako ne, veliki nedostatak MimbleWimble-a je u tome što kako bi dovršili transakciju i time primili BEAM ili Grin, obje strane transakcije trebaju pokazati svoju IP-adresu i otvoreni port prilikom slanja iz novčanika u novčanik. To je prilično nezgodno (niste uvijek online za primanje transakcije) i ostavlja prostor za napad.</p>
+<p><strong>Ako ne želimo biti online u</strong><em><strong> isto vrijeme, </strong></em><strong>postoji riješenje za te transakcije:</strong></p>
+<p>Postoje alternativni kanali za izvanmrežni prijenos s BEAM-om ili Grin-om, kao što je BEAM <a href="https://github.com/BeamMW/beam/wiki/Secure-bulletin-board-system-%28SBBS%29" rel="noopener noreferrer">Secure Bulletin Board System</a> (SBBS) koji zahtijeva dijeljenje šifrirane poruke usmjerene na prijemnik koji sadrži njihov javni ključ putem odabranog kanala, koji ga zatim dešifrira pomoću poznatog ključa od tog kanala.</p>
+<p>Grin koristi <a href="https://github.com/mimblewimble/docs/wiki/How-to-use-grin" rel="noopener noreferrer">tablice</a>, a to je metoda koja zahtijeva razmjenu transakcijske datoteke između pošiljatelja i primatelja koja zahtijeva <em>3 operacije i 2 razmjene poruka</em>. Oba dijele šifrirane metapodatke, a anonimnost u Grinu izvan mreže ovisi o mediju koji se dijeli s datotekom transakcije.</p>
+<p>Sami MimbleWimble protokol nije interaktivan jer ne treba druge transakcije koliko i izvorni CoinJoin protokol za privatnost, ali način na koji su transakcije finalizirane je i te kako <em>interaktivno</em> jer čvorovi moraju biti online za primanje transakcija ili da mogu izvoditi radnje online, iako ne oboje istovremeno.</p>
+<p>Dosta je MimbleWimble magije, ajmo do Pirata, Arrr!</p>
+<p><strong>PIRATE</strong></p>
+<p>PIRATE (ARRR) je <a href="https://komodoplatform.atlassian.net/wiki/spaces/KPSD/pages/71729160/What+is+a+Parallel+Chain+Asset+Chain" rel="noopener noreferrer">aktivni nezavisni blok-lanac</a> proizašao iz Komodo ekosustava i samim time se temelji na Zcash tehnologiji, ali s <em><strong>privatnošću po default-u</strong></em> određena parametrima postavljenim u Komodo lancu.</p>
+<p>Zcash koristi specifične <em>nula-znanje dokaze</em> nazvane zk-SNARKs (nula-znanje sažeti neinteraktivni argumenti znanja) koji omogućuju provjeru podataka o transakcijama <em>bez</em> otkrivanja <strong>BILO KOJIH</strong> informacija o iznosima i stranama uključenim u transakcije između zaštićenih adresa. Nadalje, stranke u transakciji ne moraju biti online kako bi primile i potvrdile transakciju. Tehnologija se oslanja na “<em>Trusted setup</em>”, ali s nadogradnjom “Saplinga”, a time i “Powers of Tau”, vjerojatnost dosluha gotovo je nemoguća. Vidi “<a href="https://www.zfnd.org/blog/conclusion-of-powers-of-tau/" rel="noopener noreferrer">Powers of Tau Ceremony</a>”.</p>
+<p>Riccardo „Fluffypony“ Spagni, jedan od Monerovih <a href="https://www.getmonero.org/community/team/" rel="noopener noreferrer">glavnih</a> članova tima, je čak <a href="https://twitter.com/fluffypony/status/1052095452651376640" rel="noopener noreferrer">otvoreno izjavio</a> da zk-SNARKS pruža snažnije karakteristike koje se ne mogu pratiti od Monera (Povjerljive transakcije CT).</p>
+<p><strong>PIRATE: Prvi isključivo Sapling blockchain</strong></p>
+<p>Ono što čini PIRATE jedinstvenim je blockchain sa isključivo i prisiljenim zaštičenim transakcijama koji koristi zk-SNARKS tehnologiju (z-transakcije), trenutno najbolja tehnologija za privatnost koja postoji, a blockchain je zaštićen Bitcoin hashrate-om kroz <a href="https://blog.komodoplatform.com/delayed-proof-of-work-explained-9a74250dbb86?gi=6a67e2dc8de5" rel="noopener noreferrer">odgođeni dokaz rada (delayed PoW)</a>. PIRATE se rudari u transparentnu adresu, ali od tamo može otići samo na zaštićenu adresu. Rezultat ove značajke je da je sav ARRR zaštićen što dramatično povećava zamjenjivost i anonimnost korištenja blockchaina za slanje sredstava. Nadalje, PIRATE podržava TOR za zamagljivanje geografskog položaja (IP).</p>
+<img src="{{ '/assets/img/blog/2019-01-29-mimblewimble-coins-beam-grin-vs-pirate-arrr-hr/564ad9ad1401ce17772f6abf.webp' | relative_url }}" alt="Tehnička usporedba dugo očekivane implementacije MimbleWimble-a nazvanih BEAM &amp; Grin i nove privatnošću orijentirane kripto valute PIRATE. · 2">
+<p><strong>Tehničke karakteristike Pirate (ARRR)</strong></p>
+<ul>
+<li>Blocktime: 60 sekundi</li>
+<li>Algoritam rudarenja: Equihash PoW</li>
+<li>dPoW sigurnost</li>
+<li>Transakcijska naknada: 0,0001 ARR</li>
+<li>Ograničena opskrba 200 milijuna ARRR-a</li>
+<li>Transakcije po sekundi: 34 TPS max</li>
+<li>Tx veličina: 2kb-200kb</li>
+<li>Mogućnost slanja na 100 adresa istovremeno u jednoj transakciji</li>
+<li>PIRATE podržava TOR za zamagljivanje geografske lokacije (IP)</li>
+</ul>
+<p>Velika prednost Pirata u usporedbi s MimbleWimble novčićima je da se transakcije finaliziraju na blockchainu bez potrebe da prijemna strana bude online.</p>
+<p>Velika prepreka do sada za Zcash (a time i za njegove slijedove) bila je izrada Simple Payment Verification za zaštićene adrese (zSPV). Međutim, kada se to razvije jedan od velikih nedostataka zk-SNARKS-a će biti eliminiran.</p>
+<p><strong>Zaključak</strong></p>
+<img src="{{ '/assets/img/blog/2019-01-29-mimblewimble-coins-beam-grin-vs-pirate-arrr-hr/11c0e91d97bc61329b4900b9.webp' | relative_url }}" alt="Tehnička usporedba dugo očekivane implementacije MimbleWimble-a nazvanih BEAM &amp; Grin i nove privatnošću orijentirane kripto valute PIRATE. · 3">
+<p>MimbleWimble novčići i Pirate osiguravaju privatnost prema zadanim postavkama (<em>po defaultu</em>), što je OGROMNA prednost za sva tri novčića kada je u pitanju <strong>privatnost i anonimnost</strong>.</p>
+<p>Veliki nedostatak MimbleWimble implementacije je interaktivna priroda finaliziranja transakcija. Potreba da vaš čvor bude online u kombinaciji s otkrivanjem IP adrese šteti privatnosti i sigurnosti.</p>
+<p>PIRATE ima prednost u anonimnosti i sigurnosti, ali MimbleWimble za sada ima prednost u skalabilnosti.</p>
+<p>Oba protokola mogu se poboljšati u smislu upotrebljivosti:</p>
+<p>PIRATE u razvoju laganih novčanika s funkcijom z-adrese, a MimbleWimble u izradi ne-interaktivnih i više sigurnijih transakcija finalizacije.</p>
+<p>Hvala i kliknite na linkove ispod ako želite više informacija o Pirate i MimbleWimble!</p>
+<p><strong>Živjeli!</strong></p>
+<p>Flexatron</p>
+<p><strong>Reference links</strong></p>
+<p><a href="https://medium.com/beam-mw/mimblewimbletechnologies/home" rel="noopener noreferrer">https://medium.com/beam-mw/mimblewimbletechnologies/home</a></p>
+<p><a href="https://explorer.beam.mw/blocks" rel="noopener noreferrer">https://explorer.beam.mw/blocks</a></p>
+<p><a href="https://docs.beam.mw/Mimblewimble.pdf" rel="noopener noreferrer">https://docs.beam.mw/Mimblewimble.pdf</a></p>
+<p><a href="https://github.com/mimblewimble/grin/blob/master/doc/grin4bitcoiners.md" rel="noopener noreferrer">https://github.com/mimblewimble/grin/blob/master/doc/grin4bitcoiners.md</a></p>
+<p><a href="https://github.com/mimblewimble/grin/blob/master/doc/intro.md" rel="noopener noreferrer">https://github.com/mimblewimble/grin/blob/master/doc/intro.md</a></p>
+<p><strong>PIRATE Links:</strong></p>
+<p>Website: <a href="http://pirate.black/" rel="noopener noreferrer">pirate.black</a></p>
+<p>Discord: <a href="https://t.co/OsfYFB2TP4" rel="noopener noreferrer">https://discord.gg/mBZhZgz</a></p>
+<p>Twitter: <a href="http://twitter.com/PirateChain" rel="noopener noreferrer">@PirateChain</a></p>
+<p>Telegram <a href="https://t.me/piratechain" rel="noopener noreferrer">https://t.me/piratechain</a></p>
+<p>Reddit: <a href="http://www.reddit.com/r/piratechain" rel="noopener noreferrer">www.reddit.com/r/piratechain</a></p>
+<p>Bitcointalk Topic: <a href="https://bitcointalk.org/index.php?topic=4979549.0" rel="noopener noreferrer">https://bitcointalk.org/index.php?topic=4979549.0</a></p>
+<p>MINE PIRATE: <a href="https://medium.com/@flexatron/how-to-mine-pirate-arrr-without-owning-an-expensive-rig-b8c26e409ae5" rel="noopener noreferrer">https://medium.com/@flexatron/how-to-mine-pirate-arrr-without-owning-an-expensive-rig-b8c26e409ae5</a></p>
+<p><strong>BUY ARRR</strong></p>
+<p>Sign up: <a href="https://digitalprice.io/?inviter=4fdaf7" rel="noopener noreferrer">https://digitalprice.io/?inviter=4fdaf7</a></p>
+<p>Buy with BTC: <a href="https://digitalprice.io/order?url=arrr-btc" rel="noopener noreferrer">https://digitalprice.io/order?url=arrr-btc</a></p>
+<p>Buy with KMD: <a href="https://digitalprice.io/order?url=arrr-kmd" rel="noopener noreferrer">https://digitalprice.io/order?url=arrr-kmd</a></p>

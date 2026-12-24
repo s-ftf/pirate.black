@@ -1,0 +1,104 @@
+---
+layout: post
+title: "Monero (XMR) vs PIRATE (ARRR)"
+author: "fei"
+description: "Bagaimana cara menyamarkan identitas pengirim? Edisi kedua seri ini membandingkan tanda tangan cincin pada Monero dengan bukti tanpa pengetahuan yang digunakan Pirate."
+tags: ["Cryptocurrency","Crypto","Monero","Pirates","International"]
+image: "/assets/img/blog/2019-02-11-monero-xmr-vs-pirate-arrr-id/ce819d7a8470457d96db9b0b.webp"
+image_alt: "Monero (XMR) vs PIRATE (ARRR)"
+---
+<p>Sebuah perbandingan teknis antara Monero cryptocurrency privasi bernilai tertinggi dan PIRATE cryptocurrency privasi yang akan datang.</p>
+<p>Selamat datang di edisi ke-2 dari seri perbandingan teknis kami yang menampilkan tidak lain yaitu Monero!</p>
+<img src="{{ '/assets/img/blog/2019-02-11-monero-xmr-vs-pirate-arrr-id/ce819d7a8470457d96db9b0b.webp' | relative_url }}" alt="Monero (XMR) vs PIRATE (ARRR)">
+<p>Monero adalah cryptocurrency bernilai tertinggi yang berfokus pada privasi. Kami berusaha untuk tetap seobjektif mungkin dan merujuk setiap sumber. Beri tahu saya jika ada update terbaru di komentar.</p>
+<p>Ayo Kita Mulai!</p>
+<h2><strong>XMR</strong></h2>
+<p>Monero adalah salah satu pelopor teknologi CryptoNote pecahan dari Bytecoin dan karena itu tidak perlu panjang lebar untuk perkenalan. Menurut <a href="https://www.getmonero.org/get-started/what-is-monero/" rel="noopener noreferrer">situs web mereka</a>, Monero adalah sebagai berikut :</p>
+<blockquote>Monero adalah cryptocurrency terkemuka yang fokus pada transaksi pribadi dan tahan sensor. Transaksi Monero bersifat rahasia dan tidak dapat dilacak.</blockquote>
+<p>Kita akan membahas lebih dalam karakteristik yang disebutkan diatas.</p>
+<p><strong>Privasi dan ketahan sensor</strong></p>
+<p><em>Teknologi Cryptonote</em> adalah peningkatan protokol Bitcoin dalam hal privasi. Transaksi Cryptonote menggabungkan <em>unlinkable public keys</em> dan <em>untraceable </em><em><strong>ring signatures</strong></em> [1]. Sejak 19 Oktober 2018, Monero menggunakan protokol <em>ring signatures</em> yang disebut “ <a href="https://eprint.iacr.org/2017/1066.pdf" rel="noopener noreferrer"><em>Bulletproof</em></a>”.</p>
+<p>Bulletproof adalah protokol multi-partai komputasi (MPC) yang sederhana dan efisien yang memungkinkan banyak pihak dengan nilai komitmen rahasia untuk bersama-sama menghasilkan bukti rentang kecil tunggal untuk semua nilai mereka, tanpa memberitahukan nilainya satu sama lain [2]. Protokol ini dimungkinkan tanpa <em>trusted setup</em>, bertentangan dengan Zcash dan fork-nya. <a href="http://diyhpl.us/~bryan/papers2/bitcoin/snarks/Secure%20sampling%20of%20public%20parameters%20for%20succinct%20zero%20knowledge%20proofs.pdf" rel="noopener noreferrer">trusted setup</a> adalah topik yang banyak diperdebatkan dengan opini yang berlawanan. Baca lebih lanjut tentang itu <a href="https://z.cash.foundation/blog/powers-of-tau/" rel="noopener noreferrer">disini</a>.</p>
+<img src="{{ '/assets/img/blog/2019-02-11-monero-xmr-vs-pirate-arrr-id/893fe11e97d8ecd8915208e8.webp' | relative_url }}" alt="Ring signature blockchain analysis. sumber disini .">
+<p><em>Ring signature blockchain analysis. sumber </em><a href="https://cryptonote.org/inside#untraceable-payments" rel="noopener noreferrer"><em>disini</em></a><em>.</em></p>
+<p>Karena penggunaan <em>ring signatures</em>, analisis blockchain Monero itu sulit, seperti yang digambarkan pada gambar di atas. Kesulitan menemukan pengirim yang benar semakin sulit dengan ukuran dering (<a href="https://eprint.iacr.org/2017/1050" rel="noopener noreferrer"><em>ring sizes</em></a><em>) </em>yang lebih besar. Ukuran dering adalah jumlah total dari penandatangan yang mungkin terjadi, termasuk milik Anda, yang pada gilirannya menentukan kompleksitas dan kesulitan menemukan “output asli”. Dengan demikian, jumlah ukuran dering yang lebih tinggi memberikan tingkat privasi yang lebih tinggi daripada jumlah yang lebih rendah. Namun, itu tidak disarankan untuk menggunakan kembali nomor ukuran dering ganjil yang dikenali untuk mencegah keluar dari transaksi lain [3].</p>
+<p>Penggunaan paksa tanda tangan dering dengan kunci publik yang tidak dapat dihubungkan membuat Monero lebih <em>fungible</em> dibandingkan dengan protokol yang berisi penggunaan alamat transparan.</p>
+<p>Apa yang dimaksud dengan <em>fungible?</em></p>
+<p><strong>Fungibilitas (kesepadanan)</strong></p>
+<blockquote>Dalam ilmu ekonomi, fungibilitas adalah properti dari suatu barang atau komoditas yang unit-unit individualnya pada dasarnya dapat dipertukarkan. <strong>Wikipedia</strong></blockquote>
+<p>Singkatnya, upaya untuk melakukan transaksi pribadi pada <em>transparent chain</em> dapat merusak kesepadanan mata uang. Aktivitas di blockchain dapat mengungkap, misalnya bahwa seseorang berusaha untuk mencampur koin. Tindakan ini sendiri dapat dianggap sebagai pencucian uang koin Anda, atau Anda dapat menerima koin yang telah ditutup sebagai dicuci. Ini membawa risiko fungibilitas seperti kemungkinan blacklisting coin atau berpotensi menurunkan nilai koin. Oleh karena itu diharapkan untuk menggunakan cryptocurrency yang tidak memiliki riwayat transaksi transparan di blockchain-nya, jika Anda ingin melakukan transaksi pribadi.</p>
+<p>Fitur terkait non-privasi lainnya dari Monero [4]:</p>
+<ul>
+<li>Waktu blok: 2 menit</li>
+<li>Menggunakan algoritma CryptoNight v8 untuk konsensus (ASIC resistant)</li>
+<li>Blocksize dinamis</li>
+<li>Biaya transaksi dinamis (<a href="https://bitinfocharts.com/comparison/monero-transactionfees.html#3m" rel="noopener noreferrer">biaya transaksi sekarang</a>: sekitar 0.02$)</li>
+<li>Pasokan tidak terbatas (<a href="https://coinmarketcap.com/currencies/monero/" rel="noopener noreferrer">pasokan saat ini</a>: 16,5M XMR, 18,1M sebelum Juni 2022, setelah itu 0,3 XMR hadiah per blok tanpa batas)</li>
+<li>Transaksi per detik: 4–1600 + TPS (sebagian besar dibatasi oleh penyimpanan dan batasan bandwidth -&gt; transaksi <a href="https://coinmetrics.io/charts/#assets=btc_log=false_roll=7_left=blockSize_zoom=1539496643116.6194,1541428008019.1262_formula=W1siZGFpbHlfYmxvY2tzaXplIiwiUmVkIiwwLCJYTVIuYmxvY2tTaXplL1hNUi50eENvdW50Il1d" rel="noopener noreferrer">sekitar 3 kb</a>)</li>
+</ul>
+<p>Monero adalah cryptocurrency dengan fitur luar biasa seperti anonimitas, fungibilitas dan skema tanda tangan yang tidak memerlukan <em>trusted setup</em> untuk bekerja. Itu telah mendapatkan intinya selama bertahun-tahun dan terus-menerus meningkatkan skema enkripsi seperti meningkatkan ukuran dering minimum dan menurunkan ukuran transaksi untuk skalabilitas dan adopsi. Monero secara khusus menunjukkan perhatian pada fitur privasinya, ketika sekelompok peneliti menemukan bahwa 80% dari transaksi yang dilakukan sebelum Februari 2017 relatif mudah dilacak ke sumbernya karena skema distribusi mixin samping yang lemah dari <em>Ring CT</em> [5].</p>
+<p>Masalah mendasar dari metode pencampuran koin, adalah bahwa data transaksi tidak disembunyikan melalui enkripsi. <em>RingCT</em> adalah sistem disasosiasi di mana informasi masih terlihat. Ingatlah bahwa kerentanan mungkin masih ditemukan di beberapa titik di masa depan yang memungkinkan untuk dilacak, karena blockchain Monero menyediakan catatan dari setiap transaksi yang telah terjadi.</p>
+<p>Kelemahan lain yang lebih kecil dari Monero adalah serangan di mana sebuah node dapat mengetahui alamat IP dari transaksi yang masuk ketika pengirim menggunakan <em>light wallet</em>. Ini sedang diselesaikan dengan pengembangan <a href="https://kovri.io/" rel="noopener noreferrer">Kovri</a>, yang merupakan router <a href="https://en.wikipedia.org/wiki/I2P" rel="noopener noreferrer">Invisible Internet Project</a> (I2P) di C ++. Dengan Kovri yang diimplementasikan dan diaktifkan, transaksi akan didorong ke jaringan dalam I2P. Namun, kecepatan I2P terbatas sehingga banyak node yang mungkin masih akan melakukan sinkronisasi melalui <em>clearnet</em>.</p>
+<p>Lebih jauh, Monero secara teoritis tunduk pada serangan potensial 51% karena bergantung pada keamanan hashrate-nya sendiri, namun itu akan menjadi upaya yang sangat mahal dan karenanya sangat tidak mungkin.</p>
+<h2><strong>ARRR</strong></h2>
+<p>PIRATE (ARRR) adalah assetchain (blockchain independen) dari ekosistem Komodo yang didasarkan pada teknologi Zcash, tetapi dengan fitur yang berbeda yang telah ditentukan dan ditetapkan dalam parameter Komodo assetchain.</p>
+<p><strong>Latar belakang teknologi Zcash dan teknologi privasi superior</strong></p>
+<p>Zcash menggunakan <em>zero-knowledge proofs</em> khusus yang disebut zk-SNARKs (<em> zero-knowledge succinct non-interactive arguments of knowledge</em>) yang memungkinkan data transaksi divalidasi tanpa mengungkapkan informasi APAPUN baik itu jumlah maupun pihak-pihak yang terlibat [6]. Zcash memungkinkan pengguna mengirim dari alamat transparan (alamat-t) atau alamat yang dilindungi (alamat-z). Privasi transaksi yang terlindungi Zcash dicapai melalui hashing dari <em>commitments</em>(UTXO) dan <em>nullifiers</em>(output yang dihabiskan). Untuk setiap catatan baru yang dibuat oleh pembayaran yang terlindungi, komitmen diterbitkan yang terdiri dari hash: alamat tujuan pengiriman, jumlah yang dikirim, nomor unik “rho” yang kemudian digunakan untuk mendapatkan <em>nullifier</em> dan nonce acak [7]. Teknologi zk-SNARK digembar-gemborkan lebih unggul dari Monero’s Ring CT dalam hal privasi oleh perusahaan dalam sebuah <a href="https://medium.com/digitalassetresearch/zec-best-in-class-privacy-in-a-public-blockchain-1df2a3728739" rel="noopener noreferrer">studi baru-baru ini</a>.</p>
+<p><strong>Apa yang dikatakan Pengembang Inti Monero : Riccardo “fluffypony” Spagni?</strong></p>
+<figure><img src="{{ '/assets/img/blog/2019-02-11-monero-xmr-vs-pirate-arrr-id/0ded3236ff12fb664bda75ff.webp' | relative_url }}" alt="zk-SNARKS memberikan karakteristik penelusuran yang jauh lebih kuat daripada Monero menurut Pengembang Inti Monero"><figcaption>zk-SNARKS memberikan karakteristik penelusuran yang jauh lebih kuat daripada Monero menurut Pengembang Inti Monero</figcaption></figure>
+<p>Riccardo “fluffypony” Spagni, salah satu pengembang inti Monero secara terbuka menyatakan zk-SNARKS memberikan karakteristik penelusuran yang jauh lebih kuat daripada Monero.</p>
+<p><em>Zero-knowledge proofs</em> Zcash bergantung pada serangkaian <em>parameter publik</em> yang memungkinkan pengguna membangun dan memverifikasi transaksi pribadi. Karena keterbatasan kriptografi, parameter ini harus dihasilkan dalam fase pengaturan (upacara): angka acak yang disebut sebagai “limbah beracun” adalah contoh. Untuk memastikan limbah beracun tidak muncul dan mengakibatkan masalah pada sistem, tim Zcash merancang protokol <em>multi-party computation</em> (MPC) yang memungkinkan banyak pihak independen untuk bersama-sama membangun parameter. Proses yang ditingkatkan dan peningkatan jumlah peserta digunakan untuk <a href="https://z.cash/technology/paramgen/" rel="noopener noreferrer">Sapling</a> yang disebut <a href="https://z.cash.foundation/blog/powers-of-tau/" rel="noopener noreferrer">Powers of Tau</a>, acara perhitungan multi-partai terbesar di dunia. Semakin tinggi jumlah peserta, semakin rendah kemungkinan mereka semua akan berkolusi.</p>
+<p>Shielding addresses di Zcash sangat membutuhkan daya komputasi yang besar, yang mungkin menjelaskan % relatif rendah dari dana yang terlindungi di Zcash. Dengan <strong>Sapling</strong> aktif, saat ini sedang berubah: pembayaran yang melibatkan <strong>Sapling z-address</strong> dapat dibuat hanya dalam beberapa detik dan hanya memerlukan 40 megabita memori, ini seharusnya secara teori mendorong penggunaan dana terlindungi.</p>
+<p>Tetapi…</p>
+<p><strong>Fungibilats di Zcash dengan Sapling</strong></p>
+<p>Sayangnya, peningkatan kinerja Sapling dilakukan dengan biaya privasi. Transaksi sapling mengungkapkan lebih banyak metadata daripada operasi <em>JoinSplit</em> lama karena mereka menunjukkan jumlah input dan output yang digunakan. Di sisi lain, transaksi JoinSplit Legacy menyembunyikan jumlah input dan output yang digunakan / dikirim dalam suatu transaksi. Peneliti dan penyerang sekarang memiliki metode tambahan untuk melacak transaksi, karena jenis transaksi terlindung yang dikirim dapat disimpulkan dari informasi mengenai jumlah masuk dan keluaran. <a href="https://smeiklej.com/files/usenix18.pdf" rel="noopener noreferrer">Penelitian sebelumnya</a> sebelum Sapling, telah mengidentifikasi sebagian besar <em>shielded pool</em> sebagai terkait dengan “pencampuran” yang sangat merusak <em>kesepadanan</em>.</p>
+<p><a href="https://www.reddit.com/r/zec/comments/9ql7dn/psa_zcash_sapling_fullyshielded_transactions/" rel="noopener noreferrer">Salah satu solusi</a> untuk masalah fungibilitas ini adalah dengan membatasi transaksi hanya untuk penggunaan terlindungi saja.</p>
+<p>Jadi…</p>
+<p>Bagaimana jika kita memiliki koin dengan dana terlindung yang lengkap?</p>
+<p>Itu akan membuat Zcash nyaris sempurna ..</p>
+<figure><img src="{{ '/assets/img/blog/2019-02-11-monero-xmr-vs-pirate-arrr-id/136bba0579442ddbb88afa9c.webp' | relative_url }}" alt="bahkan jika dev Zcash menyetujui .."><figcaption>bahkan jika dev Zcash menyetujui ..</figcaption></figure>
+<p><strong>Privasi Utama di PIRATE ..</strong></p>
+<p>Apa yang membuat PIRATE unik adalah bahwa itu merupakan transaksi blockchain terlindungi yang memanfaatkan teknologi zk-SNARKS (transaksi-z) teknologi privasi terbaik yang ada dan dilindungi oleh <em>hasrate</em> BTC. PIRATE ditambang menjadi alamat transparan, tetapi hanya bisa masuk ke alamat terlindung dari sana [8]. Hasil dari fitur ini adalah sedikitnya 99,99% ARRR terlindung, secara dramatis meningkatkan privasi penggunaan blockchain untuk mengirim dana. Selain itu, PIRATE mendukung TOR untuk menyamarkan lokasi geografis (IP).</p>
+<p><strong>Keamanan</strong></p>
+<p>PIRATE dilindungi terhadap serangan hash mayoritas (reorganisasi) melalui tingkat hash bitcoin. Hashrate jaringan Bitcoin sangat tinggi dan mungkin tidak akan dilampaui pada suatu titik di masa mendatang. Bukti kerja yang tertunda memanfaatkan kekuatan besar jaringan bitcoin ini untuk melindungi blockchainnya dari serangan 51%. Perlindungan dicapai dengan menyimpan cadangan blockchain KMD ke blockchain Bitcoin. dPoW telah berhasil diimplementasikan di Komodo, Kredit Game, Einsteinium, Pungo, HUSH dan PIRATE.</p>
+<p>Fitur terkait non-privasi lainnya dari PIRATE [9]:</p>
+<ul>
+<li>Waktu Blok: 60 detik</li>
+<li>Algoritma penambangan: Equihash PoW</li>
+<li>Implementasi dPoW</li>
+<li>Biaya transaksi: 0,0001 ARRR</li>
+<li>Maks. pasokan 200 juta ARRR</li>
+<li>Transaksi per detik: 6–26 TPS (TPS lebih tinggi diharapkan dengan <a href="https://z.cash/blog/cultivating-sapling-faster-zksnarks" rel="noopener noreferrer">Sapling</a>)</li>
+<li>Dukungan sapling dalam pengembangan membuat ukuran tx terlindung + — 2000 byte dan sejumlah <a href="https://z.cash/upgrade/sapling/" rel="noopener noreferrer">manfaat </a>lainnya.</li>
+</ul>
+<p><strong>Kesimpulan</strong></p>
+<p>Monero adalah cryptocurrency yang telah mendapatkan kepercayaan dengan menjadi salah satu koin anonim yang paling banyak digunakan dan terus meningkatkan teknologi privasinya, seperti setelah diperingatkan oleh para ilmuwan. Monero berisi fitur unggulan seperti anonimitas paksa, fungibilitas dan Bulletproof Ring CT (pencampuran koin) yang tidak memerlukan pengaturan tepercaya untuk bekerja. Masalah mungkin timbul di masa depan karena sifat inheren dari metode pencampuran koin, yaitu data transaksi tidak disembunyikan melalui enkripsi. RingCT adalah sistem disasosiasi di mana informasi masih terlihat setelah pencampuran dan selalu ada risiko bahwa komputer dan agensi canggih dapat memecahkannya. Monero lebih rentan terhadap serangan 51% daripada PIRATE karena PIRATE dilindungi oleh tingkat hash bitcoin yang lebih mahal daripada hashrate Monero sekarang.</p>
+<p>Cara kerja zk-SNARKS membutuhkan pengaturan tepercaya. <a href="https://eprint.iacr.org/2017/1050" rel="noopener noreferrer"><em>Ceremony process protocol</em></a> yang lebih baik diusulkan dan semakin banyak pengguna telah digunakan untuk <a href="https://z.cash/technology/paramgen/" rel="noopener noreferrer">Sapling</a> yang disebut <a href="https://z.cash.foundation/blog/powers-of-tau/" rel="noopener noreferrer"><em>Powers of Tau</em></a>, pertemuan komputasi multi-partai terbesar di dunia.</p>
+<p>PIRATE dan Monero sama-sama tidak memiliki pajak prima atau pajak seperti Zcash, jadi ada kesamaan lain di antara kedua cryptocurrency juga.</p>
+<p>Dengan ini kami mengakhiri artikel pada kesempatan ini dengan kesimpulan sebagai berikut:</p>
+<img src="{{ '/assets/img/blog/2019-02-11-monero-xmr-vs-pirate-arrr-id/dd140e8f5c6ca3a3a6e389c6.webp' | relative_url }}" alt="ARRR · 5">
+<p>Terima Kasing telah membaca</p>
+<p>Diterjemahkan oleh : <em>fei</em></p>
+<p><a href="https://medium.com/piratechain/monero-xmr-vs-pirate-arrr-d3398dbd9500" rel="noopener noreferrer">Artikel original</a> oleh : <em>PIRATEchain (Flexatron)</em></p>
+<p><strong>Links:</strong></p>
+<p>Website: <a href="http://pirate.black/" rel="noopener noreferrer">pirate.black</a></p>
+<p>Discord: <a href="https://t.co/OsfYFB2TP4" rel="noopener noreferrer">https://discord.gg/mBZhZgz</a></p>
+<p>Twitter: <a href="http://twitter.com/PirateChain" rel="noopener noreferrer">@PirateChain</a></p>
+<p>Telegram <a href="https://t.me/piratechain" rel="noopener noreferrer">https://t.me/piratechain</a></p>
+<p>Reddit: <a href="http://www.reddit.com/r/piratechain" rel="noopener noreferrer">www.reddit.com/r/piratechain</a></p>
+<p>Bitcointalk Topic: <a href="https://bitcointalk.org/index.php?topic=4979549.0" rel="noopener noreferrer">https://bitcointalk.org/index.php?topic=4979549.0</a></p>
+<p>MINE PIRATE: <a href="https://medium.com/@flexatron/how-to-mine-pirate-arrr-without-owning-an-expensive-rig-b8c26e409ae5" rel="noopener noreferrer">https://medium.com/@flexatron/how-to-mine-pirate-arrr-without-owning-an-expensive-rig-b8c26e409ae5</a></p>
+<p><strong>BUY ARRR</strong></p>
+<p>Sign up: <a href="https://digitalprice.io/?inviter=fcdd1a" rel="noopener noreferrer">https://digitalprice.io/?inviter=fcdd1a</a></p>
+<p>Buy with BTC: <a href="https://digitalprice.io/order?url=arrr-btc" rel="noopener noreferrer">https://digitalprice.io/order?url=arrr-btc</a></p>
+<p>Buy with KMD: <a href="https://digitalprice.io/order?url=arrr-kmd" rel="noopener noreferrer">https://digitalprice.io/order?url=arrr-kmd</a></p>
+<p><strong>References:</strong></p>
+<p>[1] <a href="https://cryptonote.org/whitepaper.pdf" rel="noopener noreferrer">https://cryptonote.org/whitepaper.pdf</a></p>
+<p>[2] <a href="https://eprint.iacr.org/2017/1066.pdf" rel="noopener noreferrer">https://eprint.iacr.org/2017/1066.pdf</a></p>
+<p>[3] <a href="https://www.getmonero.org/resources/moneropedia/ring-size.html" rel="noopener noreferrer">https://www.getmonero.org/resources/moneropedia/ring-size.html</a></p>
+<p>[4] <a href="https://www.getmonero.org/technical-specs/" rel="noopener noreferrer">https://www.getmonero.org/technical-specs/</a></p>
+<p>[5] <a href="https://arxiv.org/pdf/1704.04299/" rel="noopener noreferrer">https://arxiv.org/pdf/1704.04299/</a></p>
+<p>[6] <a href="https://z.cash/technology/" rel="noopener noreferrer">https://z.cash/technology/</a></p>
+<p>[7] <a href="https://z.cash/technology/zksnarks" rel="noopener noreferrer">https://z.cash/technology/zksnarks</a></p>
+<p>[8] <a href="https://pirate.black/how-to-run-pirate-chain-using-tor/" rel="noopener noreferrer">https://pirate.black/how-to-run-pirate-chain-using-tor/</a></p>
+<p>[9] <a href="https://pirate.black/" rel="noopener noreferrer">https://pirate.black/</a></p>

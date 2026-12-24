@@ -11,7 +11,7 @@
 #doc-search { flex: 0 1 444px; min-width: 0; gap: 8px; }
 #doc-search select { max-width: 40%; }
 #doc-search input { padding-left: 39px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b4b7ad' stroke-width='1.8'%3E%3Ccircle cx='10' cy='10' r='6.5'/%3E%3Cpath d='m15 15 6 6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-size: 18px; background-position: left 13px center; }
-.wallet-guides { padding: 24px 0 40px; border-top: 1px solid var(--rule); }
+.wallet-guides { padding-bottom: 40px; margin-bottom: 34px; border-bottom: 1px solid var(--rule); }
 .library h2 { font-size: clamp(24px, 3vw, 29px); letter-spacing: -.6px; }
 .wallet-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 20px; }
 .collections-jump { display: none; font-size: 14px; color: var(--gold); white-space: nowrap; }
@@ -42,7 +42,6 @@
   gap: clamp(28px, 4vw, 56px);
   align-items: start;
 }
-.wiki-explorer { padding-top: 34px; border-top: 1px solid var(--rule); }
 .wiki-reader { padding-top: 38px; }
 .wiki-sidebar {
   position: sticky;
@@ -146,7 +145,9 @@
   .wiki-explorer, .wiki-reader { grid-template-columns: 225px minmax(0,1fr); }
 }
 @media (max-width: 800px) {
-  .wiki-explorer, .wiki-reader { grid-template-columns: minmax(0,1fr); gap: 22px; padding-top: 22px; }
+  .wiki-explorer, .wiki-reader { grid-template-columns: minmax(0,1fr); gap: 22px; }
+  .wallet-guides { margin-bottom: 22px; }
+  .wiki-reader { padding-top: 22px; }
   .wiki-sidebar { position: static; max-height: none; padding: 10px; }
   .collections-jump { display: block; }
   .wiki-drawer:not([open]) + .wiki-help { display: none; }

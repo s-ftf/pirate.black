@@ -1,0 +1,67 @@
+---
+layout: post
+title: "Pirate Blockchain"
+author: "piratechainPH"
+description: "Matagal ang pagpapadala ng ARRR sa Sprout, lalo na para sa mga miner. Sa paglipat sa Sapling, inaasahan ng koponan na ilang segundo na lang ang kailangan sa bawat padala."
+tags: ["Pirate Chain","zk-SNARK","Blockchain","Sailing","International"]
+image: "/assets/img/blog/2018-12-19-pirate-blockchain-fil/6519e8456be50579d131aa43.webp"
+image_alt: "Pirate Blockchain"
+---
+<p>Full Speed Ahead — Ang unang Sapling Specific Privacy Chain ay nandito na!</p>
+<p>Ang Pirate (ARRR) ay isang independent block chain based sa Zcash's zk-SNARK (zero knowledge proof) tech at ginawa gamit ang Komodo Platform. Ang Pirate ay isang forced Z transaction coin. Walang transparent na transactions ang posible bukod sa Komodo's Notary Nodes.Ang Notary Nodes ay mayroong hard-coded transparent addresses na kinakailangan para maconduct ang services ng delayed Proof of Work.</p>
+<img src="{{ '/assets/img/blog/2018-12-19-pirate-blockchain-fil/6519e8456be50579d131aa43.webp' | relative_url }}" alt="Pirate Blockchain">
+<p><a href="http://www.pirate.black/" rel="noopener noreferrer"><em>www.pirate.black</em></a></p>
+<p>Sa kasalukuyan, ang Pirate transactions ay gumagamit ng sprout parameters na pwedeng tumagal ang pag proseso, nag rerange ito ng kalahating oras hanggang sa isang oras lalo na kapag marami kang UTXOs or mined funds. Ang Sprout ay hindi mashadong efficient sa pag sesend ng private Z transactions. Nakakatulong ang malalakas na computer at server pero karamihan naman sa mga users ay walang ganito. Kaya sa kasalukuyan, ang mga user ay nakakaranas ng medyo mabagal na transaction sa Pirate Chain.</p>
+<p>Meron na tayo ngayong solusyon. Kamakailan lamang ang Zcash team ay tinapos ang Sapling na makakapag solve ng ganitong issue. Pinapabilis ng Sapling ang mga bagay na ito. Sa mga Sapling upgrades na inimplement sa chain, ang Z transactions ay maiproprocess ng ilang segundo lamang at hindi minuto o oras. Narito ang informative article na isinulat ni John Westbrook na ipinapaliwanag ang benipisyo ng Sapling.</p>
+<p>Ang mga pools, exchanges at iba pang service provider na gumagamit ng Pirate Chain, ay nag hahandle ng heavy loads kapag nag sesend at nag rerecieve ng transactions. Ang upgrade ay mapapa-smooth ang proseso ng walang mataas na computational load. Ang mga pools, exchange at mga service providers ay hindi na kelangan ng high-end servers. Ang Sapling upgrade ay mapapanatiling tumatakbo ang chain at nagooperate ng efficient gamit ang mga normal na computer lamang. Itoy may requirements lamang na 3GB+ RAM at madaming computational power at oras para maiprocess ang z transaction. Sa pamamagitan ng Sapling mangangailangan lamang ito ng 40MB ng RAM sa loob lamang ng ilang segundo at mababang resources usage.</p>
+<p>Marami pang benefits dito sa upgrade na ito. Ang Komodo source code ay inuupgrade na para ma dagdagan ang block size from 2MB to 4MB. Naging doble ang capacity. Bukod pa doon, ang isang transaction size ay ginawang 200KB, ang kasalukuyang limit ay 100KB.Sa kasalukuyan, pwede ka mag send ng Pirate ng hanggang sa 50 addresses sa isang transaction. Pagkatapos ng sapling upgrade, itoy madodoble at pwede ka mag send ng hanggang sa 100 na mga addresses.</p>
+<p>Ang sapling upgrades ay mapapadali din ang pag implement ang zSPV (Z Simple Payment Validation). Ito ay makakapag implement ng mobile wallet apps at point of sale options.</p>
+<p>Ang mga user ay dapat mag migrate ng funds mula sa kanilang sprout addresses papunta sa new sapling addresses bago mag ika-15 ng february 2019. Sa araw na iyon, lahat ng sprout addresses ay hindi na magagamit at lahat ng funds sa mga address n yon ay hindi nadin magagamit.</p>
+<p>Key information tungkol sa susunod na network upgrade:</p>
+<ul>
+<li>Sapling activation on the 15th December 2018</li>
+<li>Sprout address deactivation from the 15th of February 2019</li>
+<li>Block size increase from 2MB to 4MB</li>
+<li>TX size increase from 100kb to 200kb</li>
+<li>Z transactions in under a few seconds</li>
+<li>Low resource usage; even a Raspberry Pi will be able to handle Pirate Chain</li>
+</ul>
+<h3># Frequently asked questions</h3>
+<p><em><strong>-paano malalaman o maipagkukumpara ang sprout sa sapling addresses?</strong></em></p>
+<p>ang sprout addresses ay nag sisimula sa ZC at ang sapling addresses ay nag sisimula sa ZS. nasa ibaba ang mga halimbawa nito</p>
+<p><strong>Sproud:</strong></p>
+<blockquote>zcaBDGXgR5WkfViXoGjyh57oxDoSGFEne633FjxqPVzm3y</blockquote>
+<blockquote>VNiwnpKXxcKEcAYyzCyQKivcSnPZgPrMR5rvxuFY16s4JrJc5</blockquote>
+<p><strong>Sapling:</strong></p>
+<blockquote>zs1fp7h7y348l6nm4qwwwqqq2ntu8vjtsgkmf7g</blockquote>
+<blockquote>hntsd72tef2wkzdh8ppyeegv9klaj4zzcpupfr0kd</blockquote>
+<p><em><strong>-Safe ba ang mga coins ko?</strong></em></p>
+<p>Ang mga coins mo ay safe as long as meron kang backup ng iyong wallet.dat at ng iyong private key ng iyong wallet kung nasaan ang iyong funds. kailangan mo din ilipat ang iyong mga coins sa new sapling address bago mag ika-15 ng February.</p>
+<p><em><strong>-Ano ang dapat gawin ng mga end-user?</strong></em></p>
+<p>Para sa GUI uses, magkakaroon ng bagong Agama wallet na may changes at upgrades bago ang hardfork activation time. Ang dapat mong gawin ay, idownload ang bagong Agama wallet at gamitin iyon. Para sa mga CLI users, icompile ang iyong daemon locally at gamitin ito.</p>
+<p>Kapat iniistore mo ang iyong coins sa iyong computer, pagkatapos ng Sapling activation, kailangan mong gumawa ng bagong sapling address at gamitin ang zmigrate dAPP para mailipat ang iyong funds mula sa Sprout addresses papunta sa new Sapling address bago mag ika-15 ng February 2019. Ang mga coins na maiiwan sa sprout addresses pagkatapos ng araw na iyon ay hindi na magagamit.</p>
+<p><em><strong>-Paano mag migrate ng funds mula sa zc papuntang zs address gamit ang ZMIGRATE dAPP?</strong></em></p>
+<p>1.You need to create a Sapling z address which starts with zs prefix</p>
+<p>2. Download the zmigrate dAPP (links will be announced once ready)</p>
+<p>3. Start your Pirate wallet (either using Agama or CLI daemon)</p>
+<p>4. Copy the zmigrate dapp to the same directory as komodo-cli or komodo-cli.exe in Windows</p>
+<p>5. Start the migrate process with the following command</p>
+<blockquote>/zmigrate PIRATE zs1fp7h7y348l6nm4qwwwqqq2ntu8vjtsgkmf7g</blockquote>
+<blockquote>hntsd72tef2wkzdh8ppyeegv9klaj4zzcpupfr0kd</blockquote>
+<p>(replace the address with your own zs address that you created in step one)</p>
+<p>6. Follow the process until you have no funds left in sprout address</p>
+<p>7. Use z_listunspent call and search for and address that starts with zc. If none, that means the migrate has been successful for you. CLI command .</p>
+<blockquote>/komodo-cli -ac_name=PIRATE z_listunspent</blockquote>
+<p>N.B.: Siguraduhing ang ginawa mo ay zs address sa parehong computer na gusto mo ilipat.</p>
+<p><em><strong>-Ano ang mangyayare kapag hindi ko inilipat ang funds ko sa sapling address bago mag deadline?</strong></em></p>
+<p>Mawawala ang iyong funds. Hindi mo din ito marerecover. Merong pang dalawang buwan para magawa mo ito. Nirerecomend namin na magawa mo ang coin migration habang maaga pa.</p>
+<p>-Saan ako makakahingi ng tulong?</p>
+<p>Hanapin mo kami sa #support channel ng pirate discord.</p>
+<img src="{{ '/assets/img/blog/2018-12-19-pirate-blockchain-fil/9c32a36d6b115ed6e0cb0360.webp' | relative_url }}" alt="Quelle: www.techloverhd.com">
+<p><em>Quelle: </em><a href="http://www.techloverhd.com/" rel="noopener noreferrer"><em>www.techloverhd.com</em></a></p>
+<p><a href="https://techloverhd.com/2018/12/full-speed-ahead-the-first-sapling-specific-privacy-chain-is-here/" rel="noopener noreferrer">Full Speed Ahead - The First Sapling Specific Privacy Chain is Here | TechLoverHD</a></p>
+<p>Support SHossain ( QA &amp; Support Manager <a href="https://komodoplatform.com/" rel="noopener noreferrer">Komodo Platform</a>)</p>
+<p>Facebook: <a href="https://www.facebook.com/techloverhd" rel="noopener noreferrer">https://www.facebook.com/techloverhd</a></p>
+<p>Twitter: <a href="https://twitter.com/techloverhd" rel="noopener noreferrer">https://twitter.com/techloverhd</a></p>
+<p>Google+: <a href="https://plus.google.com/+TechLoverHD/posts" rel="noopener noreferrer">https://plus.google.com/+TechLoverHD/posts</a></p>
+<p>Youtube: <a href="https://www.youtube.com/channel/UCeKbocodK426LO7jN1w-jqg" rel="noopener noreferrer">https://www.youtube.com/channel/UCeKbocodK426LO7jN1w-jqg</a></p>

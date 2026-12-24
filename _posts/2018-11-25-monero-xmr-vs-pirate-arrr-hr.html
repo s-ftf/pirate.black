@@ -1,0 +1,104 @@
+---
+layout: post
+title: "Monero (XMR) vs PIRATE (ARRR)"
+author: "PeLe"
+description: "Kako Monero i Pirate štite identitet pošiljatelja? Drugi dio serije uspoređuje prstenaste potpise na mreži Monero s dokazima nultog znanja na mreži Pirate."
+tags: ["Crypto","International","Pirates","Monero","Cryptocurrency"]
+image: "/assets/img/blog/2018-11-25-monero-xmr-vs-pirate-arrr-hr/9b2eae9f1a94c5cb6bdc72fd.webp"
+image_alt: "Monero (XMR) vs PIRATE (ARRR)"
+---
+<h3>Tehnička usporedba između najpriznatije kriptovalute usmjerene na privatnost Monero-a i privatnošću orijentirane kriptovalute u velikom zaletu PIRATE.</h3>
+<p>Dobrodošli u drugi dio naše serije tehničkih usporedbi u kojoj predstavljamao nikog drugog nego Monero!</p>
+<img src="{{ '/assets/img/blog/2018-11-25-monero-xmr-vs-pirate-arrr-hr/9b2eae9f1a94c5cb6bdc72fd.webp' | relative_url }}" alt="Monero (XMR) vs PIRATE (ARRR)">
+<p>Takva kakva je, Monero je najcjenjenija kriptovaluta usmjerena na privatnost. Nastojimo ostati što objektivniji i navodimo na svaki izvor. Javite mi u komentarima ako je bilo što ukradeno ili zastarjelo.</p>
+<p>I STARRRT!</p>
+<h2>XMR</h2>
+<p>Monero je jedan od pionira CryptoNote tehnologije koja je ‘fork’ Bytecoina i zbog toga ne treba puno uvoda. Prema <a href="https://www.getmonero.org/get-started/what-is-monero/" rel="noopener noreferrer">njihovim web stranicama</a> Monero bi trebao biti sljedeće:</p>
+<blockquote>Monero je vodeća kriptovaluta s fokusom na privatnost i transakcije otporne na cenzuru. Monero transakcije su povjerljive i ne može im se ući u trag.</blockquote>
+<p>Zaronit ćemo dublje u ove značajke koje su gore spomenute.</p>
+<p><strong>Privatnost i otpornost na cenzuru</strong></p>
+<p><em>Cryptonote tehnologija</em> poboljšava Bitcoin protokol u smislu privatnosti. Cryptonote transakcije kombiniraju nepovezane javne ključeve i prstenaste potpise (<strong>ring signatures</strong>) kojima se ne može u ći u trag [1]. Od 19. listopada 2018., Monero koristi protokol za potpisivanje prstena koji se zove “<a href="https://eprint.iacr.org/2017/1066.pdf" rel="noopener noreferrer">Bulletproof</a>”.</p>
+<p>Bulletproof je jednostavan i učinkovit višestranični računalni (MPC) protokol koji omogućuje višestrukim sudionicima sa tajnim predanim vrijednostima da zajednički generiraju jedinstven dokaz malog raspona za sve njihove vrijednosti, a da ne otkriju te vrijednosti jedni drugima [2]. Ovaj protokol je moguć bez pouzdane postavke, suprotno Zcashu i njegovim forkovima. <a href="http://diyhpl.us/~bryan/papers2/bitcoin/snarks/Secure%20sampling%20of%20public%20parameters%20for%20succinct%20zero%20knowledge%20proofs.pdf" rel="noopener noreferrer">Pouzdana postavka</a> je tema o kojoj se puno raspravlja sa različitim stajalištima. Pročitajte više o tome <a href="https://z.cash.foundation/blog/powers-of-tau/" rel="noopener noreferrer">ovdje</a>.</p>
+<img src="{{ '/assets/img/blog/2018-11-25-monero-xmr-vs-pirate-arrr-hr/aa69ce86348b23a4ee0384da.webp' | relative_url }}" alt="XMR · 2">
+<p>Zbog upotrebe prstenastog potpisa teško je analizirati Monerov blockchain, kao što je prikazano na gornjoj slici. Težina u pronalaženju ispravnog pošiljatelja je sve veća s <a href="https://eprint.iacr.org/2017/1050" rel="noopener noreferrer">povećanjem prstena</a>. Veličina prstena je ukupan broj potencijalnih potpisnika, uključujući i vaš, što zauzvrat određuje složenost i težinu pronalaženja “stvarnog rezultata”. Veći broj veličine prstena pruža višu razinu privatnosti od nižeg broja. Međutim, ne preporuča se ponovna upotreba prekobrojne prepoznatljive veličine prstena kako bi se spriječilo odstupanje od drugih transakcija [3].</p>
+<p>Prisilna upotreba prstenastog potpisa s nepovezanim javnim ključevima čini Monero valutu <em>zamijenjivom</em> kada se usporedi sa protokolima koji koriste transparentne adrese.</p>
+<p>Što to znači zamijenjivo?</p>
+<p><strong>Zamjenjivost</strong></p>
+<blockquote>U ekonomiji, zamjenjivost je svojstvo dobra ili robe čije su pojedine jedinice u suštini zamjenjive. <strong>Wikipedija</strong></blockquote>
+<p>Ukratko, pokušaj izvršavanja privatnih transakcija na transparentnom lancu može oštetiti zamjenjivost valute. Aktivnost na Blockchainu može, na primjer, otkriti da je netko pokušao miješati novčiće. Taj se postupak sam po sebi može smatrati pranje novca ili možete primiti novčiće koji su maskirani kao prljavi. Takav omogućuje rizik zamjenjivosti, kao što je ocrnjivanje novčića ili potencijalna degradacija vrijednosti novca. Stoga, ako želite obavljati privatne transakcije, poželjno je upotrijebiti kriptovalutu koja ne posjeduje povijest transparentne transakcije u svojem blockchainu.</p>
+<p>Ostale značajke koje <em>nisu vezane uz privatnost</em> Monera [4]:</p>
+<ul>
+<li>Vrijeme bloka: 2 minute</li>
+<li>Koristi CryptoNight v8 algoritam za konsenzus (ASIC otporan)</li>
+<li>Dinamička veličina bloka</li>
+<li>Dinamička naknada za transakcije (<a href="https://bitinfocharts.com/comparison/monero-transactionfees.html#3m" rel="noopener noreferrer">trenutna naknada</a>: otprilike 0,02 $)</li>
+<li>Neograničena opskrba (<a href="https://coinmarketcap.com/currencies/monero/" rel="noopener noreferrer">trenutna opskrba</a>: 16.5M XMR, 18.1M prije lipnja 2022., nakon toga beskonačna 0,3 XMR nagrada po bloku)</li>
+<li>Transakcije po sekundi: 4–1600 + TPS (uvelike ograničeno pohranom i širinom propusnosti -&gt; transakcije su <a href="https://coinmetrics.io/charts/#assets=btc_log=false_roll=7_left=blockSize_zoom=1539496643116.6194,1541428008019.1262_formula=W1siZGFpbHlfYmxvY2tzaXplIiwiUmVkIiwwLCJYTVIuYmxvY2tTaXplL1hNUi50eENvdW50Il1d" rel="noopener noreferrer">oko 3 kb</a>)</li>
+</ul>
+<p>Monero je kriptovaluta s impresivnim značajkama kao što su prisilna anonimnost, zamjenjivost i shema potpisivanja koja ne treba pouzdane postavke. Stekao je svoje činove tijekom godina i stalno poboljšava shemu šifriranja, kao što je povećanje minimalne veličine prstena i smanjenje veličine transakcija za skalabilnost i usvajanje. Monero je osobito pokazao brigu o značajkama privatnosti kada je skupina <a href="https://arxiv.org/pdf/1704.04299/" rel="noopener noreferrer">istraživača</a> ustanovila da se 80% transakcija provedenih prije veljače 2017. može relativno lako pratiti do izvora zbog slabe sheme mješanja koji je dio Ring CT-a [5].</p>
+<p>Ipak, temeljni problem metode miješanja novčića je taj da se transakcijski podaci ne skrivaju šifriranjem. RingCT je sustav nepovezanosti gdje su informacije još uvijek vidljive. Imajte na umu da se u nekom trenutku u budućnosti može otkriti ranjivost koja omogućava da se uđe u trag, budući da Monerov blockchain ima evidenciju o svakoj transakciji koja se dogodila.</p>
+<p>Još jedna manja slabost Monera je napad gdje čvor može skužiti IP adresu dolazne transakcije ako pošiljatelj koristi lagani novčanik. ovakve stvari se rješavaju sa razvojem <a href="https://kovri.io/" rel="noopener noreferrer">Kovri</a>, a to je usmjerivač <a href="https://en.wikipedia.org/wiki/I2P" rel="noopener noreferrer">Nevidljivog Internetskog Projekta</a> (I2P) u C++. Sa implementiranim i aktiviranim Kovri-em, transakcije će ulaziti na mrežu unutar I2P-a. Međutim, I2P brzine su ograničene tako da će se mnogi čvorovi još uvijek sinkronizirati preko clearneta.</p>
+<p>Štoviše, Monero je teoretski podložan potencijalnom 51% napadu, jer ovisi o sigurnosti vlastitog hashrate-a, ali to bi bio vrlo <a href="https://freedomnode.com/blog/86/cost-of-51-attack-and-security-of-bitcoin-monero-litecoin-and-other-cryptocurrencies" rel="noopener noreferrer">skup pothvat</a> i stoga vrlo malo vjerojatan.</p>
+<h2>ARRR</h2>
+<p>PIRATE (ARRR) je <a href="https://komodoplatform.atlassian.net/wiki/spaces/KPSD/pages/71729160/What+is+a+Parallel+Chain+Asset+Chain" rel="noopener noreferrer">assetchain</a> (nezavisni blockchain) iz Komodo ekosustava koji se temelji na Zcash tehnologiji, ali sa različitim značajkama koje su određene parametrima iz Komodo assetchaina.</p>
+<p><strong>Tehnološka pozadina Zcash-a i vrhunska tehnologija privatnosti</strong></p>
+<p>Zcash koristi specifične dokaze nula-znanja (zero-knowledge) koji se zovu zk-SNARKs (zero-knowledge succinct non-interactive arguments of knowledge) koji omogućuju provjeru valjanosti transakcijskih podataka <em>bez</em> otkrivanja bilo kakvih informacija o iznosu i uključenim stranama [6]. Zcash omogućuje korisnicima slanje sa bilo koje transparentne (t-adrese) ili zaštićene adrese (z-adrese). Privatnost Zcashovih zaštićenih transakcija se postiže kroz hash <em>obveza</em> (UTXO) i <em>poništivača</em> (potrošeni izlazi). Za svaku novu bilješku stvorenu zaštićenim plaćanjem objavljuje se obveza koja se sastoji od hash-a od: adrese na koju je bilješka poslana, iznos koji se šalje, jedinstveni broj “rho” kasnije korišten za izvođenje poništavača (nullifier) i slučajnog ‘nonce’ broja [7]. U <a href="https://medium.com/digitalassetresearch/zec-best-in-class-privacy-in-a-public-blockchain-1df2a3728739" rel="noopener noreferrer">nedavnoj studiji</a> jedne tvrtke ZK-SNARK tehnologija je objavljena kao nadmoćnija od Monerovog Ring CT u smislu privatnosti.</p>
+<p><strong>Što ima za reći Monerov jezgreni developer: Riccardo “fluffypony” Spagni?</strong></p>
+<img src="{{ '/assets/img/blog/2018-11-25-monero-xmr-vs-pirate-arrr-hr/cbc8fae853a84aece5f9c465.webp' | relative_url }}" alt="ARRR · 3">
+<p>Riccardo “fluffypony” Spagni, jedan od Monerovih <a href="https://www.getmonero.org/community/team/" rel="noopener noreferrer">jezgrenih developera</a> je otvoreno izjavio da je zk-SNARKS karakteristikama mnogo teže ući u trag od Monerovih.</p>
+<p>Zcashovi dokazi o nultom znanju se oslanjaju na skup <em>javnih parametara</em> koji omogućuju korisnicima da konstruiraju i potvrđuju privatne transakcije. Zbog kriptografskih ograničenja ti parametri moraju biti generirani u fazi postavljanja (ceremonija): uzorkovani su slučajni brojevi koji se nazivaju “otrovnim otpadom”. Kako bi se osiguralo da se otrovni otpad ne pojavi i uništi sustav, Zcashov tim je dizajnirao protokole za višeostranačno računanje (MPC) koji omogućuju više nezavisnih strana da zajednički naprave parametre. Upotrijebljeni su poboljšani proces i povećani broj sudionika za <a href="https://z.cash/technology/paramgen/" rel="noopener noreferrer">Sapling</a> pod nazivom <a href="https://z.cash.foundation/blog/powers-of-tau/" rel="noopener noreferrer">Powers of Tau</a>, najveća svjetska ceremonija višestranačnih računanja. Što je veći broj sudionika, to je manja vjerojatnost da će se svi sudionici sporazumjeti.</p>
+<p>Zaštićene adrese u Zcashu zahtijevaju znatnu količinu računalne snage, što zauzvrat može objasniti relativno niski postotak zaštićenih sredstava u Zcashu. Sa aktivnim <strong>Sapling</strong>-om, to se trenutno mijenja: isplate sa <strong>Sapling z-adresama</strong> mogu se izraditi za samo nekoliko sekundi i sa samo 40 megabajta memorije, što bi u teoriji trebalo poticati upotrebu zaštićenih sredstava.</p>
+<p>Ali…</p>
+<p><strong>Zamijenjivost u Zcashu sa Saplingom</strong></p>
+<p>Nadogradnja Sapling performansi nažalost dolazi na uštrb privatnosti. Sapling transakcije otkrivaju više metapodataka od starih <em>JoinSplit</em> operacija jer pokazuju broj ulaza i izlaza. Sa druge strane stare <em>JoinSplit</em> transakcije su skrivale broj ulaza i izlaza korištenih/poslanih u transakciji. Istraživači i napadači sada imaju dodatnu metodu praćenja transakcija budući da se vrsta poslanih štićenih transakcija može izvesti iz informacija o broju ulaza i izlaza. <a href="https://smeiklej.com/files/usenix18.pdf" rel="noopener noreferrer">Prethodna su istraživanja</a>, prije Saplinga, identificirala veći dio zaštičenog bazena koji se odnosi na “miješanje” što uvelike šteti <em>zamijenjivosti</em>.</p>
+<p><a href="https://www.reddit.com/r/zec/comments/9ql7dn/psa_zcash_sapling_fullyshielded_transactions/" rel="noopener noreferrer">Jedno od rješenja</a> za ovaj problem <em>zamjenjivosti</em> bi bio ograničavanje transakcija na korištenje <em>samo</em> zaštićenih.</p>
+<p>Pa tako…</p>
+<p>Što ako imamo novčić s <em>kompletnim</em> bazenom zaštićenih sredstava?</p>
+<p>To bi učinilo Zcash skoro pa savršenim..</p>
+<img src="{{ '/assets/img/blog/2018-11-25-monero-xmr-vs-pirate-arrr-hr/065d6f61dbb6e698a4eb8054.webp' | relative_url }}" alt="ARRR · 4">
+<p><strong>Krajnja privatnost sa PIRATE..</strong></p>
+<p>Ono što PIRATE čini jedinstvenim jest blockchain sa prisilno zaštićenim transakcijama koji koristi zk-SNARKS tehnologiju (z-transakcije), najbolju tehnologiju privatnosti koja postoji, te je zaštićena je BTC hash-om. PIRATE se rudari u transparentnu adresu, no odande može otići jedino u zaštićenu adresu [8]. Rezultat ove značajke je da je barem 99,99% ARRR-a zaštićeno, što dramatično povećava privatnost korištenja blockchaina za slanje sredstava. Štoviše, PIRATE podržava TOR kako bi zamutio geografsku lokaciju (IP).</p>
+<p><strong>Sigurnost</strong></p>
+<p>PIRATE je zaštićen od većine hash napada (reorganizacija) kroz bitcoin hash. Bitcoinova hash mreža je ludo visoka i vjerojatno neće biti nadmašena ni u kojem trenutku u doglednoj budućnosti. Odgođeni dokaz o radu (PoW) koristi ovu ogromnu moć bitcoin mreže kako bi zaštitio svoj blockchain od 51% napada. Zaštita se postiže pohranjivanjem sigurnosnih kopija KMD blockchaina na Bitcoin blockchain. dPoW je uspješno implementiran u Komodo, Game Credits, Einsteinium, Pungo, HUSH i PIRATE.</p>
+<p>Ostale PIRATE značajke koje <em>nisu vezane uz privatnost</em> [9]:</p>
+<ul>
+<li>Vrijeme bloka: 60 sekundi</li>
+<li>Algoritam rudarenja: Equihash PoW</li>
+<li>dPoW implementacija</li>
+<li>Naknada za transakciju: 0.0001 ARRR</li>
+<li>Maks. opskrba 200 milijuna ARRR</li>
+<li>Transakcije u sekundi: 6–26 TPS (očekuje se veći TPS sa <a href="https://z.cash/blog/cultivating-sapling-faster-zksnarks" rel="noopener noreferrer">Sapling</a>-om)</li>
+<li>U razvoju je Sapling kod kojeg su zaštićene tx veličine +- 2000 bajta i niz drugih <a href="https://z.cash/upgrade/sapling/%C5%BE" rel="noopener noreferrer">pogodnosti</a>.</li>
+</ul>
+<p><strong>Zaključak</strong></p>
+<p>Monero je kriptovaluta koja je svoje činove zaradila kao jedan od najčešće korištenih anonimnih novčića i koja kontinuirano poboljšava svoju tehnologiju privatnosti, kao što su upozorili znanstvenici. Monero sadrži respektabilne značajke kao što su prisilna anonimnost, zamjenjivost i Bulletproof Ring CT (miješanje novčića) koje ne zahtijeva pouzdane postavke za rad. Problemi mogu nastati u budućnosti zbog nasljednih svojstava metoda miješanja novčića u kojim se transakcijski podaci ne sakrivaju kroz šifriranje. RingCT je sustav nepovezanosti gdje su informacije još uvijek vidljive nakon miješanja, te uvijek postoji rizik sofisticiranih računala i agencija koje to mogu probiti. Monero se može lakše 51% napasti od PIRATE-a, jer je PIRATE zaštićen bitcoin hash-om koji je trenutno puno skuplji od Monerovog.</p>
+<p>Još jedna prednost PIRATE u usporedbi s Monerom je da PIRATE nudi prisilnu anonimnost i zamjenjivost s potpuno šifriranim privatnim blockchainom koje omogućuje zk-SNARKS, a sakriva sve tragove transakcija i stanje računa.</p>
+<p>Rad zk-SNARKS treba pouzdane postavke. Predložen je poboljšani <a href="https://eprint.iacr.org/2017/1050" rel="noopener noreferrer">protokol procesa ceremonije</a>, te je povećan broj sudionika korišten za <a href="https://z.cash/technology/paramgen/" rel="noopener noreferrer">Sapling</a> pod nazivom <a href="https://z.cash.foundation/blog/powers-of-tau/" rel="noopener noreferrer">Powers of Tau</a>, najveća svjetska ceremonija višestranačkog računanja.</p>
+<p>PIRATE i Monero ne posjeduju unaprijed izrudarene novčiće ili developer poreze kao što ima Zcash, tako da i tu također postoje sličnosti između ove dvije kriptokvalute.</p>
+<p>Ovime ponovno dovršavamo članak sažetkom usporedbe glavnog zaključka:</p>
+<img src="{{ '/assets/img/blog/2018-11-25-monero-xmr-vs-pirate-arrr-hr/77d763b0c1562de6bf7a5ceb.webp' | relative_url }}" alt="ARRR · 5">
+<p>Hvala na čitanju!</p>
+<p><em>PIRATEchain (Flexatron)</em></p>
+<p>Također pročitajte: <a href="https://medium.com/piratechain/verge-xvg-vs-pirate-arrr-cbcf20249111" rel="noopener noreferrer">“Verge (XVG) vs PIRATE (ARRR)”</a></p>
+<p><strong>Links:</strong></p>
+<p>Website: <a href="http://pirate.black/" rel="noopener noreferrer">pirate.black</a></p>
+<p>Twitter: <a href="http://twitter.com/PirateChain" rel="noopener noreferrer">@PirateChain</a></p>
+<p>Telegram <a href="https://t.me/piratechain" rel="noopener noreferrer">https://t.me/piratechain</a></p>
+<p>Reddit: <a href="http://www.reddit.com/r/piratechain" rel="noopener noreferrer">www.reddit.com/r/piratechain</a></p>
+<p>Bitcointalk Topic: <a href="https://bitcointalk.org/index.php?topic=4979549.0" rel="noopener noreferrer">https://bitcointalk.org/index.php?topic=4979549.0</a></p>
+<p>Discord: <a href="https://discord.gg/Bd4nY7C" rel="noopener noreferrer">https://discord.gg/Bd4nY7C</a></p>
+<p>MINE PIRATE: <a href="https://miningpoolstats.stream/pirate" rel="noopener noreferrer">https://miningpoolstats.stream/pirate</a></p>
+<p><strong>KUPI ARRR</strong></p>
+<p>Sign up: <a href="https://digitalprice.io/?inviter=4fdaf7" rel="noopener noreferrer">https://digitalprice.io/?inviter=4fdaf7</a></p>
+<p>Buy with BTC: <a href="https://digitalprice.io/order?url=arrr-btc" rel="noopener noreferrer">https://digitalprice.io/order?url=arrr-btc</a></p>
+<p>Buy with KMD: <a href="https://digitalprice.io/order?url=arrr-kmd" rel="noopener noreferrer">https://digitalprice.io/order?url=arrr-kmd</a></p>
+<p><strong>Reference:</strong></p>
+<p>[1] <a href="https://cryptonote.org/whitepaper.pdf" rel="noopener noreferrer">https://cryptonote.org/whitepaper.pdf</a></p>
+<p>[2] <a href="https://eprint.iacr.org/2017/1066.pdf" rel="noopener noreferrer">https://eprint.iacr.org/2017/1066.pdf</a></p>
+<p>[3] <a href="https://www.getmonero.org/resources/moneropedia/ring-size.html" rel="noopener noreferrer">https://www.getmonero.org/resources/moneropedia/ring-size.html</a></p>
+<p>[4] <a href="https://www.getmonero.org/technical-specs/" rel="noopener noreferrer">https://www.getmonero.org/technical-specs/</a></p>
+<p>[5] <a href="https://arxiv.org/pdf/1704.04299/" rel="noopener noreferrer">https://arxiv.org/pdf/1704.04299/</a></p>
+<p>[6] <a href="https://z.cash/technology/" rel="noopener noreferrer">https://z.cash/technology/</a></p>
+<p>[7] <a href="https://z.cash/technology/zksnarks" rel="noopener noreferrer">https://z.cash/technology/zksnarks</a></p>
+<p>[8] <a href="https://pirate.black/how-to-run-pirate-chain-using-tor/" rel="noopener noreferrer">https://pirate.black/how-to-run-pirate-chain-using-tor/</a></p>
+<p>[9] <a href="https://pirate.black/" rel="noopener noreferrer">https://pirate.black/</a></p>

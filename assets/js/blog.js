@@ -1,8 +1,10 @@
-const pageSize = 9; // One lead and four pairs of cards.
+const pageSize = 9;
 const filters = document.querySelector('#filters');
 const search = filters.querySelector('input');
 const topics = filters.querySelector('[name="tag"]');
+const languages = filters.querySelector('[name="lang"]');
 const years = filters.querySelector('[name="year"]');
+const selects = [topics, languages, years];
 const results = document.querySelector('.archive-results');
 const clear = document.querySelector('#clear-filters');
 const pagination = document.querySelector('#pagination');
@@ -15,13 +17,15 @@ const articles = [...document.querySelectorAll('.entry')].map(entry => ({
   text: [...entry.querySelectorAll('.byline, h2, p, .topics')]
     .map(part => part.textContent).join(' ').toLowerCase().replace(/\s+/g, ' '),
   year: entry.querySelector('time').dateTime.slice(0, 4),
+  lang: entry.querySelector('.entry-copy').lang,
   tags: [...entry.querySelectorAll('.topics a')].map(tag => tag.textContent)
 }));
 
 function showPage(requested = 1, replace = false) {
   const query = search.value.trim().toLowerCase();
-  const matches = articles.filter(({text, year, tags}) =>
-    (!years.value || year === years.value) && (!topics.value || tags.includes(topics.value)) && text.includes(query));
+  const matches = articles.filter(({text, year, lang, tags}) =>
+    (!years.value || year === years.value) && (!languages.value || lang === languages.value) &&
+    (!topics.value || tags.includes(topics.value)) && text.includes(query));
   const total = matches.length;
   const last = Math.max(1, Math.ceil(total / pageSize));
   const page = Number.isInteger(requested) ? Math.max(1, Math.min(requested, last)) : 1;
@@ -29,10 +33,8 @@ function showPage(requested = 1, replace = false) {
   const visible = new Set(matches.slice(start, start + pageSize));
   for (const article of articles) article.entry.hidden = !visible.has(article);
 
-  const range = last > 1 ? (start + 1) + '–' + (start + visible.size) + ' of ' : '';
-  document.querySelector('#article-count').textContent = total ? range + total + (total === 1 ? ' article' : ' articles') : '';
   document.querySelector('#no-matches').hidden = total !== 0;
-  clear.hidden = !query && !topics.value && !years.value;
+  results.hidden = !query && !selects.some(field => field.value);
   pagination.hidden = last === 1;
   if (pages.length !== last) {
     pages.replaceChildren();
@@ -43,7 +45,7 @@ function showPage(requested = 1, replace = false) {
   next.disabled = page === last;
 
   const url = new URL(location.href);
-  for (const field of [search, topics, years]) {
+  for (const field of [search, ...selects]) {
     if (field.value.trim()) url.searchParams.set(field.name, field.value.trim());
     else url.searchParams.delete(field.name);
   }
@@ -58,7 +60,7 @@ function showPage(requested = 1, replace = false) {
 function restore() {
   const params = new URLSearchParams(location.search);
   search.value = params.get(search.name) || '';
-  for (const field of [topics, years]) {
+  for (const field of selects) {
     field.value = params.get(field.name) || '';
     if (field.selectedIndex < 0) field.selectedIndex = 0;
   }
@@ -67,20 +69,25 @@ function restore() {
 
 function navigate(page) {
   showPage(page);
-  results.querySelector('[role="status"]').focus({preventScroll: true});
-  results.scrollIntoView();
+  const first = document.querySelector('.entry:not([hidden])');
+  first.querySelector('h2 a').focus({preventScroll: true});
+  first.scrollIntoView();
 }
 
 if (articles.length) {
   for (const year of new Set(articles.map(article => article.year))) years.add(new Option(year, year));
-  filters.hidden = results.hidden = false;
+  const names = new Intl.DisplayNames('en', {type: 'language'});
+  const codes = [...new Set(articles.map(article => article.lang))];
+  codes.sort((a, b) => names.of(a).localeCompare(names.of(b), 'en'));
+  for (const code of codes) languages.add(new Option(names.of(code), code));
+  filters.hidden = false;
   // Keep one history entry for a search instead of one per character.
   let typing = false;
   search.oninput = () => { showPage(1, typing); typing = true; };
   search.onchange = () => { typing = false; };
-  years.onchange = topics.onchange = () => showPage();
+  for (const field of selects) field.onchange = () => showPage();
   clear.onclick = () => {
-    search.value = topics.value = years.value = '';
+    for (const field of [search, ...selects]) field.value = '';
     showPage();
     search.focus();
   };

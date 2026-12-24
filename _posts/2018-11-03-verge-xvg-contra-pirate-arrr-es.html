@@ -1,0 +1,97 @@
+---
+layout: post
+title: "Verge (XVG) contra PIRATE (ARRR)"
+author: "Ignacio Figueroa"
+description: "¿Qué datos quedan a la vista cuando una red oculta tu dirección IP? La comparación entre Verge y Pirate distingue la privacidad de la conexión de la de cada pago."
+tags: ["Verge","Anonymous","International","Blockchain","Cryptocurrency"]
+image: "/assets/img/blog/2018-11-03-verge-xvg-contra-pirate-arrr-es/8b7593c3953feaaa9b70a019.webp"
+image_alt: "Verge (XVG) contra PIRATE (ARRR)"
+---
+<p>Esta es una traducción del articulo en ingles <a href="https://medium.com/piratechain/verge-xvg-vs-pirate-arrr-2b87a5cc3175" rel="noopener noreferrer">https://medium.com/piratechain/verge-xvg-vs-pirate-arrr-2b87a5cc3175</a></p>
+<p>Una comparación técnica entre la popular Cryptomoneda Verge centrada en la privacidad y PIRATE con gran potencial.</p>
+<p>Es hora de nuestra primera comparación:</p>
+<img src="{{ '/assets/img/blog/2018-11-03-verge-xvg-contra-pirate-arrr-es/8b7593c3953feaaa9b70a019.webp' | relative_url }}" alt="Verge (XVG) contra PIRATE (ARRR)">
+<p>Los piratas pretendemos ser lo más objetivos posible y hacer referencia a todas las fuentes utilizadas. Díganme si hay algo fuera de los comentarios. ¡Vamos a seguir adelante!</p>
+<p><strong>XVG</strong></p>
+<p>La criptomoneda Verge según su propio sitio web:</p>
+<blockquote>La cripto moneda Verge es rápida, flexible, totalmente privada y totalmente anónima, pero lo más importante es que se trata de una moneda creada con la idea de respaldar la adopción masiva generalizada en todo el mundo.</blockquote>
+<p>Entonces, ¿qué hace a Verge, bueno?</p>
+<p>Echemos un vistazo a las características técnicas clave de la moneda.</p>
+<p>El <a href="https://vergecurrency.com/static/blackpaper/Verge-Anonymity-Centric-CryptoCurrency.pdf" rel="noopener noreferrer">Blackpaper</a> de Verge afirma que Verge es la criptomoneda más enfocada a la privacidad.</p>
+<p>Así que centrémonos en ese aspecto de Verge primero.</p>
+<p>Verge ha integrado <strong>Tuneles Tor y I2P</strong> (con soporte de Android) y Verificación de pago simple (SPV), para poder enviar pagos fácilmente a través de la red Tor. Al operar en la red Tor con un túnel I2P, se asegura de que su dirección IP esté confusa y por lo tanto, la ruta que toma la transacción está enmascarada. Además, la cartera de Verge incluye cifrado SSL que garantiza que los datos enviados de una cartera a otra no sean interceptables [1].</p>
+<p>Sin embargo, las direcciones que se utilizan para realizar transacciones no están enmascaradas. En ese sentido, el aspecto de privacidad funciona de manera similar a Bitcoin con el túnel opcional Tor + I2P activado que se admite en ciertas <a href="https://wallet.mycelium.com/" rel="noopener noreferrer">carteras</a>. Echa un vistazo al <a href="https://verge-blockchain.info/" rel="noopener noreferrer">explorador de bloques</a> para veas por ti mismo.</p>
+<p><strong>El protocolo Wraith</strong>, la instalación más grande de Verge, permite a los usuarios elegir entre usar un libro de contabilidad público o privado mientras permanecen en el anonimato en la red Tor (geográficamente).</p>
+<p><strong>Al elegir la cadena de bloques pública</strong>, significa que el protocolo Wraith está desactivado y todo se puede ver durante una transacción, como la clave pública, los detalles del saldo y el monto de la transacción. Solo se confunde la ubicación (IP) del remitente y del receptor.</p>
+<p>Activar el protocolo Wraith activa el uso del <strong>la cadena de bloques privada</strong> que consiste en direcciones ocultas: direcciones de destino únicas en nombre del destinatario, realizadas sin ninguna interacción entre el remitente y el destinatario [2].</p>
+<p>Las direcciones ocultas funcionan a través de Curvas elípticas Diffie-Hellman (ECDH) que permite que dos claves públicas (un remitente y un destinatario) calculen un secreto compartido que nadie más puede duplicar o vincular al remitente o receptor [3].</p>
+<p>Estas direcciones no pueden vincularse públicamente a las direcciones del remitente o del receptor de las que se derivaron, lo que hace que existan efectivamente fuera de la cadena de bloques publica.</p>
+<p>Cuando un usuario elige la cadena de bloques privada, los detalles de la transacción aún incluyen la cantidad de monedas enviadas, pero las claves públicas y la ubicación (IP) del remitente y el destinatario se ocultan durante la transacción.</p>
+<p>El saldo en la cadena de bloques pública recibirá “mágicamente” monedas de algún lugar.</p>
+<p>Otras características no relacionadas con la privacidad de Verge [4]:</p>
+<ul>
+<li>La implementación de BIP65 permite intercambiar Verge a través de <strong>intercambios atómicos</strong>.</li>
+<li>Funcionalidad de <strong>chat p2p encriptado</strong> de 2 vías que protege al usuario final contra métodos de vigilancia como la <a href="https://medium.com/cryptomuse/how-the-nsa-caught-satoshi-nakamoto-868affcef595" rel="noopener noreferrer">estilometría</a>.</li>
+<li>Utiliza 5 algoritmos alternos para el consenso, x17, Scrypt, Groestl, Lyra2re y blake.</li>
+<li>Tiempo del bloque: 5–10 segundos.</li>
+<li>Tarifa de transacción: 0.1 XVG</li>
+<li>Suministro máximo: 16,500 millones XVG</li>
+<li>Transacciones por segundo: hasta 100 TPS (potencialmente hasta 2000 con implementación RSK)</li>
+</ul>
+<p><strong>Seguridad</strong></p>
+<p>En abril de 2018, un error en la reorientación de los algoritmos fue explotado usando un ataque del 51%. Usando marcas de tiempo falsificadas, se redujo la necesidad de algoritmos diferentes para cada bloque y los piratas informáticos pudieron enviar bloques a la cadena a alta velocidad, extrayendo 1 bloque por segundo (!) Descartando efectivamente el 99% de los grupos legítimos, que perdieron dinero [5].</p>
+<p>En mayo de 2018 sucedió lo mismo, pero con un enfoque diferente: los piratas informáticos enviaron un bloque con el algoritmo Scrypt que contenía una marca de tiempo falsificada seguida de un bloque con el algoritmo Lyra2re que contenía una marca de tiempo falsificada y, al repetir ese proceso y reducir así la dificultad, los hackers pudieron minar varios bloques por minuto [6].</p>
+<p>XVG parece ser una criptomoneda con aspectos de privacidad y seguridad cuestionables: los saldos siempre se pueden rastrear en la cadena de bloques pública, por lo que las diferencias en los saldos se pueden rastrear fácilmente y se pueden sacar conclusiones.</p>
+<p>Las personas en XVG solo están obligadas a usar TOR e I2P y son libres de usar la cadena de bloques privada a discreción. Aun así, la cadena de bloques privada solo protege temporalmente las claves públicas durante una transacción.</p>
+<p>Además, XVG ha demostrado ser vulnerable a ataques del 51% en varias ocasiones.</p>
+<h2><strong>ARRR</strong></h2>
+<p>PIRATE (ARRR) es un assetchain (cadena de bloques independiente) fuera del ecosistema de Komodo que lo hace basado en la tecnología Zcash, pero con diferentes características, determinadas por los parámetros establecidos en el assetchain de Komodo.</p>
+<p><strong>Respaldo tecnológico de zcash.</strong></p>
+<p>Zcash utiliza pruebas específicas de conocimiento cero llamadas zk-SNARK (argumentos de conocimiento no interactivos y no concisos de conocimiento cero) que permiten validar los datos de la transacción sin revelar información sobre la cantidad y las partes involucradas [7]. Zcash permite a los usuarios enviar desde direcciones transparentes (direcciones t) o direcciones blindadas (direcciones z). La privacidad de las transacciones blindadas de Zcash se logra a través del hashing de los compromisos (UTXO) y los anuladores (resultados gastados). Para cada nueva nota creada por un pago protegido, se publica un compromiso que consiste en un hash de: La dirección a la que se envió la nota, la cantidad que se envía, un número único “rho” que luego se usó para derivar el anulador y una fuente aleatoria [8].</p>
+<p>Lo que es incluso mejor que elegir entre los libros de contabilidad públicos o privados, es la capacidad de Zcash para “desbloquear” los detalles de las transacciones protegidas mediante el uso de claves de visualización para las transacciones entrantes y salientes, incluido el campo de miembros después de realizar una transacción privada.</p>
+<p>Básicamente, nada se puede rastrear entre el fondo de fondos protegido, la privacidad de Zcash es una tecnología de vanguardia.</p>
+<p>Las direcciones de blindaje solían requerir una cantidad significativa de potencia de cálculo, lo que a su vez podría explicar el porcentaje relativamente bajo de fondos blindados en Zcash. Con Sapling activo, esto está cambiando actualmente: los pagos que involucran las direcciones z de Sapling pueden construirse en tan solo unos segundos y con solo 40 megabytes de memoria, esto debería en teoría alentar el uso de fondos protegidos.</p>
+<p>Pero…</p>
+<p>¿Qué pasaría si tuviéramos una moneda con un conjunto completo de fondos protegidos?</p>
+<p>Eso haría a Zcash perfecto ..</p>
+<p><strong>Privacidad en PIRATE ..</strong></p>
+<p>Lo que hace que PIRATE sea único, es que se trata de una cadena de bloques forzada (solo transacciones) con blindaje forzado. PIRATE se extrae en una dirección transparente, pero solo puede ingresar en una dirección protegida desde allí [9]. El resultado de esta función es que al menos el 99.9% de ARRR está protegido, lo que aumenta dramáticamente la privacidad del uso de la cadena de bloques para enviar fondos. Además, PIRATE es compatible con TOR para ofuscar la ubicación (IP) como Verge (XVG) [10].</p>
+<p><strong>Seguridad</strong></p>
+<p>Mientras que XVG es vulnerable a los ataques del 51%, PIRATE está protegido contra los ataques de hash mayoritarios, por lo tanto las reorganizaciones se previenen a través de la prueba de trabajo demorada (dPOW). El hashrate de la red de Bitcoin es increíblemente alto y no se superará en ningún momento en el futuro previsible. La prueba de trabajo demorada utiliza este enorme poder de la red de bitcoin para proteger su cadena de bloques con un 51% de ataques. Esto se logra mediante el almacenamiento de copias de seguridad de la cadena de bloques de KMD en la cadena de bloques de Bitcoin. dPOW se ha implementado con éxito en Komodo, Game Credits, Kreds, HUSH y PIRATE.</p>
+<p>Otras características no relacionadas con la privacidad de PIRATE:</p>
+<ul>
+<li>implementación dPOW</li>
+<li>Tiempo de Bloque: 60 segundos</li>
+<li>Algoritmo minero: Equihash PoW</li>
+<li>Tarifa de transacción: 0.0001 ARRR</li>
+<li>Suministro maximo de 200 millones de ARRR.</li>
+<li>Transacciones por segundo: 6–26 TPS (potencialmente mucho más alto con Sapling)</li>
+<li>Soporte de Saplin en desarrollo.</li>
+</ul>
+<p><strong>Conclusión</strong></p>
+<p>XVG parece ser una criptomoneda con aspectos de privacidad y seguridad cuestionables: los saldos siempre se pueden rastrear en el libro mayor público, se pueden sacar conclusiones de las diferencias en los saldos debido a la existencia de un libro mayor público y privado simultáneamente.</p>
+<p>Además, desafortunadamente, XVG ha demostrado ser vulnerable a ataques del 51% en varias ocasiones.</p>
+<p>En este momento, Sapling no está implementado en PIRATE todavía, esto es solo una cuestión de tiempo. Cuando lo este, PIRATE ofrecerá la misma posibilidad que Verge, la tecnología de privacidad de Zcash con el porcentaje de uso de la privacidad de Monero y la seguridad de Bitcoin, y sera imposible de detectar.</p>
+<p>Estamos terminando el artículo con un resumen de los puntos principales:</p>
+<img src="{{ '/assets/img/blog/2018-11-03-verge-xvg-contra-pirate-arrr-es/ea84da7cdd70b4577aa992cc.webp' | relative_url }}" alt="ARRR · 2">
+<p>PIRATEchain (Flexatron)</p>
+<p>Ligas:</p>
+<p>Sitio web: pirate.black</p>
+<p>Twitter: <a href="http://twitter.com/PirateChain" rel="noopener noreferrer">@PirateChain</a></p>
+<p>Telegram <a href="https://t.me/piratechain" rel="noopener noreferrer">https://t.me/piratechain</a></p>
+<p>Reddit: <a href="http://www.reddit.com/r/piratechain" rel="noopener noreferrer">www.reddit.com/r/piratechain</a></p>
+<p>Bitcointalk: <a href="https://bitcointalk.org/index.php?topic=4979549.0" rel="noopener noreferrer">https://bitcointalk.org/index.php?topic=4979549.0</a></p>
+<p>Discord: <a href="https://discord.gg/Bd4nY7C" rel="noopener noreferrer">https://discord.gg/Bd4nY7C</a></p>
+<p>Grupos de minería: <a href="https://miningpoolstats.stream/pirate" rel="noopener noreferrer">https://miningpoolstats.stream/pirate</a></p>
+<p>CEX: <a href="https://digitalprice.io/order?url=arrr-kmd" rel="noopener noreferrer">https://digitalprice.io/order?url=arrr-kmd</a></p>
+<p><strong>Fuentes del artículo:</strong></p>
+<p>[1] <a href="https://vergecurrency.com/key-tech/" rel="noopener noreferrer">https://vergecurrency.com/key-tech/</a></p>
+<p>[2] <a href="https://medium.com/verge-currency-xvg/what-is-the-wraith-protocol-bd1dfb289cda" rel="noopener noreferrer">https://medium.com/verge-currency-xvg/what-is-the-wraith-protocol-bd1dfb289cda</a></p>
+<p>[3] <a href="https://vergecurrency.com/static/blackpaper/Verge-Anonymity-Centric-CryptoCurrency.pdf" rel="noopener noreferrer">https://vergecurrency.com/static/blackpaper/Verge-Anonymity-Centric-CryptoCurrency.pdf</a></p>
+<p>[4] <a href="https://vergecurrency.com/faq/" rel="noopener noreferrer">https://vergecurrency.com/faq/</a></p>
+<p>[5] <a href="https://bitcointalk.org/index.php?topic=3256693.0" rel="noopener noreferrer">https://bitcointalk.org/index.php?topic=3256693.0</a></p>
+<p>[6] <a href="https://bitcointalk.org/index.php?topic=3256693.msg38135174#msg38135174" rel="noopener noreferrer">https://bitcointalk.org/index.php?topic=3256693.msg38135174#msg38135174</a></p>
+<p>[7] <a href="https://z.cash/technology/" rel="noopener noreferrer">https://z.cash/technology/</a></p>
+<p>[8] <a href="https://z.cash/technology/zksnarks" rel="noopener noreferrer">https://z.cash/technology/zksnarks</a></p>
+<p>[9] <a href="https://pirate.black/" rel="noopener noreferrer">https://pirate.black/</a></p>
+<p>[10] <a href="https://pirate.black/how-to-run-pirate-chain-using-tor/" rel="noopener noreferrer">https://pirate.black/how-to-run-pirate-chain-using-tor/</a></p>

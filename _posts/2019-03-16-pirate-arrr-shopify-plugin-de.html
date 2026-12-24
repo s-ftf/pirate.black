@@ -1,0 +1,128 @@
+---
+layout: post
+title: "Pirate ARRR Shopify Plugin"
+author: "zseko"
+description: "Ein Skript rechnete den Warenkorb bei Shopify in ARRR um. Die Anleitung von 2019 zeigt, wie Händler anschließend den Zahlungseingang in ihrer Wallet prüften."
+tags: ["Shopify","Plugins","zCommerce","Ecommerce","International"]
+image: "/assets/img/blog/2019-03-16-pirate-arrr-shopify-plugin-de/a7c2847a85776d254167fe30.webp"
+image_alt: "Pirate ARRR Shopify Plugin"
+---
+<h3>Ein Leitfaden um ARRR als Zahlungsmethode bei Shopify zu akzeptieren</h3>
+<img src="{{ '/assets/img/blog/2019-03-16-pirate-arrr-shopify-plugin-de/a7c2847a85776d254167fe30.webp' | relative_url }}" alt="Pirate ARRR Shopify Plugin">
+<p><strong>Haftungsausschluss: Dieses Handbuch geht davon aus, dass Sie bereits einen Shopify-Shop betreiben. Es wird auch davon ausgegangen, dass Sie die Setup-Anleitung für die </strong><a href="https://medium.com/@PirateChain/pirateocean-wallet-guide-1cb80f70364c" rel="noopener noreferrer"><strong>PirateOcean-Wallet</strong></a><strong> gelesen und eine ARRR-Adresse erworben haben, die mit zs beginnt und die privaten Schlüssel und/oder wallet.dat sicher gesichert hat. Wenn Sie es noch nicht getan haben, machen Sie dies bitte zunächst.</strong></p>
+<h3>Lassen Sie uns stARRRten</h3>
+<p>Dieser Leitfaden hilft Ihnen, die Kryptowährung ARRR als Zahlungsmethode bei Shopify zu akzeptieren. Um eine Shopify Kryptowährungs-Zahlungsmethode zu erhalten, ist in der Regel ein zentraler Service erforderlich, aber mit Hilfe von <a href="http://humanaction.io/" rel="noopener noreferrer">HumanAction.io</a> und ihrem ARRR-Skript können wir nun allen Shopify-Nutzern die Möglichkeit geben, die Zahlungen selbstständig und ohne Zwischenhändlergebühren zu kontrollieren!</p>
+<p>Denken Sie daran, dass Shopify keine Plugins von Drittanbietern unterstützt, so dass die Zahlungsabwicklung manuell bestätigt und abgeschlossen werden muss, und wir werden Ihnen einen Leitfaden und einen kurzen Referenz-Link zur Verfügung stellen, um Ihren Kunden dies schnell zu ermöglichen.</p>
+<p>Dieses Skript konvertiert automatisch den Gesamtpreis Ihrer Waren, um den Versand in einen $ARRR-Wert einzuschließen und gibt dem Käufer Ihre eigene Adresse, die Sie festgelegt haben. Die Kunden sollten ihre TXID in den Kommentarbereich eingeben, um die Verknüpfung von Bestellungen mit Zahlungen zu erleichtern.</p>
+<ul>
+<li>Sobald die Bestellung vom Kunden aufgegeben wurde, erhalten Sie eine Benachrichtigung von Shopify.</li>
+<li>Sie werden dann in Ihrer Wallet bestätigen, dass Sie das Geld erhalten haben.</li>
+</ul>
+<p><em>Dies kann bis zu 10 Minuten dauern, also überprüfen Sie Ihre Wallet und stellen Sie sicher, dass Sie den richtigen Betrag bezahlt haben, bevor Sie die Bestellung annehmen!</em></p>
+<ul>
+<li>Sobald das Geld eingetroffen ist, senden Sie es an eine separate Adresse in dieser Wallet, damit neue Bestellungen nicht mit kollidierenden Eingängen konfrontiert werden, was die Buchhaltung etwas mehr Arbeit macht.</li>
+</ul>
+<p>In den nächsten Monaten werden wir mit Shopify zusammenarbeiten, um unsere Zahlungsoption als native Option in das Plugin aufzunehmen, was diesen Prozess erleichtern wird.</p>
+<p>Wenn Sie während dieser Einrichtungsanleitung Probleme haben, können Sie sich 24 Stunden am Tag an unsere <a href="https://pirate.black/discord/" rel="noopener noreferrer">Support-Community in Discord</a> wenden.</p>
+<h3>Führen Sie diese einfachen Schritte aus, um dies Ihrem Shopify-Shop hinzuzufügen:</h3>
+<p><strong>Schritt 1</strong></p>
+<p>Klicken Sie auf Ihrer Shopify-Administrator-Startseite auf Einstellungen</p>
+<figure><img src="{{ '/assets/img/blog/2019-03-16-pirate-arrr-shopify-plugin-de/f1e4d3434b49495a0d06c10c.webp' | relative_url }}" alt="Klicken Sie auf Settings"><figcaption>Klicken Sie auf Settings</figcaption></figure>
+<p><strong>Schritt 2</strong></p>
+<figure><img src="{{ '/assets/img/blog/2019-03-16-pirate-arrr-shopify-plugin-de/bf7dedf8132b2345f07dac31.webp' | relative_url }}" alt="Klicken Sie auf Payment Providers"><figcaption>Klicken Sie auf Payment Providers</figcaption></figure>
+<p><strong>Schritt 3</strong></p>
+<p>Wählen Sie im Menü Manuelle Zahlungen über die Dropdown-Liste nach unten “Activate custom payment”.</p>
+<p>Benennen Sie diese Option — ARRR Zahlung. Das ist wichtig.</p>
+<p>Im unteren Bereich mit der Bezeichnung “Zahlungsanweisungen” können Sie Ihren Kunden einen individuellen Hinweis auf die manuelle Verarbeitung geben.</p>
+<p><em>“Sobald Ihre Bestellung abgeschlossen ist und Sie den Check-Out-Prozess durchlaufen haben, werden Sie gebeten, einen genauen Betrag an ARRR zu senden, um die Transaktion abzuschließen.</em></p>
+<p><em>Wir werden unsere Aufzeichnungen überwachen und Sie per E-Mail benachrichtigen, sobald Ihre Zahlung eingegangen ist.”</em></p>
+<figure><img src="{{ '/assets/img/blog/2019-03-16-pirate-arrr-shopify-plugin-de/fd15ee5a551c498c73ccef98.webp' | relative_url }}" alt="Achten Sie darauf, dass Sie diese ARRR Zahlung kennzeichnen."><figcaption>Achten Sie darauf, dass Sie diese ARRR Zahlung kennzeichnen.</figcaption></figure>
+<p><strong>Schritt 4</strong></p>
+<p>Kehren Sie zu Ihrer Shopify Admin-Seite zurück, diesmal wählen Sie “Zur Kasse”.</p>
+<p>Unten befindet sich eine Box mit der Bezeichnung Additional Scripts. Kopieren und fügen Sie das Skript am Ende dieser Anleitung in dieses Feld ein.</p>
+<img src="{{ '/assets/img/blog/2019-03-16-pirate-arrr-shopify-plugin-de/b2e77047d2a1489945b3eda8.webp' | relative_url }}" alt="Führen Sie diese einfachen Schritte aus, um dies Ihrem Shopify-Shop hinzuzufügen: · 5">
+<p><strong>Schritt 5</strong></p>
+<p>In diesem Feld “Additional Scripts” möchten Sie das Adressfeld bearbeiten, um Ihre Wallet-Adresse anzuzeigen, die Sie bei der Einrichtung Ihrer PirateOcean-Wallet erhalten haben.</p>
+<p>Diese Adresse hier muss durch eine Piratenadresse ersetzt werden, die mit zs beginnt.</p>
+<p>Es ist die 5. Zeile nach unten im Skript.</p>
+<p>Es gibt nur einen Ort, an dem du das tun musst.</p>
+<figure><img src="{{ '/assets/img/blog/2019-03-16-pirate-arrr-shopify-plugin-de/92c9ec85a818183b69b2b8a0.webp' | relative_url }}" alt="window.arrrAddress = ‘YOUR ADDRESS HERE’; — Do not put the ‘ or ;"><figcaption>window.arrrAddress = ‘YOUR ADDRESS HERE’; — Do not put the ‘ or ;</figcaption></figure>
+<p>Speichern Sie Ihre Änderungen, aktualisieren Sie Ihren Shop und jetzt können Kunden an der Kasse manuell eine ARRR-Zahlungsoption auswählen.</p>
+<p><strong>FERTIG!</strong></p>
+<p>Wenn Sie irgendwelche Probleme haben, wenden Sie sich bitte an unser Community-Entwicklungs- und Support-Team in Discord. Dies kann auf dem PC oder Mobile erfolgen, da Discord auch eine mobile App hat.</p>
+<p>Wenn Sie den Hersteller dieses Skripts unterstützen möchten, besuchen Sie bitte <a href="http://www.humanaction.io/" rel="noopener noreferrer">www.HumanAction.io</a> und kaufen Sie etwas Ausrüstung, vielleicht mit ARRR. Folgt ihnen auf Twitter, <a href="http://twitter.com/humanaction" rel="noopener noreferrer">@humanaction</a>.io oder in Zwietracht <a href="http://twitter.com/human" rel="noopener noreferrer">@human</a> action#757575.</p>
+<p>KMD Spenden-Adresse:</p>
+<p>RFo1bMdK2jh2ZaeaU6Y7pCvtsaUsnaEbXp</p>
+<figure><img src="{{ '/assets/img/blog/2019-03-16-pirate-arrr-shopify-plugin-de/fa3780ce66683097d7d8ab1c.webp' | relative_url }}" alt="QR Code Scan (Spenden-Adresse Human Action)"><figcaption>QR Code Scan (Spenden-Adresse Human Action)</figcaption></figure>
+<p>Vielen Dank für deinen Bemühungen und deinen selbstlosen Einsatz, dieses Plugin der Community zur Verfügung zu stellen.</p>
+<p>Im Namen des Kapitäns sage ich Danke!</p>
+<p>Viel Spaß beim Einkaufen, Verkaufen und Segeln!</p>
+<blockquote>Begin Script</blockquote>
+<p><code>&#123;% if &#123;&#123;checkout.transactions[0].gateway}} == &quot;ARRR payment&quot; %}</code></p>
+<p><code>&lt;br&gt;&lt;br&gt;</code></p>
+<p><code>&lt;div id=&quot;root&quot;&gt;&lt;/div&gt;</code></p>
+<p><code>&lt;script&gt;</code></p>
+<p><code>window.arrrAddress = 'YOUR ADDRESS HERE';</code></p>
+<p><code>const app = document.getElementById('root');</code></p>
+<p><code>const container = document.createElement('div');</code></p>
+<p><code>app.setAttribute('class', 'content-box');</code></p>
+<p><code>app.appendChild(container);</code></p>
+<p><code>const container2 = document.createElement('div');</code></p>
+<p><code>container2.setAttribute('class', 'content-box__row');</code></p>
+<p><code>var head = document.createElement('H2');</code></p>
+<p><code>head.textContent = &quot;Payment Required&quot;;</code></p>
+<p><code>app.appendChild(container2);</code></p>
+<p><code>container2.appendChild(head);</code></p>
+<p><code>const container3 = document.createElement('div');</code></p>
+<p><code>container3.setAttribute('class', 'content-box__row');</code></p>
+<p><code>app.appendChild(container3);</code></p>
+<p><code>var request = new XMLHttpRequest();</code></p>
+<p><code>var partial = &#123;&#123;checkout.total_price}};</code></p>
+<p><code>var partstring = partial.toString();</code></p>
+<p><code>var integer = partstring.substring(0, partstring.length - 2);</code></p>
+<p><code>var float = partstring.substring(partstring.length, partstring.length - 2);</code></p>
+<p><code>var amount = parseFloat(integer+'.'+float);</code></p>
+<p><code>var order_number = &#123;&#123;checkout.order_number}};</code></p>
+<p><code>request.open('GET', '</code><a href="https://api.coingecko.com/api/v3/coins/pirate-chain'" rel="noopener noreferrer"><code>https://api.coingecko.com/api/v3/coins/pirate-chain'</code></a><code>, true);</code></p>
+<p><code>request.onload = function () &#123;</code></p>
+<p><code>// Begin accessing JSON data here</code></p>
+<p><code>var data = JSON.parse(this.response);</code></p>
+<p><code>var price = data.market_data.current_price.usd;</code></p>
+<p><code>if (request.status &gt;= 200 &amp;&amp; request.status &lt; 400) &#123;</code></p>
+<p><code>var arrrNeeded = parseInt(amount / price) + 2;</code></p>
+<p><code>arrrNeeded = arrrNeeded.toString();</code></p>
+<p><code>var arrrFormat = arrrNeeded + '.' + order_number;</code></p>
+<p><code>const p = document.createElement('p');</code></p>
+<p><code>p.textContent = `Please send payment of $&#123;arrrFormat} arrr to address: ` + window.arrrAddress;</code></p>
+<p><code>container3.appendChild(p);</code></p>
+<p><code>const br = document.createElement('br');</code></p>
+<p><code>container3.appendChild(br);</code></p>
+<p><code>const p2 = document.createElement('p');</code></p>
+<p><code>p2.textContent = 'This is your order number: &#123;&#123;checkout.order_number}}';</code></p>
+<p><code>container3.appendChild(p2);</code></p>
+<p><code>container3.appendChild(br);</code></p>
+<p><code>const p3 = document.createElement('p');</code></p>
+<p><code>p3.textContent = 'Please complete payment in the next 5 minutes. Please right click the outgoing transaction in your wallet after it is sent and choose, &quot;Copy Transaction ID&quot; and paste that in the order comments.';</code></p>
+<p><code>container3.appendChild(p3);</code></p>
+<p><code>container3.appendChild(br);</code></p>
+<p><code>const qr= document.createElement('img');</code></p>
+<p><code>qr.src = `</code><a href="https://chart.googleapis.com/chart?cht=qr&amp;chl=arrr:`" rel="noopener noreferrer"><code>https://chart.googleapis.com/chart?cht=qr&amp;chl=arrr:`</code></a><code> + window.arrrAddress + `%3amount=$&#123;arrrFormat}&amp;chs=300x300&amp;chld=L|0`;</code></p>
+<p><code>container3.appendChild(qr);</code></p>
+<p><code>} else &#123;</code></p>
+<p><code>const errorMessage = document.createElement('p');</code></p>
+<p><code>errorMessage.textContent = `Sorry it's not working! Try refreshing the page.`;</code></p>
+<p><code>app.appendChild(errorMessage);</code></p>
+<p><code>}</code></p>
+<p><code>}</code></p>
+<p><code>request.send();</code></p>
+<p><code>&lt;/script&gt;</code></p>
+<blockquote>End Script</blockquote>
+<p>Danke für´s Lesen!</p>
+<p>Geschrieben von <a href="https://twitter.com/2ndOldest" rel="noopener noreferrer">FishyGuts @2ndoldest on Twitter</a> — @FishyGuts#5085 on discord</p>
+<p>Übersetzt von <a href="https://twitter.com/seko1900" rel="noopener noreferrer">Seko1900 auf Twitter</a> — @seko#7408 auf Discord</p>
+<p><strong>Folgt PirateChain auf Social Media!</strong></p>
+<p><a href="https://twitter.com/PirateChain" rel="noopener noreferrer">Twitter</a></p>
+<p><a href="https://www.instagram.com/piratechain" rel="noopener noreferrer">Instagram</a></p>
+<p><a href="https://www.reddit.com/r/PirateChain" rel="noopener noreferrer">Reddit</a></p>
+<p><a href="https://www.facebook.com/PirateChain/" rel="noopener noreferrer">Facebook</a></p>
+<p><a href="https://pirate.black/discord/" rel="noopener noreferrer">Discord</a></p>

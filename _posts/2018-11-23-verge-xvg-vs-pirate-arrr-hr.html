@@ -1,0 +1,97 @@
+---
+layout: post
+title: "Verge (XVG) vs PIRATE (ARRR)"
+author: "PeLe"
+description: "Što se još može doznati o uplati kad Tor prikrije IP adresu pošiljatelja? Usporedba mreža Verge i Pirate pokazuje zašto je važno i što se zapisuje u blockchain."
+tags: ["Verge","Pirate Chain","Pirates","International","Bitcoin"]
+image: "/assets/img/blog/2018-11-23-verge-xvg-vs-pirate-arrr-hr/314a0017c45ad25fd832168e.webp"
+image_alt: "Verge (XVG) vs PIRATE (ARRR)"
+---
+<h3>Tehnička usporedba između popularne privatnošću centrirane kriptovalute Verge i kriptovalute u velikom zaletu PIRATE.</h3>
+<p>Vrijeme je za našu prvu usporedbu:</p>
+<img src="{{ '/assets/img/blog/2018-11-23-verge-xvg-vs-pirate-arrr-hr/314a0017c45ad25fd832168e.webp' | relative_url }}" alt="Verge (XVG) vs PIRATE (ARRR)">
+<h2><strong>XVG</strong></h2>
+<p>Verge valuta prema <a href="https://vergecurrency.com/benefits/" rel="noopener noreferrer">vlastitoj web stranici</a>:</p>
+<blockquote>Verge valuta je brza, fleksibilna, posve privatna i potpuno anonimna, ali najvažnije je da je to valuta napravljena s idejom da omogući široku masovnu adopciju širom svijeta.</blockquote>
+<p>Pa što onda Verge, čini Verge?</p>
+<p>Pogledajmo ključne tehničke značajke ovog novčića.</p>
+<p>Crni papir (<a href="https://vergecurrency.com/static/blackpaper/Verge-Anonymity-Centric-CryptoCurrency.pdf" rel="noopener noreferrer">blackpaper</a>) Vergea kaže da je Verge kriptovaluta koja je <em>najviše</em> <strong>usmjerena na privatnost</strong>.</p>
+<p>Zato usredotočimo se na <em>taj</em> aspekt Vergea.</p>
+<p>Verge je integrirao <strong>Tor</strong>, <strong>I2P tuneliranje</strong> (s podrškom za Android) i provjera jednostavnog plaćanja provjere (SPV), kako bi lako poslali plaćanja preko Tor mreže. Rad na mreži Tor s I2P tuneliranjem osigurava da je vaša IP adresa prigušena, te je zbog toga put kojim se transakcija kreće maskiran. Nadalje, Verge novčanik uključuje <strong>SSL šifriranje</strong>, čime se osigurava da se podaci koji se šalju iz novčanika u novčanik ne presretnu [1].</p>
+<p>Međutim, adrese koje se koriste za obavljanje transakcije nisu maskirane. U tom smislu, aspekt privatnosti funkcionira slično Bitcoinu s opcionalnim Tor+I2P tuneliranjem koji je podržan u određenim <a href="https://wallet.mycelium.com/" rel="noopener noreferrer">novčanicima</a>. Pogledajte <a href="https://verge-blockchain.info/" rel="noopener noreferrer">blok istraživač</a> i vidite sami.</p>
+<p><strong>Wraith protokol</strong> je Verge-ov najveći dio, a omogućuje korisnicima da izaberu između javne ili privatne knjige popisa i da su cijelo vrijeme anonimni na Tor mreži (zemljopisno).</p>
+<p>Ako se odabere <strong>javna knjiga popisa</strong>, to znači da je Wraith protokol <em>isključen</em>, te sve se može vidjeti tijekom transakcije kao što je javni ključ, saldo i pojedinosti o iznosu transakcije. Samo je lokacija (IP) pošiljatelja i primatelja prigušena.</p>
+<p>Uključivanjem Wraith protokola aktivira se korištenje <strong>privatne knjige popisa</strong> koja se sastoji od potajnih adresa: jednokratne odredišne adrese u ime primatelja, napravljene bez ikakve interakcije između pošiljatelja i primatelja [2].</p>
+<p>Potajne adrese funkcioniraju preko Elliptic Curves Diffie-Hellman (ECDH) koji omogućuje dvama javnim ključevima (pošiljatelju i primatelju) da izračunaju zajedničku tajnu koju nitko drugi ne može duplicirati ili povezati s pošiljateljem ili primateljom [3].</p>
+<p>Ove adrese se ne mogu javno povezati ni s adresom pošiljatelja ni primatelja iz kojih su izvedene, tako da efektivno postoje <em>izvan</em> javne knjige popisa.</p>
+<p>Kada korisnik odabere privatnu knjigu popisa podaci o transakcijama i dalje sadrže količinu poslanih novčića, ali javni ključevi i lokacija (IP) pošiljatelja i primatelja su maskirani <em>tijekom</em> transakcije.</p>
+<p>Ravnoteža na javnoj knjizi popisa će “magično” primiti novčiće od nekuda.</p>
+<p>Ostale značajke koje nisu vezane uz privatnost Vergea [4]:</p>
+<ul>
+<li>Provedba BIP65 omogućuje razmjenu Vergea putem <strong>atomskog swap-a.</strong></li>
+<li>Dvosmjerno <strong>šifrirana p2p chat</strong> funkcija koja štiti krajnjeg korisnika od metoda nadzora kao što je <a href="https://medium.com/cryptomuse/how-the-nsa-caught-satoshi-nakamoto-868affcef595" rel="noopener noreferrer">stilometrija</a>.</li>
+<li>Koristi 5 alternativnih algoritama za konsenzus x17, Scrypt, Groestl, Lyra2re i Blake.</li>
+<li>Vrijeme bloka: 5–10 sekundi</li>
+<li>Naknada za transakciju: 0,1 XVG</li>
+<li>Maksimalna opskrba: 16,5 milijardi XVG</li>
+<li>Transakcije u sekundi: do 100 TPS (potencijalno do 2000 sa implementacijom <a href="https://www.rsk.co/" rel="noopener noreferrer">RSK</a>)</li>
+</ul>
+<p><strong>Sigurnost</strong></p>
+<p>U travnju 2018, iskoristila se greška u preusmjeravanju algoritama za 51% napad. Koristeći spoofiranu s vremenskim oznakama, potreba za različitim algoritmima svakog bloka je bila odrezana i hakeri su mogli pustiti blokove u lanac velikom brzinom, rudareći jedan blok u sekundi (!), Što je ustvari isključilo 99% <em>legitimnih</em> bazena i koji su gubili novac [5].</p>
+<p>U svibnju 2018. dogodila se ista stvar, ali s drugačijim pristupom: hakeri su poslali jedan blok sa Scrypt algoritmom koji je sadržavao spoofiranu vremensku oznaku, a nakon čega je uslijedio blok s Lyra2re algoritmom koji je imao spoofiranu vremenske oznake, te ponovnavljanjem tog postupkom smanjenja je težina rudarenja, a hakeri su si omogućili rudariti nekoliko blokova u minuti [6].</p>
+<p>Čini se da je XVG kriptovaluta sa upitnim aspektima privatnosti i sigurnosti: salda se uvijek mogu pratiti na javnoj knjizi popisa, pa se lako mogu pratiti razlike u saldu i iz toga vući zaključke.</p>
+<p>Ljudi u XVG-u su prisiljeni koristiti samo TOR i I2P, a imaju izbor kopristiti privatnu knjigu popisa ili ne. Pa ipak, korištenjem privatne knjige popisa samo se privremeno štite javni ključevi tijekom transakcije.</p>
+<p>Nadalje, XVG je pokazao da je ranjiv na 51% napad u nekoliko navrata.</p>
+<h2>ARRR</h2>
+<p>PIRATE (ARRR) je assetchain (nezavisni blockchain) iz Komodo ekosustava koji se temelji na Zcash tehnologiji, ali s različitim značajkama određenim parametrima postavljenim u Komodo assetchainu.</p>
+<p><strong>Tehnološka pozadina Zcash-a</strong></p>
+<p>Zcash koristi specifične dokaze nula-znanja koji se zovu zk-SNARKs (zero-knowledge succinct non-interactive arguments of knowledge) koji omogućuju provjeru valjanosti transakcijskih podataka bez otkrivanja informacija o iznosu i uključenim stranama [7]. Zcash korisnicima omogućuje slanje iz bilo koje transparentne (t-adrese) ili zaštićene adrese (z-adrese). Privatnost Zcashovih zaštićenih transakcija postiže se isticanjem preuzetih <em>obveza</em> (UTXO) i <em>poništavača</em> (potrošenih rezultata). Za svaku novu bilješku izrađenu zaštićenim plaćanjem objavljuje se obveza koja se sastoji od hasha od: adresa na koju je bilješka poslana, iznos koji se šalje, jedinstveni broj “rho” kasnije korišten za izvođenje poništavača (nullifier) i slučajnog ‘nonce’ broja [8].</p>
+<p>Ono što je još bolje od odabira između javnih ili privatnih knjiga popisa jest mogućnost Zcasha da “otključa” detalje o zaštićenim transakcijama pomoću ključeva za gledanje dolaznih i odlaznih transakcija uključujući i njihova memo polja nakon <em>privatne</em> transakcije!</p>
+<p>U osnovi, <em>ništa</em> nije moguće pratiti između zaštićenih bazena sredstava, Zcash privatnost je prava <em>moderna tehnologija</em>.</p>
+<p>Zaštićene adrese u Zcashu zahtijevaju znatnu količinu računalne snage, što zauzvrat može objasniti relativno niski postotak zaštićenih sredstava u Zcashu. Sa aktivnim <strong>Sapling</strong>-om, to se trenutno mijenja: isplate sa <strong>Sapling z-adresama</strong> mogu se izraditi za samo <em>nekoliko</em> sekundi i sa samo 40 megabajta memorije, što bi u teoriji trebalo poticati upotrebu zaštićenih sredstava.</p>
+<p>Ali…</p>
+<p>Što ako imamo novčić s <em>kompletnim</em> bazenom zaštićenih sredstava?</p>
+<p>S time bi Zcash bio savršen..</p>
+<p><strong>Privatnost u PIRATE..</strong></p>
+<p>Ono što PIRATE čini jedinstvenim jest blockchain sa prisilno zaštićenim transakcijama koji koristi zk-SNARKS tehnologiju (z-transakcije), najbolju tehnologiju privatnosti koja postoji, te je zaštićena je BTC hash-om. PIRATE se rudari u transparentnu adresu, no odande može otići jedino u zaštićenu adresu [9]. Rezultat ove značajke je da je barem 99,99% ARRR-a zaštićeno, što dramatično povećava privatnost korištenja blockchaina za slanje sredstava. Štoviše, PIRATE podržava TOR kako bi zamutio geografsku lokaciju (IP) baš kao i Verge (XVG) [10].</p>
+<p><strong>Sigurnost</strong></p>
+<p>Dok je XVG ranjiv na 51% napade, PIRATE je zaštićen od većine hash napada, dakle reorganizacija, kroz <a href="https://komodoplatform.com/security-delayed-proof-of-work-dpow/" rel="noopener noreferrer">odgođeni dokaz o radu</a> (dPoW). Bitcoinova hash mreža je ludo visoka i vjerojatno neće biti nadmašena ni u kojem trenutku u doglednoj budućnosti. Odgođeni dokaz o radu (dPoW) koristi ovu ogromnu moć bitcoin mreže kako bi zaštitio svoj blockchain od 51% napada. Zaštita se postiže pohranjivanjem sigurnosnih kopija KMD blockchaina na Bitcoin blockchain. dPoW je uspješno implementiran u Komodo, Game Credits, Einsteinium, Pungo, HUSH i PIRATE.</p>
+<p>Ostale značajke koje <em>nisu vezane</em> uz privatnost PIRATE:</p>
+<ul>
+<li>dPoW implementacija</li>
+<li>Vrijeme bloka: 60 sekundi</li>
+<li>Algoritam rudarenja: Equihash PoW</li>
+<li>Naknada za transakciju: 0.0001 ARRR</li>
+<li>Maks. opskrba: 200 milijuna ARRR</li>
+<li>Transakcije u sekundi: 6–26 TPS (potencijalno <em>puno</em> više sa Saplingom)</li>
+<li>Sapling potpora u razvoju</li>
+</ul>
+<p><strong>Zaključak</strong></p>
+<p>Čini se da je XVG kriptovaluta sa upitnim aspektima privatnosti i sigurnosti: salda se uvijek mogu pratiti na javnoj knjizi popisa, zaključci se mogu povući iz razlika u saldu zbog postojanja javne i privatne knjige popisa istodobno.</p>
+<p>Nadalje, nažalost XVG je dokazano ranjiv na 51% napad u nekoliko navrata.</p>
+<p>Trenutačno Sapling još nije implementiran u PIRATE, ali to je samo pitanje vremena. Kada se to desi, PIRATEu se <em>neće moći ući u trag</em> isto kao Vergeu, imat će <em>tehnologiju privatnosti</em> Zcasha sa <em>postotkom korištenja privatnosti</em> Monera i <em>sigurnosti</em> Bitcoina.</p>
+<p>Ovdje završavamo članak sa sažetkom glavnih točaka:</p>
+<img src="{{ '/assets/img/blog/2018-11-23-verge-xvg-vs-pirate-arrr-hr/fa4bd8390988f82176fa7f62.webp' | relative_url }}" alt="ARRR · 2">
+<p>Hvala na čitanju!</p>
+<p><em>PIRATEchain (Flexatron)</em></p>
+<p>Also, read: <a href="https://medium.com/piratechain/monero-xmr-vs-pirate-arrr-d3398dbd9500" rel="noopener noreferrer">“ Monero (XMR) vs. PIRATE (ARRR)”</a></p>
+<p><strong>Links:</strong></p>
+<p>Website: <a href="http://pirate.black/" rel="noopener noreferrer">pirate.black</a></p>
+<p>Twitter: <a href="http://twitter.com/PirateChain" rel="noopener noreferrer">@PirateChain</a></p>
+<p>Telegram <a href="https://t.me/piratechain" rel="noopener noreferrer">https://t.me/piratechain</a></p>
+<p>Reddit: <a href="http://www.reddit.com/r/piratechain" rel="noopener noreferrer">www.reddit.com/r/piratechain</a></p>
+<p>Bitcointalk Topic: <a href="https://bitcointalk.org/index.php?topic=4979549.0" rel="noopener noreferrer">https://bitcointalk.org/index.php?topic=4979549.0</a></p>
+<p>Discord: <a href="https://discord.gg/Bd4nY7C" rel="noopener noreferrer">https://discord.gg/Bd4nY7C</a></p>
+<p>Mining pools: <a href="https://miningpoolstats.stream/pirate" rel="noopener noreferrer">https://miningpoolstats.stream/pirate</a></p>
+<p>CEX: <a href="https://digitalprice.io/order?url=arrr-kmd" rel="noopener noreferrer">https://digitalprice.io/order?url=arrr-kmd</a></p>
+<p><strong>Article sources:</strong></p>
+<p>[1] <a href="https://vergecurrency.com/key-tech/" rel="noopener noreferrer">https://vergecurrency.com/key-tech/</a></p>
+<p>[2] <a href="https://medium.com/verge-currency-xvg/what-is-the-wraith-protocol-bd1dfb289cda" rel="noopener noreferrer">https://medium.com/verge-currency-xvg/what-is-the-wraith-protocol-bd1dfb289cda</a></p>
+<p>[3] <a href="https://vergecurrency.com/static/blackpaper/Verge-Anonymity-Centric-CryptoCurrency.pdf" rel="noopener noreferrer">https://vergecurrency.com/static/blackpaper/Verge-Anonymity-Centric-CryptoCurrency.pdf</a></p>
+<p>[4] <a href="https://vergecurrency.com/faq/" rel="noopener noreferrer">https://vergecurrency.com/faq/</a></p>
+<p>[5] <a href="https://bitcointalk.org/index.php?topic=3256693.0" rel="noopener noreferrer">https://bitcointalk.org/index.php?topic=3256693.0</a></p>
+<p>[6] <a href="https://bitcointalk.org/index.php?topic=3256693.msg38135174#msg38135174" rel="noopener noreferrer">https://bitcointalk.org/index.php?topic=3256693.msg38135174#msg38135174</a></p>
+<p>[7] <a href="https://z.cash/technology/" rel="noopener noreferrer">https://z.cash/technology/</a></p>
+<p>[8] <a href="https://z.cash/technology/zksnarks" rel="noopener noreferrer">https://z.cash/technology/zksnarks</a></p>
+<p>[9] <a href="https://pirate.black/" rel="noopener noreferrer">https://pirate.black/</a></p>
+<p>[10] <a href="https://pirate.black/how-to-run-pirate-chain-using-tor/" rel="noopener noreferrer">https://pirate.black/how-to-run-pirate-chain-using-tor/</a></p>

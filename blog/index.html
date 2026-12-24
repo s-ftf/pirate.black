@@ -16,14 +16,17 @@ archive: true
         {% assign sorted_tags = site.tags | sort %}
         {% for tag in sorted_tags %}<option>{{ tag[0] | escape }}</option>{% endfor %}
       </select>
+      <select name="lang" aria-label="Filter by language" autocomplete="off">
+        <option value="">All languages</option>
+      </select>
       <select name="year" aria-label="Filter by year" autocomplete="off">
         <option value="">All years</option>
       </select>
     </div>
   </header>
   <div class="archive-results" hidden>
-    <p role="status" tabindex="-1"><span id="article-count"></span><span id="no-matches" hidden>No articles match.</span></p>
-    <button class="quiet" id="clear-filters" type="button" hidden>Clear filters</button>
+    <p role="status" id="no-matches" hidden>No articles match.</p>
+    <button class="quiet" id="clear-filters" type="button">Clear filters</button>
   </div>
   <div id="articles">
     {% for post in site.posts %}
@@ -31,12 +34,12 @@ archive: true
       <a class="entry-art" href="{{ post.url | relative_url }}" aria-hidden="true" tabindex="-1">
         <img src="{{ post.image | default: '/assets/img/pirate-p-gold-scene.svg' | relative_url }}" alt="" {% unless post.image %}class="placeholder"{% endunless %} loading="lazy">
       </a>
-      <div class="entry-copy">
-        <div class="byline"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>{% include byline.html entry=post compact=true %}</div>
+      <div class="entry-copy" lang="{{ post.lang | default: 'en' | escape }}">
+        <div class="byline" lang="en"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>{% include byline.html entry=post compact=true %}</div>
         <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
-        <p>{{ post.description | escape }}</p>
+        <p dir="auto">{{ post.description | escape }}</p>
         <div class="topics">{% for tag in post.tags %}<a href="?tag={{ tag | url_encode }}">{{ tag | escape }}</a>{% endfor %}</div>
-        <a class="read-more" href="{{ post.url | relative_url }}" aria-label="Read more about {{ post.title | escape }}">Read more <span aria-hidden="true">→</span></a>
+        <a class="read-more" lang="en" href="{{ post.url | relative_url }}" aria-label="Read more about {{ post.title | escape }}">Read more <span aria-hidden="true">→</span></a>
       </div>
     </article>
     {% else %}

@@ -1,0 +1,102 @@
+---
+layout: post
+title: "Verge (XVG) vs PIRATE (ARRR)"
+author: "fei"
+description: "Tor dan I2P membantu menyamarkan alamat IP pengguna Verge. Perbandingan dengan Pirate ini menelusuri informasi apa saja yang tetap terlihat di blockchain setelah pembayaran."
+tags: ["Verge","Pirates","XVG","International","Bitcoin"]
+image: "/assets/img/blog/2019-02-13-verge-xvg-vs-pirate-arrr-id/8b7593c3953feaaa9b70a019.webp"
+image_alt: "Verge (XVG) vs PIRATE (ARRR)"
+---
+<h3>Perbandingan teknis antara Cryptocurrency privat Verge terpopuler dan PIRATE cryptocurrency privat yang akan datang.</h3>
+<p>Mari Kita Bandingkan</p>
+<img src="{{ '/assets/img/blog/2019-02-13-verge-xvg-vs-pirate-arrr-id/8b7593c3953feaaa9b70a019.webp' | relative_url }}" alt="Verge (XVG) vs PIRATE (ARRR)">
+<p>Kami akan tetap objektif dalam melakukan perbandingan dari semua sumber referensi yang kami dapatkan. Beri tahu saya jika ada yang salah di komentar. Mari kita mulai!</p>
+<h2><strong>XVG</strong></h2>
+<p>Mata Uang Verge menurut web mereka :</p>
+<blockquote>Mata Uang Verge cepat, fleksibel, sepenuhnya pribadi dan benar-benar anonim, tetapi yang paling penting adalah mata uang yang dibangun dengan mengadopsi gagasan massal di seluruh dunia.</blockquote>
+<p>Jadi Apa yang membuat Verge menarik?</p>
+<p>Mari kita lihat karakteristik teknis utama dari koin tersebut.</p>
+<p><a href="https://vergecurrency.com/static/blackpaper/Verge-Anonymity-Centric-CryptoCurrency.pdf" rel="noopener noreferrer">blackpaper</a> dari Verge menyebutkan bahwa Verge adalah cryptocurrency yang <strong>memfokuskan pada privasi</strong>.</p>
+<p>Jadi mari kita fokus pada aspek Verge itu terlebih dahulu.</p>
+<p>Verge telah terintegrasi dengan <strong>Tor, I2P tunneling</strong> (dan didukung Android) dan Verifikasi Pembayaran Sederhana (SPV), untuk dapat dengan mudah mengirim pembayaran melalui jaringan Tor. maka pengoperasiannya menggunakan tunneling I2P, memastikan alamat IP Anda disamarkan dan karenanya jalur yang diambil transaksi ditutup. Lebih lanjutnya, Dompet Verge menyertakan <strong>enkripsi SSL</strong> yang memastikan bahwa data yang dikirim dari dan ke dompet tidak dapat diinterupsi [1].</p>
+<p>Namun, alamat yang digunakan untuk bertransaksi tidak ditutupi. Dalam hal itu aspek privasi bekerja mirip dengan Bitcoin dengan tunneling Tor + I2P opsional diaktifkan yang didukung di <a href="https://wallet.mycelium.com/" rel="noopener noreferrer">dompet</a> tertentu. Lihatlah <a href="https://verge-blockchain.info/" rel="noopener noreferrer">blok explorernya</a> untuk melihatnya sendiri.</p>
+<p><strong>Protokol Wraith</strong>, instalasi terbesar Verge, memungkinkan pengguna untuk memilih antara menggunakan publik atau private ledger sambil tetap anonim di jaringan Tor (secara geografis).</p>
+<p>Ketika memilih <em><strong>publik ledger</strong></em>, itu berarti protokol Wraith <em>dimatikan</em> dan semuanya dapat dilihat selama transaksi, seperti public key, saldo dan rincian jumlah transaksi. Hanya lokasi (IP) pengirim dan penerima yang disamarkan.</p>
+<p>Mengaktifkan protokol Wraith untuk menggunakan <strong>private ledger</strong> yang terdiri dari alamat stealth: alamat yang dipakai satu kali atas nama pengguna, dibuat tanpa interaksi apa pun antara pengirim dan penerima [2].</p>
+<p>Alamat Stealth bekerja melalui <em>Elliptic Curves Diffie-Hellman (ECDH)</em> yang memungkinkan dua kunci publik (pengirim dan penerima) untuk menghitung bersama dengan rahasia yang tidak ada orang lain yang dapat menduplikasi atau menghubungkan ke pengirim atau penerima [3].</p>
+<p>Alamat-alamat ini tidak dapat secara publik ditautkan ke alamat pengirim atau penerima dari mana mereka berasal, menjadikannya secara efektif ada di luar <em>publik ledger</em>.</p>
+<p>Ketika pengguna memilih private ledger, maka detail transaksi seperti jumlah koin yang dikirim akan terlihat, tetapi publik key dan lokasi (IP) pengirim akan tersamarkan <em>selama</em> transaksi.</p>
+<p>Saldo pada private ledger akan “secara ajaib” menerima koin dari suatu tempat.</p>
+<p>Fitur terkait non-privasi lainnya dari Verge [4]:</p>
+<ul>
+<li>Implementasi BIP65 memungkinkan untuk bertukar Verge melalui atomic swap.</li>
+<li>Fungsi <strong>chat P2P 2-terenkripsi</strong> yang melindungi pengguna terhadap mata mata seperti <a href="https://medium.com/cryptomuse/how-the-nsa-caught-satoshi-nakamoto-868affcef595" rel="noopener noreferrer"><em>stylometry</em></a>.</li>
+<li>Ini menggunakan 5 algoritma bergantian untuk konsensus, yaitu x17, Scrypt, Groestl, Lyra2re dan blake.</li>
+<li>Waktu blok: 5–10 detik</li>
+<li>Biaya transaksi: 0,1 XVG</li>
+<li>Pasokan maksimum: 16,5 miliar XVG</li>
+<li>Transaksi per detik: hingga 100 TPS (berpotensi hingga 2000 dengan implementasi <a href="https://www.rsk.co/" rel="noopener noreferrer">RSK</a>)</li>
+</ul>
+<p><strong>Keamanan</strong></p>
+<p>Pada bulan April 2018, bug dalam penargetan ulang algoritma dieksploitasi menggunakan serangan 51%. Menggunakan timestamp palsu, kebutuhan untuk algoritma yang berbeda setiap blok diambil dan para peretas dapat mengirimkan blok ke rantai dengan kecepatan tinggi, menambang 1 blok per detik (!) Secara efektif mengesampingkan 99% dari kumpulan yang sah, yang kehilangan uang [5].</p>
+<p>Pada Mei 2018 hal yang sama terjadi tetapi dengan pendekatan yang berbeda: peretas mengirim satu blok dengan algoritma Scrypt yang berisi timestamp palsu diikuti oleh blok dengan algoritma Lyra2re yang berisi timestamp tipuan dan dengan mengulangi proses itu dan dengan demikian menurunkan kesulitan, para peretas mampu menambang beberapa blok per menit [6].</p>
+<p>XVG tampaknya merupakan mata uang digital dengan aspek privasi dan keamanan yang dipertanyakan: saldo selalu dapat dilacak di publik ledger, sehingga perbedaan saldo dapat dengan mudah dilacak dan membuat kesimpulan.</p>
+<p>Orang-orang di XVG dipaksa untuk menggunakan TOR dan I2P dan bebas menggunakan private ledger atau tidak. Meski begitu, menggunakan private ledger hanya sementara melindungi publik key selama transaksi.</p>
+<p>Selain itu, XVG telah terbukti rentan terhadap serangan 51% pada beberapa kesempatan.</p>
+<h2><strong>ARRR</strong></h2>
+<p>PIRATE (ARRR) adalah assetchain (blockchain independen) dari ekosistem Komodo yang membuatnya didasarkan pada teknologi Zcash, tetapi dengan fitur yang berbeda yang ditentukan oleh parameter yang ditetapkan dalam penetapan Komodo.</p>
+<p><strong>Latar belakang teknologi Zcash</strong></p>
+<p>Zcash menggunakan <em>zero-knowledge proofs</em> khusus yang disebut zk-SNARKs (<em>zero-knowledge succinct non-interactive arguments of knowledge</em>) yang memungkinkan data transaksi divalidasi tanpa mengungkapkan informasi APAPUN baik itu jumlah maupun pihak-pihak yang terlibat [7]. Zcash memungkinkan pengguna mengirim dari alamat transparan (alamat-t) atau alamat yang dilindungi (alamat-z). Privasi transaksi yang terlindungi Zcash dicapai melalui hashing dari <em>commitments</em>(UTXO) dan <em>nullifiers</em>(output yang dihabiskan). Untuk setiap catatan baru yang dibuat oleh pembayaran yang terlindungi, komitmen diterbitkan yang terdiri dari hash: alamat tujuan pengiriman, jumlah yang dikirim, nomor unik “rho” yang kemudian digunakan untuk mendapatkan <em>nullifier</em> dan nonce acak [8]</p>
+<p>Apa yang lebih baik daripada memilih antara publik atau <em>private ledger</em>, adalah kemampuan Zcash untuk “membuka” detail transaksi yang dilindungi menggunakan <em>viewing keys</em> untuk transaksi masuk dan keluar termasuk mengisi memo mereka setelah melakukan transaksi pribadi!</p>
+<p>Pada dasarnya, tidak ada yang dapat dilacak di antara kumpulan dana yang dilindungi, privasi Zcash adalah teknologi mutakhir yang nyata.</p>
+<p>Shielding addresses di Zcash sangat membutuhkan daya komputasi yang besar, yang mungkin menjelaskan % relatif rendah dari dana yang terlindungi di Zcash. Dengan <strong>Sapling</strong> aktif, saat ini sedang berubah: pembayaran yang melibatkan <strong>Sapling z-address</strong> dapat dibuat hanya dalam beberapa detik dan hanya memerlukan 40 megabita memori, ini seharusnya secara teori mendorong penggunaan dana terlindungi.</p>
+<p>Tetapi…</p>
+<p>Bagaimana jika kita memiliki koin dengan dana terlindung yang lengkap?</p>
+<p>Itu akan membuat Zcash nyaris sempurna ..</p>
+<p><strong>Privasi Utama di PIRATE ..</strong></p>
+<p>Apa yang membuat PIRATE unik adalah bahwa itu merupakan transaksi blockchain terlindungi yang memanfaatkan teknologi zk-SNARKS (transaksi-z) teknologi privasi terbaik yang ada dan dilindungi oleh <em>hasrate</em> BTC. PIRATE ditambang menjadi alamat transparan, tetapi hanya bisa masuk ke alamat terlindung dari sana [9]. Hasil dari fitur ini adalah sedikitnya 99,99% ARRR terlindung, secara dramatis meningkatkan privasi penggunaan blockchain untuk mengirim dana. Selain itu, PIRATE mendukung TOR untuk menyamarkan lokasi geografis (IP) seperti Verge (XVG)[10].</p>
+<p><strong>Keamanan</strong></p>
+<p>Sedangkan XVG rentang terhadap serangan 51%, PIRATE dilindungi dari serangan hash mayoritas, dengan reorganisasi, melalui <a href="https://komodoplatform.com/security-delayed-proof-of-work-dpow/" rel="noopener noreferrer">delayed proof of work</a>(dPoW). Hashrate jaringan Bitcoin sangat tinggi dan tidak akan dilampaui pada suatu titik di masa mendatang. <em>Delayed proof-of-work </em>memanfaatkan kekuatan besar jaringan bitcoin ini untuk melindungi blockchainnya dari serangan 51%. Ini dicapai dengan menyimpan cadangan dari blockchain KMD ke blockchain Bitcoin. dPoW telah berhasil diimplementasikan di Komodo, Kredit Game, HUSH dan PIRATE.</p>
+<p>Fitur terkait non-privasi lainnya dari PIRATE [9]:</p>
+<ul>
+<li>Waktu Blok: 60 detik</li>
+<li>Algoritma penambangan: Equihash PoW</li>
+<li>Implementasi dPoW</li>
+<li>Biaya transaksi: 0,0001 ARRR</li>
+<li>Maks. pasokan 200 juta ARRR</li>
+<li>Transaksi per detik: 6–26 TPS (TPS lebih tinggi diharapkan dengan <a href="https://z.cash/blog/cultivating-sapling-faster-zksnarks" rel="noopener noreferrer">Sapling</a>)</li>
+<li>Dukungan sapling dalam pengembangan.</li>
+</ul>
+<p><strong>Kesimpulan</strong></p>
+<p>XVG tampaknya merupakan mata uang kripto yang dipertanyakan privasi dan keamananya: saldo selalu dapat di lacak di publik ledger, kesimpulan dapat diampil dari perbedaan saldo karena keberadaan publik dan <em>private ledger </em>yang bersamaan.</p>
+<p>Selain itu, XVG sangat rentan terhadap serangan 51% pada beberapa kesempatan.</p>
+<p>Saat ini Sapling belum diterapkan di PIRATE, ini hanya masalah waktu. Saat itu, PIRATE menawarkan Untrapability dari Verge, teknologi privasi Zcash dengan persentase penggunaan privasi Monero dan keamanan Bitcoin.</p>
+<p>Demikian artikel terjemahan pada kesempatan kali ini, berikut ringasan poin-poin utama:</p>
+<figure><img src="{{ '/assets/img/blog/2019-02-13-verge-xvg-vs-pirate-arrr-id/fa4bd8390988f82176fa7f62.webp' | relative_url }}" alt="Poin penting perbandingan antara PIRATE dan Verge"><figcaption>Poin penting perbandingan antara PIRATE dan Verge</figcaption></figure>
+<p>Terima kasih telah membaca</p>
+<p><a href="https://medium.com/piratechain/verge-xvg-vs-pirate-arrr-2b87a5cc3175" rel="noopener noreferrer">Artikel original</a> dibuat oleh : <em>PIRATEchain (Flexatron)</em></p>
+<p>Terjemahan oleh : <em>fei</em></p>
+<p>Baca juga : <a href="https://medium.com/piratechain/monero-xmr-vs-pirate-arrr-31fb83502efa" rel="noopener noreferrer">Monero (XMR) vs PIRATE (ARRR)</a></p>
+<p><strong>Links:</strong></p>
+<p>Website: <a href="http://pirate.black/" rel="noopener noreferrer">pirate.black</a></p>
+<p>Discord: <a href="https://t.co/OsfYFB2TP4" rel="noopener noreferrer">https://discord.gg/mBZhZgz</a></p>
+<p>Twitter: <a href="http://twitter.com/PirateChain" rel="noopener noreferrer">@PirateChain</a></p>
+<p>Telegram <a href="https://t.me/piratechain" rel="noopener noreferrer">https://t.me/piratechain</a></p>
+<p>Reddit: <a href="http://www.reddit.com/r/piratechain" rel="noopener noreferrer">www.reddit.com/r/piratechain</a></p>
+<p>Bitcointalk Topic: <a href="https://bitcointalk.org/index.php?topic=4979549.0" rel="noopener noreferrer">https://bitcointalk.org/index.php?topic=4979549.0</a></p>
+<p>MINE PIRATE: <a href="https://medium.com/@flexatron/how-to-mine-pirate-arrr-without-owning-an-expensive-rig-b8c26e409ae5" rel="noopener noreferrer">https://medium.com/@flexatron/how-to-mine-pirate-arrr-without-owning-an-expensive-rig-b8c26e409ae5</a></p>
+<p><strong>BUY ARRR</strong></p>
+<p>Sign up: <a href="https://digitalprice.io/?inviter=fcdd1a" rel="noopener noreferrer">https://digitalprice.io/?inviter=fcdd1a</a></p>
+<p>Buy with BTC: <a href="https://digitalprice.io/order?url=arrr-btc" rel="noopener noreferrer">https://digitalprice.io/order?url=arrr-btc</a></p>
+<p>Buy with KMD: <a href="https://digitalprice.io/order?url=arrr-kmd" rel="noopener noreferrer">https://digitalprice.io/order?url=arrr-kmd</a></p>
+<p><strong>Sumber Artikel:</strong></p>
+<p>[1] <a href="https://vergecurrency.com/key-tech/" rel="noopener noreferrer">https://vergecurrency.com/key-tech/</a></p>
+<p>[2] <a href="https://medium.com/verge-currency-xvg/what-is-the-wraith-protocol-bd1dfb289cda" rel="noopener noreferrer">https://medium.com/verge-currency-xvg/what-is-the-wraith-protocol-bd1dfb289cda</a></p>
+<p>[3] <a href="https://vergecurrency.com/static/blackpaper/Verge-Anonymity-Centric-CryptoCurrency.pdf" rel="noopener noreferrer">https://vergecurrency.com/static/blackpaper/Verge-Anonymity-Centric-CryptoCurrency.pdf</a></p>
+<p>[4] <a href="https://vergecurrency.com/faq/" rel="noopener noreferrer">https://vergecurrency.com/faq/</a></p>
+<p>[5] <a href="https://bitcointalk.org/index.php?topic=3256693.0" rel="noopener noreferrer">https://bitcointalk.org/index.php?topic=3256693.0</a></p>
+<p>[6] <a href="https://bitcointalk.org/index.php?topic=3256693.msg38135174#msg38135174" rel="noopener noreferrer">https://bitcointalk.org/index.php?topic=3256693.msg38135174#msg38135174</a></p>
+<p>[7] <a href="https://z.cash/technology/" rel="noopener noreferrer">https://z.cash/technology/</a></p>
+<p>[8] <a href="https://z.cash/technology/zksnarks" rel="noopener noreferrer">https://z.cash/technology/zksnarks</a></p>
+<p>[9] <a href="https://pirate.black/" rel="noopener noreferrer">https://pirate.black/</a></p>
+<p>[10] <a href="https://pirate.black/how-to-run-pirate-chain-using-tor/" rel="noopener noreferrer">https://pirate.black/how-to-run-pirate-chain-using-tor/</a></p>

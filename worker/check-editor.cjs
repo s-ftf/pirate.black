@@ -32,23 +32,21 @@ function buildProposal(dir, post, wikiChanges) {
   return path.join(dir, '_site');
 }
 
-async function desktopLead(page) {
-  const [lead, ...cards] = await page.locator('.entry:visible').evaluateAll(entries => entries.map(entry => ({
+async function desktopCards(page) {
+  const cards = await page.locator('.entry:visible').evaluateAll(entries => entries.map(entry => ({
     url: entry.querySelector('h2 a').href,
     box: entry.getBoundingClientRect().toJSON(),
     art: entry.querySelector('img').getBoundingClientRect().toJSON(),
     title: entry.querySelector('h2').getBoundingClientRect().toJSON()
   })));
-  assert.ok(lead && cards.length >= 2, 'Expected a lead and at least two cards');
-  assert.ok(lead.art.right <= lead.title.left && lead.art.top < lead.title.bottom &&
-    lead.art.bottom > lead.title.top, 'The first article should have a horizontal layout');
-  assert.ok(cards.every(({box, art, title}) => box.top >= lead.box.bottom && art.height > 0 &&
+  assert.ok(cards.length >= 2, 'Expected at least two cards');
+  assert.ok(cards.every(({box, art, title}) => box.top === art.top && art.height > 0 &&
     art.top + art.height * .75 <= title.top && title.left > art.left && title.right < art.right),
     'Every card should have a wide cover with its title inset at the bottom');
   const [first, second] = cards;
   assert.ok(first.box.top === second.box.top && first.box.right <= second.box.left,
     'Cards should share a row in separate columns');
-  return lead.url;
+  return first.url;
 }
 
 async function check() {
@@ -92,7 +90,9 @@ async function check() {
       return route.fulfill({path: path.join(root, file)});
     });
 
-    const archived = Object.keys(JSON.parse(fs.readFileSync('_data/wordpress.json')));
+    const wordpress = JSON.parse(fs.readFileSync('_data/wordpress.json'));
+    const medium = JSON.parse(fs.readFileSync('_data/medium.json'));
+    const archived = new Set([...Object.keys(wordpress), ...Object.keys(medium)]);
     await page.goto(site + '#exchanges');
     const trackers = page.locator('.exchange-trackers a');
     assert.equal(await trackers.count(), 3);
@@ -148,22 +148,30 @@ async function check() {
     assert.equal(new URL(page.url()).pathname, newest);
     await page.setViewportSize({width: 1280, height: 800});
     await page.goto(site + 'blog/');
-    const first = await desktopLead(page);
+    assert.ok(await page.isHidden('.archive-results'));
+    const first = await desktopCards(page);
     await page.click('#next-page');
-    const second = await desktopLead(page);
+    const second = await desktopCards(page);
     assert.notEqual(second, first);
+    assert.equal(await page.locator(':focus').getAttribute('href'), new URL(second).pathname);
     await page.selectOption('[name="year"]', '2021');
-    const yearLead = await desktopLead(page);
-    assert.notEqual(yearLead, second);
+    const firstInYear = await desktopCards(page);
+    assert.notEqual(firstInYear, second);
     await page.fill('[name="q"]', 'pirate post');
-    assert.notEqual(await desktopLead(page), yearLead);
+    assert.notEqual(await desktopCards(page), firstInYear);
     await page.fill('[name="q"]', 'nonexistent-article-123456');
     assert.ok(await page.isVisible('#no-matches'));
     assert.equal(await page.locator('.entry:visible').count(), 0);
     await page.click('#clear-filters');
-    assert.equal(await desktopLead(page), first);
+    assert.equal(await desktopCards(page), first);
+    await page.selectOption('[name="lang"]', 'es');
+    assert.equal(new URL(page.url()).searchParams.get('lang'), 'es');
+    assert.ok(await page.locator('.entry:visible .entry-copy').evaluateAll(
+      cards => cards.length > 0 && cards.every(card => card.lang === 'es')));
+    await page.click('#clear-filters');
+    assert.equal(await page.inputValue('[name="lang"]'), '');
     await page.selectOption('[name="tag"]', 'Orchard');
-    assert.notEqual(await desktopLead(page), first);
+    assert.notEqual(await desktopCards(page), first);
 
     // Thumbnails are a presentation detail. They must keep the original
     // destination and never become uploaded images when editing a post.
@@ -186,13 +194,16 @@ async function check() {
     await page.click('#next-page');
     assert.equal(new URL(page.url()).searchParams.get('page'), '2');
     await page.selectOption('[name="year"]', '2018');
-    assert.equal(await page.locator('.entry:visible').count(), 1);
-    await page.click('.entry:visible h2 a');
-    await page.locator('.story[data-post]').waitFor();
+    const dates = await page.locator('.entry:visible time').evaluateAll(times => times.map(t => t.dateTime));
+    assert.ok(dates.length && dates.every(date => date.startsWith('2018-')));
+    await page.locator('.entry:visible h2 a').first().click();
+    const selectedPost = await page.locator('.story[data-post]').getAttribute('data-post');
     await page.waitForLoadState('load');
     assert.ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
     await page.click('.story-actions .action');
-    assert.equal(new URL(page.url()).searchParams.get('legacy'), '1');
+    const editParams = new URL(page.url()).searchParams;
+    assert.equal(editParams.get('edit'), selectedPost);
+    assert.equal(editParams.get('legacy'), wordpress[selectedPost] ? '1' : null);
 
     await page.goto(site + 'documents/');
     const wiki = JSON.parse(fs.readFileSync('_data/wiki.json'));
@@ -295,11 +306,15 @@ async function check() {
     // Verify real published HTML, including galleries, emoji, tables and links.
     // A proposal without edits must preserve the entire file and its identity.
     for (const id of archived) {
-      await page.goto(site + 'blog/write.html?edit=' + id + '&legacy=1');
+      await page.goto(site + 'blog/write.html?edit=' + id + (wordpress[id] ? '&legacy=1' : ''));
       await page.locator('#compose').waitFor();
       await page.click('#preview');
       await page.locator('#review').waitFor();
       if (id === october) assert.equal(await thumb.getAttribute('src'), video.file);
+      const intro = await page.inputValue('#summary');
+      assert.ok(intro && await page.isVisible('#review .summary'), 'Missing introduction for ' + id);
+      assert.equal(await page.textContent('#review .summary'), intro);
+      assert.ok(!(await page.textContent('#review .prose')).trimStart().startsWith(intro), 'Repeated introduction for ' + id);
       assert.ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth), id + ' overflows on mobile');
       await page.click('#sign-in');
       await page.click('#submit');
@@ -309,10 +324,12 @@ async function check() {
       assert.deepEqual(article.original, {id, sha: revision});
       assert.ok(makePost(article).content === source.toString().replace(/^(?:editor|github)_(?:id|login): .*\n/gm, ''), 'Reopening changed ' + id);
     }
-    console.log('Verified unchanged edits on ' + archived.length + ' WordPress posts.');
+    console.log('Verified unchanged edits on ' + archived.size + ' archived posts.');
     await page.setViewportSize({width: 1280, height: 800});
     await page.goto(site + 'blog/write.html');
     await page.fill('#headline', 'A new article');
+    assert.equal(await page.locator('#summary').evaluate(el => el.validity.valueMissing), true);
+    assert.equal(await page.locator('#summary-label').textContent(), 'Introduction');
     await page.fill('#summary', 'Testing the rich text editor.');
     assert.ok(await page.locator('#author').evaluate(input => input.readOnly));
     await page.fill('#tags', 'News, Guides');
@@ -333,6 +350,7 @@ async function check() {
     await page.getByText('Saved in this browser', {exact: true}).waitFor();
     await page.reload();
     await page.getByText('Draft restored from this browser').waitFor();
+    assert.equal(await page.inputValue('#summary'), 'Testing the rich text editor.');
     await page.click('.details [type="submit"]');
     await page.click('#sign-in');
     await page.click('#submit');

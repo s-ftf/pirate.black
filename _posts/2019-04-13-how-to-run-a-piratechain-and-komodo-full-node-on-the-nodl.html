@@ -1,0 +1,85 @@
+---
+layout: post
+title: "How to run a PirateChain and Komodo full node on the Nodl"
+author: "PirateChain"
+description: "Nodl originally offered a home for Bitcoin, Lightning and BTCPay. In 2019, Pirate contributors showed how to run two more networks on the same box."
+tags: ["Bitcoin","Komodo","Nodl","Privacy","Pirate Chain"]
+image: "/assets/img/blog/2019-04-13-how-to-run-a-piratechain-and-komodo-full-node-on-the-nodl/74b01ff3672f772cdef13eda.webp"
+image_alt: "So, you’re “in it for the tech”, right? Well it’s time to put your digital money where your mouth is."
+---
+<figure><img src="{{ '/assets/img/blog/2019-04-13-how-to-run-a-piratechain-and-komodo-full-node-on-the-nodl/74b01ff3672f772cdef13eda.webp' | relative_url }}" alt="So, you’re “in it for the tech”, right? Well it’s time to put your digital money where your mouth is."><figcaption>So, you’re “in it for the tech”, right? Well it’s time to put your digital money where your mouth is.</figcaption></figure>
+<p>This is a step by step guide on how to setup and run a Komodo and PirateChain full node. The reasons for running a full node are well worth it, and <a href="https://medium.com/bitstamp-blog/should-i-run-my-own-node-13c3f6a21627" rel="noopener noreferrer">there is a lot of literature on this</a> already if you wish to read more. Strengthening the network consensus, privacy and security being the most important. These instructions are specifically for the <a href="https://shop.lightning-solutions.eu/en/?ref=piratechain" rel="noopener noreferrer">Nodl, which you can buy here</a>(using this link supports the dev who made this ALL possible and costs you nothing extra, so DO IT PLEASE!!!).</p>
+<p>The Nodl.it crew is a group of devs working on a new open source full node project. It is the only consumer grade one that we are aware of that is open source, unlike the CasaHodl. The Nodl crew has made a full node box designed to be a BTC full node, Lightning Node and BTCPay server all with one touch TOR connectivity. It’s really something amazing and special. The team spared no expense in creating this beauty. Currently, it can run MUCH MORE Than just BTC. We also have KMD and ARRR running all at once without breaking a sweat.</p>
+<figure><img src="{{ '/assets/img/blog/2019-04-13-how-to-run-a-piratechain-and-komodo-full-node-on-the-nodl/f714333f32e99d9bbe5ff4db.webp' | relative_url }}" alt="In my opinion, stickers are mandatory."><figcaption>In my opinion, stickers are mandatory.</figcaption></figure>
+<p>The machine seen running here, (with optional sticker) is a very discreet and sleek looking unit.</p>
+<p>It measures 4.5 x 3.5 x 2.5 inches and only needs power and a network cable. I assume one could run it with a wireless wi-fi adapter as well. It has an SD card port and 4 usb ports.</p>
+<p>There is a 500GB and a 1TB option on the sales page.</p>
+<p><a href="https://shop.lightning-solutions.eu/en/?ref=piratechain" rel="noopener noreferrer">www.nodl.it</a></p>
+<p>I have about as much dev and technical skill as a lab rat, and I acted as such while <a href="https://twitter.com/radix42" rel="noopener noreferrer">Radix42</a>, one of our lead developers, treated me as such. Thank you for your help Pirate Queen! If I can do this, ANYONE can! She is always working on more ports so if your project isn’t ported yet, so follow her to stay tuned!</p>
+<h2>Let’s get stARRRted!</h2>
+<p>I am going to start this guide from the point where you have already setup your nodl and you have it running. You will need to SSH into your nodl and access the interface through a terminal like <a href="https://www.termius.com/pricing" rel="noopener noreferrer">Termius</a> or <a href="https://www.putty.org/" rel="noopener noreferrer">Putty</a>. I used Termius and will reference it from here on out as I am more familiar with it.</p>
+<figure><img src="{{ '/assets/img/blog/2019-04-13-how-to-run-a-piratechain-and-komodo-full-node-on-the-nodl/81ed0416e483b2c453e4a188.webp' | relative_url }}" alt="Step one using Termius for your interface."><figcaption>Step one using Termius for your interface.</figcaption></figure>
+<ul>
+<li>You need to add your nodl to your interface by opening Termius and clicking “New Host”. Label it however you wish, I used Nodl in this guide, the address here will be the IP address that you setup up the nodl on your network. The first time you set it up, the default login is: root , and the default password is: nodl1234.</li>
+<li>This will get you logged into the nodl and take you to the screen below.</li>
+</ul>
+<figure><img src="{{ '/assets/img/blog/2019-04-13-how-to-run-a-piratechain-and-komodo-full-node-on-the-nodl/41ec985db3b99d91e27d2ae6.webp' | relative_url }}" alt="Being “Developmentally” challenged, I always feel like a hacker when I am presented with this screen."><figcaption>Being “Developmentally” challenged, I always feel like a hacker when I am presented with this screen.</figcaption></figure>
+<ul>
+<li>Type: passwd in the prompt above and hit enter. Password is most important. Please make it difficult as this will be your private safe connection to the network. Standard security procedures like using 12 or more alphanumerics and characters in non sequential order is preferred.</li>
+<li><strong>DO NOT LOSE THIS!!! </strong>Once you are done type exit then enter, and again if it does not close the window.</li>
+<li>We will now log back into the nodl through Termius with the new root and password you decided on from the step above and the screen should look the same as above. Once you are logged in you are going to add a Komodo user by entering the following:</li>
+</ul>
+<blockquote>adduser - -home /opt/komodo komodo</blockquote>
+<p>You will now be prompted to add/change your password. It can be the same or different than the one used to login to the nodl. The rest of the info it asks for, name, room, work, home, other, can all remain empty. Next type:</p>
+<blockquote>wget <a href="https://crypto.mercerweiss.com/komodo-v2.0.15-aarch64.tgz" rel="noopener noreferrer">https://crypto.mercerweiss.com/komodo-v2.0.15-aarch64.tgz</a></blockquote>
+<img src="{{ '/assets/img/blog/2019-04-13-how-to-run-a-piratechain-and-komodo-full-node-on-the-nodl/8ad6aa5a63da4937e380ae55.webp' | relative_url }}" alt="Let’s get stARRRted! · 5">
+<p>Once this is done type this to get your prompt to change:</p>
+<blockquote>cd /usr/local/bin</blockquote>
+<p>Now type this and you will receive some feedback as it unpacks the archive:</p>
+<blockquote>tar xzvf /root/komodo*</blockquote>
+<p>Now to switch to the Komodo root user by typing:</p>
+<blockquote>su - komodo</blockquote>
+<p>You will now download the Pirate profile by typing this:</p>
+<blockquote>wget <a href="https://crypto.mercerweiss.com/pirate-profile" rel="noopener noreferrer">https://crypto.mercerweiss.com/pirate-profile</a></blockquote>
+<img src="{{ '/assets/img/blog/2019-04-13-how-to-run-a-piratechain-and-komodo-full-node-on-the-nodl/2955da73e6dc24bd5c61472a.webp' | relative_url }}" alt="Let’s get stARRRted! · 6">
+<p>Nothing will show up when you type this below but things will happen:</p>
+<blockquote>cat pirate-profile &gt;&gt; .profile</blockquote>
+<p>Next type:</p>
+<blockquote>exit</blockquote>
+<p>Followed up again with:</p>
+<blockquote>su - komodo</blockquote>
+<p>Now for the big download, type the following and many files will begin to download:</p>
+<blockquote>fetch-params.sh</blockquote>
+<p>Give it a few minutes and let it do what it does. Once you get back to the prompt, type:</p>
+<blockquote>nano .komodo/komodo.conf</blockquote>
+<p>This will bring up a text editor. The only thing you want to enter here is:</p>
+<blockquote>daemon=1</blockquote>
+<p>Then input Ctrl+O to save, and Ctrl+X to exit.</p>
+<p>Now to spin up Komodo and Pirate! For each chain you will enter the command below:</p>
+<blockquote>komodod</blockquote>
+<figure><img src="{{ '/assets/img/blog/2019-04-13-how-to-run-a-piratechain-and-komodo-full-node-on-the-nodl/9a4189c976b481578d664591.webp' | relative_url }}" alt="Komodo is now syncing!"><figcaption>Komodo is now syncing!</figcaption></figure>
+<p><strong>And then…</strong></p>
+<blockquote>pirated</blockquote>
+<figure><img src="{{ '/assets/img/blog/2019-04-13-how-to-run-a-piratechain-and-komodo-full-node-on-the-nodl/f24658cd765e4c69c78ba1bb.webp' | relative_url }}" alt="Pirate is now syncing, not to be confused with sinking which is generally bad for pirates."><figcaption>Pirate is now syncing, not to be confused with sinking which is generally bad for pirates.</figcaption></figure>
+<p>PirateChain and Komodo are both now syncing on your nodl!</p>
+<p><strong>That is it!</strong></p>
+<p>You can type exit twice here to exit your SSH terminal and be happy knowing you are doing your part to support the network!</p>
+<figure><img src="{{ '/assets/img/blog/2019-04-13-how-to-run-a-piratechain-and-komodo-full-node-on-the-nodl/1d06ee1a00af24ca54447478.webp' | relative_url }}" alt="Real life image of you right now!"><figcaption>Real life image of you right now!</figcaption></figure>
+<p>Thanks for making it this far and for supporting a TRULY decentralized network! This type of hardware distribution is critical for network strength, stability and immutability.</p>
+<h2>Thank you for your support.</h2>
+<figure><img src="{{ '/assets/img/blog/2019-04-13-how-to-run-a-piratechain-and-komodo-full-node-on-the-nodl/6b2e51e5be93ecfbc977d115.webp' | relative_url }}" alt="“running bitcoin” like Hal Finney, but also “running komodo and pirate”"><figcaption>“running bitcoin” like Hal Finney, but also “running komodo and pirate”</figcaption></figure>
+<ul>
+<li>In our next guide we will show you how to send coins through your secured node as well as run a network health check including coin supply audits. We will add a section to show merchants how to run their own full nodes to accept $ARRR securely for ecommerce solutions!</li>
+<li>To purchase your own Nodl, <a href="https://shop.lightning-solutions.eu/en/?ref=piratechain" rel="noopener noreferrer">PLEASE PLEASE PLEASE use this link!</a> It is a referral link in which 100% of the rewards go to <a href="https://twitter.com/radix42" rel="noopener noreferrer">@Radix42 </a>for her work in developing this and many other privacy coin ports for the Nodl!</li>
+<li>You can <a href="https://janemercer.us/" rel="noopener noreferrer">donate to her directly here</a>, which has all the links to her <a href="https://twitter.com/radix42/status/1105472710363144203" rel="noopener noreferrer">Venmo</a>, <a href="https://twitter.com/radix42/status/1105474457525616640" rel="noopener noreferrer">Komodo</a>, <a href="https://zcash.blockexplorer.com/address/t1TWmmTSNoWeMSxBV2TzypxGe1gtKcY2ruQ" rel="noopener noreferrer">Zcash</a>, <a href="https://twitter.com/radix42/status/1105475690386710528" rel="noopener noreferrer">Monero</a>, <a href="https://www.blockchain.com/btc/address/3LBiDxS97we2jzm6t8MmLyioURpSGxuZud" rel="noopener noreferrer">Bitcoin</a> and of course, <a href="https://twitter.com/radix42/status/1105476072546562048" rel="noopener noreferrer">Pirate</a>! This would be much appreciated if you aren’t buying a nodl but want to support the dev!</li>
+<li>Please <a href="https://pirate.guru/" rel="noopener noreferrer">visit and participate in the Pirate.Guru chat board found here.</a></li>
+</ul>
+<figure><img src="{{ '/assets/img/blog/2019-04-13-how-to-run-a-piratechain-and-komodo-full-node-on-the-nodl/6b48fe4788b250e9c5281712.webp' | relative_url }}" alt="FishyGuts in true Pirate form!"><figcaption>FishyGuts in true Pirate form!</figcaption></figure>
+<h2>For more on our project visit <a href="https://pirate.black/" rel="noopener noreferrer">https://pirate.black</a></h2>
+<p>This guide was written by <a href="https://twitter.com/2ndOldest" rel="noopener noreferrer">FishyGuts @2ndoldest on Twitter</a> — <a href="https://pirate.black/discord/" rel="noopener noreferrer">@FishyGuts#5085 on discord</a>. He is one of the captains on the pirate ship of privacy, PirateChain. $ARRR is a privacy coin with 100% private peer to peer sends only. No outside user activity will compromise your privacy or activity on the chain. We are always glad to talk about the project so please reach out!</p>
+<p><strong>Follow PirateChain on Social Media!</strong></p>
+<p><a href="https://pirate.black/discord" rel="noopener noreferrer">Discord</a></p>
+<p><a href="https://twitter.com/PirateChain" rel="noopener noreferrer">Twitter</a></p>
+<p><a href="https://www.instagram.com/piratechain" rel="noopener noreferrer">Instagram</a></p>
+<p><a href="https://www.reddit.com/r/PirateChain" rel="noopener noreferrer">Reddit</a></p>
+<p><a href="https://www.facebook.com/PirateChain/" rel="noopener noreferrer">Facebook</a></p>

@@ -1,0 +1,52 @@
+---
+layout: post
+title: "Пираты, время пришло! Голосование началось!"
+author: "Komodo Platform RUS"
+description: "На выборах нотариальных узлов Komodo в 2019 году сообщество Pirate выдвинуло своих кандидатов. Голоса можно было отдать через Agama или командную строку."
+tags: ["Ecommerce","International","Pirate Chain","Pirates","Cryptocurrency"]
+image: "/assets/img/blog/2019-04-23-piraty-vremia-prishlo-golosovanie-nachalos-ru/f2d6488cf5dd7117b8bacc5b.webp"
+image_alt: "Пираты, время пришло! Голосование началось!"
+---
+<img src="{{ '/assets/img/blog/2019-04-23-piraty-vremia-prishlo-golosovanie-nachalos-ru/f2d6488cf5dd7117b8bacc5b.webp' | relative_url }}" alt="Пираты, время пришло! Голосование началось!">
+<p>Пожалуйста, если у вас возникнут какие-либо вопросы, то сообщите нам.</p>
+<p>В последней версии Agama есть жетоны для голосования или вы можете получить их через CLI.</p>
+<p><em><strong>Для получения информации о нашем предложении и адресах для голосования посетите сайт</strong></em></p>
+<p><a href="https://notary.pirate.black/" rel="noopener noreferrer">https://notary.pirate.black</a></p>
+<p>В настоящее время мы требуем, чтобы большинство голосов было отдано в NA и EU .</p>
+<p>Agama v0.3.5 — это последняя версия, в которой будут находиться ваши жетоны для голосования.</p>
+<p><a href="https://twitter.com/piratechain/status/1117266019876085760" rel="noopener noreferrer">PirateChain [Not Giving away Privacy $ARRR] on Twitter</a></p>
+<blockquote>Attention: Your Vote2019 tokens have been airdropped. Please visit our page below to vote. We would prefer votes for NA and EU. AR is a backup in case we receive a large number of votes. For info on our proposal and KMD elections in general, visit https://t.co/f7vy2OjCMf</blockquote>
+<p><a href="https://komodoplatform.com/komodo-wallets/" rel="noopener noreferrer">Komodo Wallets - Komodo</a></p>
+<p>— — — — — — — — — — — — — — —</p>
+<p><strong>Как голосовать через CLI</strong></p>
+<p>1. Сборка Komodo из исходников — следуйте приведенным ниже инструкциям:</p>
+<p><a href="https://docs.komodoplatform.com/komodo/installation.html#installing-komodo-on-ubuntu-debian" rel="noopener noreferrer">Building Komodo from source | Komodo Documentation</a></p>
+<p><em><strong>Примечание</strong></em>: вам не нужно настраивать .komodo/conf, так как вы только запустите цепочку VOTE2019.</p>
+<p>2. Запустите цепочку VOTE2019 и дайте ей синхронизироваться (не займет много времени).</p>
+<p>cd komodo/src</p>
+<p>./komodod -ac_name=VOTE2019 -ac_supply=123651638 -ac_public=1 -addnode=95.213.238.98 &amp;</p>
+<p>3. Импортируйте свой личный ключ (wif ) от KMD, у которого были средства на момент VOTE2019 airdrop.</p>
+<p>./komodo-cli -ac_name=VOTE2019 импортируйте приватный ключ вашего PrivateKey</p>
+<p>Здесь Вы можете сделать это для каждого закрытого ключа KMD, если у вас несколько адресов.</p>
+<p>4. Отправьте свои голоса желаемому кандидату.</p>
+<p>./komodo-cli -ac_name=VOTE2019 send to address “RHs4FTLEYn7CcbLdRBNDbm6iNTUwxpj8ML” amount “” “” true Замените сумму на количество VOTES для отправки — т.е. 100</p>
+<p>!!! Вышеуказанный адрес предназначен для Pirate EU — если вы хотите отправить голоса по другому адресу, просто замените его.</p>
+<p>— — — — — — — — — — — — — — — — — — — — — — — — —</p>
+<p>Если вы хотите отправить все свои VOTES на один адрес, выполните следующую команду:</p>
+<p>/komodo-cli -ac_name=VOTE2019 sendtoaddress “RHs4FTLEYn7CcbLdRBNDbm6iNTUwxpj8ML” $(./komodo-cli -ac_name=VOTE2019 getbalance) “” “” true</p>
+<p>Предложение пиратов:</p>
+<p><a href="https://komodoelection.com/proposals/pirate" rel="noopener noreferrer">pirate</a></p>
+<p>Спасибо вам!</p>
+<p><em><strong>Наши Telegram чаты:</strong></em></p>
+<ul>
+<li><a href="https://t.me/piratechain" rel="noopener noreferrer">Pirate Chain / ARRR (Official)</a></li>
+<li><a href="https://t.me/piraterus" rel="noopener noreferrer">Pirate (ARRR) RUS</a></li>
+<li><a href="https://t.me/GermanPirate" rel="noopener noreferrer">Pirate (ARRR) German 🇩🇪🇨🇭🇦🇹🏴‍☠️</a></li>
+</ul>
+<p><strong>Discord:</strong></p>
+<p><a href="https://discord.gg/3DVmsKc" rel="noopener noreferrer">Join the Pirate Discord Server!</a></p>
+<p><strong>Следите за PirateChain в социальных сетях!</strong></p>
+<p><a href="https://twitter.com/PirateChain" rel="noopener noreferrer">Twitter</a></p>
+<p><a href="https://www.instagram.com/piratechain" rel="noopener noreferrer">Instagram</a></p>
+<p><a href="https://www.reddit.com/r/PirateChain" rel="noopener noreferrer">Reddit</a></p>
+<p><a href="https://www.facebook.com/PirateChain/" rel="noopener noreferrer">Facebook</a></p>

@@ -1,0 +1,37 @@
+---
+layout: post
+title: "How to move your Pirate to a safe new address with Verus-Agama"
+author: "Oszy"
+description: "In response to the Agama vulnerability, Pirate documented the transfer process in Verus-Agama, from syncing a native node to replacing the old wallet file."
+tags: ["Pirate Chain","Blockchain","Komodo Platform","Privacy","Agama"]
+image: "/assets/img/blog/2019-06-06-how-to-move-your-pirate-to-a-safe-new-address-with-verus-agama/cdb92fc0eea1e2102705a876.webp"
+image_alt: "How to move your Pirate to a safe new address with Verus-Agama"
+---
+<img src="{{ '/assets/img/blog/2019-06-06-how-to-move-your-pirate-to-a-safe-new-address-with-verus-agama/cdb92fc0eea1e2102705a876.webp' | relative_url }}" alt="How to move your Pirate to a safe new address with Verus-Agama">
+<p>We are all shocked by <a href="https://twitter.com/KomodoPlatform/status/1136247148813492224" rel="noopener noreferrer">the recent news</a> that hit us regarding the vulnerability in Agama wallet.</p>
+<p>Every Agama user who entered mnemonic seed or private key into Agama in the past few months are potentially at risk of their funds being stolen.</p>
+<p>While <a href="https://twitter.com/PirateChain/status/1136268598895243264" rel="noopener noreferrer">it is very unlikely to affect Pirate in any way</a> let’s not take any chances, and see how to secure the funds you have.</p>
+<p>What you’ll need to to, is to create a new ZS address, in any other Pirate Wallet (PirateOcean, KomodoQT, Verus-Agama) in this example, I will show you how to do the latter.</p>
+<p>Download Verus-Agama Wallet from GitHub</p>
+<p><a href="https://github.com/VerusCoin/Agama/releases/tag/v0.6.0.13-PBaaS-Cross-chain-Technology-Preview" rel="noopener noreferrer">https://github.com/VerusCoin/Agama/releases/tag/v0.6.0.13-PBaaS-Cross-chain-Technology-Preview</a></p>
+<p>Activate Pirate in Native mode, and let the chain sync.</p>
+<img src="{{ '/assets/img/blog/2019-06-06-how-to-move-your-pirate-to-a-safe-new-address-with-verus-agama/89ac2fba746622447b94c629.webp' | relative_url }}" alt="How to move your Pirate to a safe new address with Verus-Agama · 2">
+<p>Go to Receive tab, and click Get New Address (Private Address Sapling), make a note of this new address, and copy the private key as well, you will need it.</p>
+<img src="{{ '/assets/img/blog/2019-06-06-how-to-move-your-pirate-to-a-safe-new-address-with-verus-agama/d9c9e565188767ab8c14b7e5.webp' | relative_url }}" alt="How to move your Pirate to a safe new address with Verus-Agama · 3">
+<p>Go to the Send tab and send all funds to the newly created address.</p>
+<p>Do not close the wallet, until it is finished. For larger amounts with many inputs, it can take longer than usual.</p>
+<p>When the funds are received on the new ZS address, and you have you private key saved for the new address, you can now close Verus-Agama and remove/rename or move the wallet.dat file. I suggest to <strong>rename </strong>it just in case you might need it.</p>
+<p>Location of the file are the following:</p>
+<p>Windows: %appdata%\Komodo\PIRATE\</p>
+<p>Mac: ~/Library/Application\ Support/Komodo/PIRATE/</p>
+<p>Linux: ~/.komodo/PIRATE/</p>
+<p>Now that you have your old wallet.dat renamed or moved, start up</p>
+<p>Verus-Agama again, wait for the chain to sync, then click Import key on top of the window.</p>
+<p>Enter your private key for the new address in the WIF field on the bottom, toggle “Trigger Rescan” and click “Import”</p>
+<img src="{{ '/assets/img/blog/2019-06-06-how-to-move-your-pirate-to-a-safe-new-address-with-verus-agama/340c23468bee48ec436489f9.webp' | relative_url }}" alt="How to move your Pirate to a safe new address with Verus-Agama · 4">
+<p>This will rescan the blockchain for transactions related to your new address, so be patient and let it finish.</p>
+<p>If everything went well, you now have a safe new wallet.dat and a new ZS address for Pirate, and you should be able to see your full balance.</p>
+<p>The process is very similar in PirateOcean and QT.</p>
+<p>Get new address, save secret key, send to new address, move old wallet.dat, import secret key to new wallet.dat, resync, backup new wallet.dat .</p>
+<p>If you have any trouble and need help moving your funds, please visit our Discord’s #wallet-support channel.</p>
+<p><a href="https://discord.gg/7DjnMsy" rel="noopener noreferrer">https://discord.gg/7DjnMsy</a></p>

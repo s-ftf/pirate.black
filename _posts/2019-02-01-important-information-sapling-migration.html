@@ -1,0 +1,77 @@
+---
+layout: post
+title: "Important Information Sapling Migration"
+author: "zseko"
+description: "As the February 2019 deadline drew near, holders with older zc addresses had two ways to move their ARRR to the new zs addresses."
+tags: ["Privacy","zk-SNARK","Sapling","Migration","ARRR"]
+image: "/assets/img/blog/2019-02-01-important-information-sapling-migration/a54b44b93048c5b52b5fbb8c.webp"
+image_alt: "ATTENTION!!! Don’t forget the migration!!!"
+---
+<h3>Until February 15th there is still the possibility to migrate your ARRR-Coins from Sprout to Sapling.</h3>
+<figure><img src="{{ '/assets/img/blog/2019-02-01-important-information-sapling-migration/a54b44b93048c5b52b5fbb8c.webp' | relative_url }}" alt="ATTENTION!!! Don’t forget the migration!!!"><figcaption>ATTENTION!!! Don’t forget the migration!!!</figcaption></figure>
+<p>If you have not touched your ARRR for several weeks and months, you should READ NOW. Because it’s one of the last reminders before your coins might be worthless on 15th February.</p>
+<p>If you have already migrated your coins to Sapling, then everything is OK. However, if you are reading words like Sprout, Sapling, Deadline, zs-addresses and Migration for the first time, you should read carefully now.</p>
+<p>In December 2018 there was an important update for Pirate. Some would also say it was a fork. That was it, too, except that there was no new coin, but the funds had to move from zc addresses to zs addresses. zc addresses were the old sprout addresses. zs addresses are the new sapling addresses. Since 15.02.19 all addresses in Sprout (zc-addresses) are worthless. So if you still have your money in Sprout, you should react now so that you don’t lose your money.</p>
+<p>However, all owners of ARRR still need to become active by 15th February 2019. Everyone must migrate their ARRR from their sprout address to a newly generated sapling address.</p>
+<p>There are several ways to migrate your ARRR in Sprout to Sapling.</p>
+<p>The easiest and most convenient way is via the migration tool that does the migration for you.</p>
+<h3>Migration service tool</h3>
+<p>How does it work?</p>
+<p>1.) You provide your zs Sapling address. That is the new address you want to receive the migrated coins to. (you will have to generate this in Agama or via CLI)</p>
+<p>2.) Get your Deposit Address by clicking Get Get Deposit Addres</p>
+<p>3.) You are provided with a zc Address to which you send your Coins from your current zc (sprout) address(es)</p>
+<p>4.) You are all done now you have to wait a little bit.</p>
+<p>5.) The Migration Process will migrate the zc funds to zs Sapling within max. 24 hours.</p>
+<p>Contact CHMEX#0686 on discord if you have questions.</p>
+<p>Link to the Migration-Service: <a href="https://dexstats.info/pirateswap.php" rel="noopener noreferrer">https://dexstats.info/pirateswap.php</a></p>
+<p>You can also do the work yourself. Either manually or with the zMigrate app.</p>
+<h3>zMigrate App</h3>
+<p><strong>Zmigrate Checklist</strong> (Please follow the instructions in this sequence):</p>
+<p>1. Backup wallet.dat and WIF Keys (!!! VERY IMPORTANT !!!)</p>
+<p>* Wallet.dat location:</p>
+<ul>
+<li>Windows: %AppData%\Komodo\Pirate</li>
+<li>MacOS: ~/Library/Application\ Support/Komodo/PIRATE</li>
+<li>Linux: ~/.komodo/PIRATE</li>
+</ul>
+<p>2. Download latest Agama (0.3.3.a)</p>
+<p><a href="https://github.com/KomodoPlatform/Agama/releases/multios-0.3.3a" rel="noopener noreferrer">https://github.com/KomodoPlatform/Agama/releases/multios-0.3.3a</a></p>
+<p>3. Sync Pirate wallet to 100%</p>
+<p>If you have issues sync-ing delete everything in Data Dir and bootstrap it.</p>
+<p>* Data dirs:</p>
+<ul>
+<li>Windows: %AppData%\Komodo\Pirate</li>
+<li>MacOS: ~/Library/Application\ Support/Komodo/PIRATE</li>
+<li>Linux: ~/.komodo/PIRATE</li>
+</ul>
+<p>* Bootstrap: <a href="https://bootstrap.0x03.services/pirate/ARRR.html" rel="noopener noreferrer">https://bootstrap.0x03.services/pirate/ARRR.html</a></p>
+<ul>
+<li>Download bootstrap .zip or .tar.gz depending on your OS and unzip in Data Dir posted above</li>
+<li>!!! VERY IMPORTANT !!! bootstrapping needs to be done with wallet stopped and Agama closed</li>
+</ul>
+<p>4. Create zs (sapling) address from Agama &gt; Received Tab &gt; New Address or from terminal * MacOS:</p>
+<p><code>cd /Applications/Agama.app/Contents/Resources/app/assets/bin/osx</code></p>
+<p><code>./komodo-cli -ac_name=PIRATE z_getnewaddress</code></p>
+<p><code>./komodo-cli -ac_name=PIRATE z_exportkey zsAddressYouJustCreated</code></p>
+<p>5. Follow KNOX zmigrate instructions</p>
+<ul>
+<li>Windows: <a href="https://github.com/PirateNetwork/docs/wiki/Use-zmigrate-Simple-UI-on-Windows" rel="noopener noreferrer">https://github.com/PirateNetwork/docs/wiki/Use-zmigrate-Simple-UI-on-Windows</a></li>
+<li>* MacOS / Linux: <a href="https://github.com/PirateNetwork/docs/wiki/Using-zmigrate-dApp-to-Migrate-Funds-from-Sprout-to-Sapling-Automatically" rel="noopener noreferrer">https://github.com/PirateNetwork/docs/wiki/Using-zmigrate-dApp-to-Migrate-Funds-from-Sprout-to-Sapling-Automatically</a></li>
+</ul>
+<p>Zmigrate dApp will first merge all your utxo’s (funds) in a new zc (sprout) address, then it will create and send them to R addresses and from there they will be moved to the zs (sapling) address you provided when running the ./zmigrate PIRATE zsAddress.</p>
+<p><strong>!!!</strong> Let it run, do not kill the komodod process as it can put bad data / corrupt your wallet and you’ll have to start over !!!</p>
+<p><strong>!!!</strong> The process will take between 2 hours to few days depending on how much ARRR you have !!!</p>
+<p><strong>!!!</strong> If you are on Windows turn off Automatic Updates and Automatic Restarts as this has caused issues !!!</p>
+<p><strong>!!!</strong> If you are on a Macbook disable Sleep: System Preferences &gt; Energy Saver &gt; Power Adapter Tab &gt; Check Prevent computer from sleeping automatically &amp; put your macbook to charge !!!</p>
+<p><strong>!!!</strong> Once zmigrate is done it will ask you to press &lt;Enter&gt; to clear opids -&gt; press enter; check your funds !!!</p>
+<p>If you still have funds in zc (sprout) address run zmigrate again !!!</p>
+<h3>Please join the Discord for further help</h3>
+<p>There are 2,8 Million PIRATE in sprout addresses which needs to be migrated to sapling as soon as possible. To make this process faster and easier, <a href="http://twitter.com/KNOX" rel="noopener noreferrer"><strong>@KNOX</strong></a> and <a href="http://twitter.com/mrlynch" rel="noopener noreferrer"><strong>@mrlynch</strong></a> is prepared to help you for free if you have small amount. All you have to do is send your zc address private key and a receiving zs address. We will migrate your funds and send to your supplied sapling address as soon as possible. We have done many migrations already and users trusted us with large sum of funds and we kept their trust. I’m sure the captains will vouch for us again if you need to verify. All we want is to help you with your migration.</p>
+<p><em>Credits to mrlynch and Knox</em></p>
+<p><strong>94.71%</strong> of current supply is now Sapling Amount in Sapling: <strong>53,775,675 ARRR</strong> Amount in Sprout: <strong>2,823,592 ARRR</strong> Git movin’ ye’ scallywags ‘n zmigrate yer funds ta’ Sapling</p>
+<blockquote><a href="https://discord.gg/gUXAp3d" rel="noopener noreferrer">https://discord.gg/gUXAp3d</a></blockquote>
+<p>More social media links:</p>
+<blockquote>Twitter: <a href="http://twitter.com/PirateChain" rel="noopener noreferrer">@PirateChain</a></blockquote>
+<blockquote>Telegram <a href="https://t.me/piratechain" rel="noopener noreferrer">https://t.me/piratechain</a></blockquote>
+<blockquote>Reddit: <a href="http://www.reddit.com/r/piratechain" rel="noopener noreferrer">www.reddit.com/r/piratechain</a></blockquote>
+<blockquote>Bitcointalk Topic: <a href="https://bitcointalk.org/index.php?topic=4979549.0" rel="noopener noreferrer">https://bitcointalk.org/index.php?topic=4979549.0</a></blockquote>

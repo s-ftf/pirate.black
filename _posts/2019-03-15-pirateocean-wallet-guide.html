@@ -1,0 +1,115 @@
+---
+layout: post
+title: "PirateOcean Wallet Guide"
+author: "PirateChain"
+description: "FishyGuts walks new wallet users through PirateOceanQT on Windows, from making a backup to sending and receiving ARRR."
+tags: ["Wallet","Cryptocurrency","Privacy","Security","Pirates"]
+image: "/assets/img/blog/2019-03-15-pirateocean-wallet-guide/74b01ff3672f772cdef13eda.webp"
+image_alt: "PirateOcean Wallet Guide"
+---
+<img src="{{ '/assets/img/blog/2019-03-15-pirateocean-wallet-guide/74b01ff3672f772cdef13eda.webp' | relative_url }}" alt="PirateOcean Wallet Guide">
+<p>A cryptocurrency wallet is like a bank account. It is an application run on your computer or mobile phone that allows you to interact with the blockchain.</p>
+<p>This application will allow you to send funds, receive funds and manage your wallet addresses, similar to account addresses and the functions of a bank.</p>
+<p>This guide will walk you through setting up a PirateOceanQT wallet step by step on Windows, as well as show you how to secure your funds in case anything happens to your computer or wallet installation.</p>
+<p>Please follow all the steps in this guide to ensure you have performed the best practices when securing your wallet data. This guide will work for many other Cryptocurrencies so become familiar with it and the steps involved.</p>
+<p>Some of you may be familiar with these wallets, some of you may not. This guide will assume you have never setup and secured a cryptocurrency wallet before. If at any point you get stuck, please stop by our discord if you have any more questions or specific needs with your setup. Our pirates are GLAD to help! Discord is a PC or mobile app for communication in our community.</p>
+<p><a href="https://pirate.black/discord/" rel="noopener noreferrer">https://pirate.black/discord/</a></p>
+<img src="{{ '/assets/img/blog/2019-03-15-pirateocean-wallet-guide/bf4885e545712d909445dec3.webp' | relative_url }}" alt="PirateOcean Wallet Guide · 2">
+<p><em><strong>LET’S BEGIN </strong></em>— You will need a pen and paper or 2 USB sticks in this guide.</p>
+<p><em><strong>Step 1.</strong></em></p>
+<p>Download the <a href="https://github.com/TheComputerGenie/PirateOcean/releases" rel="noopener noreferrer">PirateOcean wallet</a> from Github. This wallet is developed by our community contributor ComputerGenie.</p>
+<p>Please download the appropriate operating system version, i.e. linux.7z, mac.zip or win.zip.</p>
+<figure><img src="{{ '/assets/img/blog/2019-03-15-pirateocean-wallet-guide/ff1267cc5f2d0d30d84c034c.webp' | relative_url }}" alt="Download the appropriate file for your operating system"><figcaption>Download the appropriate file for your operating system</figcaption></figure>
+<p><em><strong>Step 2.</strong></em></p>
+<p>Find the downloaded file, PirateWallet in your appropriate system folder, and extract the contents to your system folder.</p>
+<p>In Windows, go to the Downloads Folder. Right click on this file and Extract all to C:\ProgramFiles</p>
+<figure><img src="{{ '/assets/img/blog/2019-03-15-pirateocean-wallet-guide/5eb7dc94a8608ba4cfc8d62a.webp' | relative_url }}" alt="Find the downloaded file in the appropriate downloads folder, right click to extract all…"><figcaption>Find the downloaded file in the appropriate downloads folder, right click to extract all…</figcaption></figure>
+<p><em><strong>Step 3.</strong></em></p>
+<p>You will now have a new folder labelled PirateOcean. Inside this folder is a file to be run PirateOceanGUI.exe. I like to right click this icon and “Send shortcut to desktop” for easy location of the wallet.</p>
+<p>When you run this file, you may get warning that it contains a virus. Click on “More Info” in the top left in order to get the window below and allow Windows to run this application.</p>
+<figure><img src="{{ '/assets/img/blog/2019-03-15-pirateocean-wallet-guide/47869667dc2aa254ef5b942f.webp' | relative_url }}" alt="Click “More Info”…"><figcaption>Click “More Info”…</figcaption></figure>
+<p>Our developer, ComputerGenie, has personally reached out to all of the major providers of the software and has been assured that there is no virus. This message persists due to Cryptocurrency miner software.</p>
+<p>We will be working to remove that portion from the wallet in a future release so we can hopefully avoid these needless warnings.</p>
+<figure><img src="{{ '/assets/img/blog/2019-03-15-pirateocean-wallet-guide/254638726cc891b8f04180d0.webp' | relative_url }}" alt="Rest assured, through diligent effort, ComputerGenie verified with many AV programs that this is an erroneous error message and won’t affect our users computers."><figcaption>Rest assured, through diligent effort, ComputerGenie verified with many AV programs that this is an erroneous error message and won’t affect our users computers.</figcaption></figure>
+<p>After this, you will be given a warning from windows firewall to which you ONLY want to choose Private networks, and not public networks. This applies to all Cryptocurrency wallets.</p>
+<figure><img src="{{ '/assets/img/blog/2019-03-15-pirateocean-wallet-guide/a4a20451d7c0ebf152e02d7c.webp' | relative_url }}" alt="Only allow private access for any crypto wallets you install now and in the future."><figcaption>Only allow private access for any crypto wallets you install now and in the future.</figcaption></figure>
+<p>You might need the zcash params here and you can run <em><strong>~/komodo/zcutil/fetch-params.sh </strong></em>to obtain them.</p>
+<p><em><strong>Step 4.</strong></em></p>
+<p>Let the blockchain sync.</p>
+<p>Grab a snooze overnight. But seriously, the blockchain will begin to sync and this can take up to 24 hours depending on the speed of your computer.</p>
+<p>Leave your computer running until the blockchain syncs. You will know it is done when the block height on the explorer matches the block height in your wallet. <a href="https://explorer.pirate.black/" rel="noopener noreferrer">Visit the explorer here</a> to determine the current block height.</p>
+<figure><img src="{{ '/assets/img/blog/2019-03-15-pirateocean-wallet-guide/b9ee40bc64445773a1db6773.webp' | relative_url }}" alt="Explorer block height on the left"><figcaption>Explorer block height on the left</figcaption></figure>
+<p>You can find the block height in your wallet by hovering your mouse pointer over the check mark in the lower right hand corner.</p>
+<img src="{{ '/assets/img/blog/2019-03-15-pirateocean-wallet-guide/346d2f963d1ed6cc806d170c.webp' | relative_url }}" alt="PirateOcean Wallet Guide · 9">
+<p><em><strong>If you would like to take a break, you can do so now and wait for the chain to sync. Proceed to step 5 if this is your choice.</strong></em></p>
+<p><em><strong>If you want to speed up the process, please follow these steps.</strong></em></p>
+<p><em><strong>4a.</strong></em> In order to speed this process up to only a few minutes, exit out of your wallet that has opened. We are going to download a recent version of the chain, what’s known as a Bootstrap.</p>
+<p><em><strong>4b. </strong></em>Download the <a href="https://bootstrap.0x03.services/pirate/ARRR.html" rel="noopener noreferrer">Pirate bootstrap file</a>. This is a complete copy of the block chain history, so it doesn’t have to be downloaded block by block. This will take a minute so continue on.</p>
+<figure><img src="{{ '/assets/img/blog/2019-03-15-pirateocean-wallet-guide/7656cce1736e03737187a3a6.webp' | relative_url }}" alt="The link is at the bottom. A 7-zip link is available if you don’t have an extraction program already."><figcaption>The link is at the bottom. A 7-zip link is available if you don’t have an extraction program already.</figcaption></figure>
+<p><em><strong>4c.</strong></em> Next, find the Pirate folder in your computer and open it. It should be under C:/users/%username%/AppData/Roaming/Komodo/PIRATE</p>
+<p>If this was your first install of a wallet, it may be in the original folder we saved it to, C:/ProgramFiles/PirateOcean</p>
+<p><em><strong>4d.</strong></em> In this folder, you will rename the two folders named “blocks and chainstate” to “blocks.old and chainstate.old”.</p>
+<p><em><strong>4f.</strong></em> Find the folder you just downloaded, it should be complete by now, ARRR-bootstrap.tar.gz and unzip this to your wallet folder directly, or to a separate new folder you create on your desktop, then move the two folders “blocks and chainstate” to the same folder you were just in, C:/users/%/AppData/Roaming/Komodo/PIRATE</p>
+<figure><img src="{{ '/assets/img/blog/2019-03-15-pirateocean-wallet-guide/65c1faaa913f62192a641ed9.webp' | relative_url }}" alt="I made a folder “Bootstrap” for my desktop and unzipped it here."><figcaption>I made a folder “Bootstrap” for my desktop and unzipped it here.</figcaption></figure>
+<figure><img src="{{ '/assets/img/blog/2019-03-15-pirateocean-wallet-guide/274aa2c490d0b7649e4d2509.webp' | relative_url }}" alt="Here you can see both the .old files and the new unzipped ones from the bootstrap."><figcaption>Here you can see both the .old files and the new unzipped ones from the bootstrap.</figcaption></figure>
+<p><em><strong>4g.</strong></em> Now reopen your PirateOcean wallet. You can click the shortcut on your desktop I mentioned to make earlier or by going to Program files/PirateOcean. The block height should be closer to the actual height and should only take about 5–20 minutes to sync. Grab a drink and wait for this to finish. Once this is done we can work on a wallet address.</p>
+<p><em><strong>Step 5.</strong></em></p>
+<p>In the wallet interface, let’s obtain a new wallet address (account address).</p>
+<p>Click on “File” at the top, and Receiving z-addresses in that menu. A new box will appear with all of your z addresses associated with the wallet.dat file (we will get to that .dat file in a minute).</p>
+<p>Click on New to see how easy it is to create a new receiving address.</p>
+<img src="{{ '/assets/img/blog/2019-03-15-pirateocean-wallet-guide/329e270b5c65a71411b057d4.webp' | relative_url }}" alt="PirateOcean Wallet Guide · 13">
+<p>Any new addresses you create and have coins sent to it, will all aggregate their balances on your main wallet page. So multiple addresses can be used by one wallet for added security and privacy.</p>
+<p>All of these addresses you create here do not need to be managed individually but they can be, again, more on that later.</p>
+<h2><em><strong>What you need to do now is VERY IMPORTANT. This is how you are able to secure your funds in the case of a computer outage, or if you want to access them on a new computer in the future.</strong></em></h2>
+<p><em><strong>Step 6.</strong></em></p>
+<p>We are going to secure your Private Keys and Wallet.dat file. These are the ONLY ways for you to recover your wallet and access to your funds in case of an issue. There is no customer service or password reset.</p>
+<p><em><strong>Do this right.</strong></em></p>
+<p>Make sure you are in a secure place where there are no cameras or people to watch what you are doing. I know it sounds silly but this is “New money” so you wouldn’t share your account info in public for your bank. Don’t do it with this.</p>
+<p>Get a pen and some paper or two USB sticks. This is the most secure way to save this next information. You can hand write the private keys or copy/paste them to a .txt file and save it to two different USB’s, yes two. I have seen them get corrupted. Just like with real bank accounts and credit cards, some malware programs are designed to scan computer files for Private keys so be sure to delete the file from your computer when you are done and have verified they are correct.</p>
+<p><em><strong>Do not print these out.</strong></em></p>
+<p>Unless you want to learn how to run a machine offline and clear a printer memory cache, I suggest pen and paper or USB. I repeat, you will need to do this for ANY AND ALL z addresses you plan on holding funds in. So any time you create a new address, be sure to save this info, or transfer funds in these addresses to one that you hold immediately.</p>
+<p><em><strong>6a.</strong></em> Go to the Receiving z-addresses again under “file”. Right click on one address and copy the address.</p>
+<p><em><strong>6b.</strong></em> Go to the “Help” button at the top and choose “Debug Window”, then choose the “Console” tab.</p>
+<img src="{{ '/assets/img/blog/2019-03-15-pirateocean-wallet-guide/baf00d28efe9e592903c6841.webp' | relative_url }}" alt="What you need to do now is VERY IMPORTANT. This is how you are able to secure your funds in the case of a computer outage, or if you want to access them on a new computer in the future. · 14">
+<p><em><strong>6c. </strong></em>Type z_exportkey YOURZADDRESSHERE in the command line at the bottom.</p>
+<img src="{{ '/assets/img/blog/2019-03-15-pirateocean-wallet-guide/b737b09e4ce0132fe85dc02f.webp' | relative_url }}" alt="What you need to do now is VERY IMPORTANT. This is how you are able to secure your funds in the case of a computer outage, or if you want to access them on a new computer in the future. · 15">
+<p><em><strong>6d.</strong></em> A return will pop up with your address and your associated Private Key. It will begin with “secret-extended-key-main1” and alphanumerics which ALL must be saved.</p>
+<img src="{{ '/assets/img/blog/2019-03-15-pirateocean-wallet-guide/f7c0953f3ee8ce28dc446140.webp' | relative_url }}" alt="What you need to do now is VERY IMPORTANT. This is how you are able to secure your funds in the case of a computer outage, or if you want to access them on a new computer in the future. · 16">
+<h2><strong>DO NOT SHARE THIS WITH ANYONE UNTRUSTED INCLUDING ON WEBSITES!</strong></h2>
+<p>If someone has this, they have your funds, simple as that.</p>
+<p>This whole phrase can be entered into a wallet in the future with the prefix `z_importkey` to restore your wallet and funds, so keep two copies of it in separate places safely, so that if something happens to one, the other will not be subject to the same fate. It is important to have 2 copies of this. Imagine if you had mined 100 BTC back in 2009 and lost the Private Keys?!?!?!</p>
+<p><em><strong>6e.</strong></em> Back inside the Folder C:/users/%username%/AppData/Roaming/Komodo/PIRATE there is a file labelled “wallet.dat” We want to save a copy of this as well to each USB stick.</p>
+<figure><img src="{{ '/assets/img/blog/2019-03-15-pirateocean-wallet-guide/e93a1540a91bb6868a206452.webp' | relative_url }}" alt="Wallet.dat — Save this to the USB sticks — It will need to be updated if you add new addresses."><figcaption>Wallet.dat — Save this to the USB sticks — It will need to be updated if you add new addresses.</figcaption></figure>
+<p>This can also be used to restore a wallet that has had an issue. This is not as secure as the private key method above, so please perform both actions to ensure total safety of your funds.</p>
+<p>That is it! Your wallet is not only ready to use, but you have performed the advanced actions of securing your private keys so that if there is an issue with the computer or files in the future, you will still be able to access your funds from a fresh wallet install. You’re kind of a hacker, level 1 now!</p>
+<h2><strong>Receiving Funds</strong></h2>
+<p>Receiving ARRR from a payee is as simple as providing them with your address which begins with zs1. This is the address you can find in your “receiving z addresses” in the “File” tab.</p>
+<p>If you are using the Shopify plugin or the Wordpress plugin, each respective guide will show you how to input your receiving information to tie it to this wallet.</p>
+<p>You will go to the “File” tab, click receiving addresses. Copy your preferred zs1 address and send it to your payee. That is it! They will use that to send funds requested to your wallet. It should show up in approximately 1–5 minutes with another 10–20 minutes for confirmations to make it spendable.</p>
+<p>In the future we hope to have simple invoicing and QR code payments for said invoices. Be on the lookout for that!</p>
+<h2><strong>Sending Funds</strong></h2>
+<p>Sending ARRR to a recipient is simple.</p>
+<p><strong>A.</strong> You will first need their zs1 address from their wallet.</p>
+<p><strong>B</strong>. You will go to the Zsend tab</p>
+<img src="{{ '/assets/img/blog/2019-03-15-pirateocean-wallet-guide/65e41693127ef5a18c048cb9.webp' | relative_url }}" alt="Sending Funds · 18">
+<p><strong>C. </strong>In the top box choose which address you want to send from. Input the recipients address in the receiving box. Next enter the amount you want to send. At the bottom click send.</p>
+<img src="{{ '/assets/img/blog/2019-03-15-pirateocean-wallet-guide/fd8ccb96be327aa80ed148eb.webp' | relative_url }}" alt="Sending Funds · 19">
+<p><strong>D. </strong>A popup will appear asking you to confirm the amount to be sent and the address you are sending to. Always be sure to check the addresses twice as once it is sent, there is no going back. The wallet will automatically add the 0.0001 ARRR fee to the transaction.</p>
+<p><strong>E.</strong> (Optional) Until the function to share the wallet data is included in Zcash, you can save the OPID and TXID.</p>
+<img src="{{ '/assets/img/blog/2019-03-15-pirateocean-wallet-guide/fe9933cddbe54cfc7a2fa600.webp' | relative_url }}" alt="Sending Funds · 20">
+<img src="{{ '/assets/img/blog/2019-03-15-pirateocean-wallet-guide/b5a5314f16ada343e3a5cdab.webp' | relative_url }}" alt="Sending Funds · 21">
+<p>These are the records needed to share with users if you are interested in proving transactions. You can keep these in a separate excel spreadsheet or some other method to keep them in order.</p>
+<h2><strong>Optional guides for linking your Pirate Wallet to your Payment Portals</strong></h2>
+<p>Here is how you can <a href="https://medium.com/@PirateChain/piratechain-raises-anchor-on-the-shopify-plugin-6c5819726f07" rel="noopener noreferrer">link this to your Shopify Payment Plugin</a>.</p>
+<p>Here is how you can <a href="https://medium.com/piratechain/pirate-has-set-sail-with-the-veruspay-plugin-for-private-e-commerce-9fccf6f337e0" rel="noopener noreferrer">link this to your Wordpress Payment Plugin</a>.</p>
+<h2><strong>ALL DONE!</strong></h2>
+<p>You have Downloaded a wallet, secured it by saving your private keys and wallet.dat file. You have also learned how to send, and receive funds as well as how to track private funds and prove transactions with the OPID and TXID.</p>
+<p>Please stop by our discord if you have any more questions or specific needs with your setup. Our pirates are GLAD to help!</p>
+<p><a href="https://pirate.black/discord/" rel="noopener noreferrer">Join the Pirate Discord Server!</a></p>
+<p>Thank you for reading,</p>
+<p>Written by <a href="https://twitter.com/2ndOldest" rel="noopener noreferrer">FishyGuts @2ndoldest on Twitter</a> — @FishyGuts#5085 on discord</p>
+<p><strong>Follow PirateChain on Social Media!</strong></p>
+<p><a href="https://twitter.com/PirateChain" rel="noopener noreferrer">Twitter</a></p>
+<p><a href="https://www.instagram.com/piratechain" rel="noopener noreferrer">Instagram</a></p>
+<p><a href="https://www.reddit.com/r/PirateChain" rel="noopener noreferrer">Reddit</a></p>
+<p><a href="https://www.facebook.com/PirateChain/" rel="noopener noreferrer">Facebook</a></p>

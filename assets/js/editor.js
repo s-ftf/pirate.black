@@ -1,5 +1,5 @@
 import { signIn, signOut } from './github-auth.js';
-import { documentId, postId, metadata, photo, photoName, renderBody, maxBytes, maxUploads, checkImageCount, check, linkURL } from './article.mjs';
+import { documentId, postId, metadata, photo, photoName, renderBody, maxBytes, maxUploads, introductionLimit, checkImageCount, check, linkURL } from './article.mjs';
 import { choosePhoto, registerEmbeds } from './editor-images.js';
 import { editBlock, readTable, readVideo, registerBlocks } from './editor-blocks.js';
 import { showSwapDiagram } from './swap-diagram.js';
@@ -12,7 +12,7 @@ const edit = query.get('edit');
 const docs = query.get('type') === 'document';
 const kind = docs ? 'documents' : 'blog';
 const deleting = docs && !!edit && query.get('action') === 'delete';
-const archived = !docs && edit && query.get('legacy') === '1';
+const wordpress = !docs && edit && query.get('legacy') === '1';
 const collection = $('#collection');
 const wallet = $('#wallet-title');
 const requested = docs && !edit ? query.get('collection') || '' : '';
@@ -23,6 +23,7 @@ const draftKey = settings.base + ':' + kind + '-draft:' + draftId;
 const folder = settings.base + '/assets/img/' + kind + '/' + edit + '/';
 const imageURL = src => photoName.test(src) ? folder + src : src;
 const form = $('#article-form');
+const summary = $('#summary');
 const status = $('#save-status');
 const error = $('#form-error');
 const preview = $('#preview');
@@ -35,7 +36,7 @@ let editor, cover, published, original = null, saveTimer, token, widget, pending
 // Fail closed on unfamiliar markup instead of silently losing a manual edit.
 async function readPublished() {
   check(edit && (docs ? documentId : postId).test(edit), 'Invalid page address.');
-  const slug = archived ? edit.slice(11) : edit;
+  const slug = wordpress ? edit.slice(11) : edit;
   const response = await fetch(settings.base + '/' + kind + '/' + slug + '/', {cache: 'no-cache'});
   check(response.ok, 'Could not load this page. Go back and try again.');
   const document = new DOMParser().parseFromString(await response.text(), 'text/html');
@@ -104,6 +105,7 @@ async function readPublished() {
   const image = story.querySelector('.cover');
   return {
     ...group,
+    lang: story.lang || 'en',
     original: {id: edit, sha: story.dataset.revision},
     title: story.querySelector('h1').textContent,
     author: story.querySelector('.author').textContent,
@@ -117,7 +119,7 @@ async function readPublished() {
 function article() {
   return {
     original, title: $('#headline').value, author: published?.author || account?.login || 'GitHub contributor',
-    description: $('#summary').value, tags: $('#tags').value.split(',').map(tag => tag.trim()).filter(Boolean),
+    description: summary.value, tags: $('#tags').value.split(',').map(tag => tag.trim()).filter(Boolean),
     cover, ops: editor.getContents().ops
   };
 }
@@ -141,12 +143,13 @@ function showCover(value) {
 
 function showArticle(value) {
   original = value?.original || null;
+  $('#headline').lang = summary.lang = editor.root.lang = $('#review .story').lang = published?.lang || 'en';
   if (docs && !published?.wallet) {
     collection.value = value?.collection ?? published?.collection ?? initialCollection;
     if (collection.selectedIndex === -1) collection.selectedIndex = 0;
   }
   $('#headline').value = value?.title || '';
-  $('#summary').value = value?.description || '';
+  summary.value = value?.description || '';
   $('#author').value = published?.author || account?.login || '';
   $('#tags').value = value?.tags.join(', ') || '';
   showCover(value?.cover || null);
@@ -156,6 +159,7 @@ function showArticle(value) {
 }
 
 function stats() {
+  $('#summary-count').textContent = summary.value.length + ' / ' + summary.maxLength;
   const words = editor.getText().match(/\S+/g)?.length || 0;
   const existingPhotos = editor.root.querySelectorAll('figure img[data-name]').length;
   const existingInline = existingPhotos + editor.root.querySelectorAll('img.article-emoji').length;
@@ -233,7 +237,7 @@ function initEditor() {
   registerBlocks();
   editor = new Quill('#editor', {
     theme: 'snow',
-    placeholder: 'Start writing…',
+    placeholder: docs ? 'Start writing…' : 'Continue where your introduction ends…',
     formats: ['header', 'bold', 'italic', 'underline', 'strike', 'code', 'script', 'link', 'blockquote', 'list',
       'photo', 'divider', 'table', 'youtube', 'emoji'],
     modules: {
@@ -254,7 +258,8 @@ function initEditor() {
       }
     }
   });
-  editor.root.setAttribute('aria-label', docs ? 'Document body' : 'Article body');
+  editor.root.setAttribute('aria-labelledby', 'body-label');
+  editor.root.setAttribute('aria-required', 'true');
   editor.root.setAttribute('role', 'textbox');
   editor.root.setAttribute('aria-multiline', 'true');
   $('#undo').onclick = () => editor.history.undo();
@@ -299,7 +304,6 @@ function review(forSubmission) {
   $('#review h1').textContent = input.title || 'Untitled';
   $('#review .author').textContent = input.author || 'Author';
   $('#review .summary').textContent = input.description;
-  $('#review .summary').hidden = Boolean(archived);
   $('#review time').hidden = docs;
   if (docs) {
     const group = published?.wallet ? wallet : collection;
@@ -314,7 +318,7 @@ function review(forSubmission) {
     return span;
   }));
   const image = $('#review .cover');
-  image.hidden = !input.cover || (archived && html.includes(imageURL(input.cover.src)));
+  image.hidden = !input.cover || (!docs && html.includes(imageURL(input.cover.src)));
   if (input.cover) {
     image.src = imageURL(input.cover.src);
     image.alt = input.cover.alt;
@@ -519,9 +523,14 @@ function openPreview(forSubmission) {
 }
 
 async function start() {
+  summary.maxLength = docs ? 300 : introductionLimit;
   if (docs) {
     $('#headline').placeholder = 'Document title';
     $('#headline').setAttribute('aria-label', 'Document title');
+    $('#summary-label').textContent = 'Summary';
+    summary.placeholder = 'A short summary for readers…';
+    $('#summary-help').textContent = 'Shown below the title and in the document library.';
+    $('#body-label').textContent = 'Document body';
     document.title = 'Document editor | Pirate Chain';
     $('.editor-heading h1').textContent = 'New document';
   }

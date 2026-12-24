@@ -16,7 +16,7 @@ Maintainers with repository write access can use [Manage wiki](https://s-ftf.git
 
 The library includes technical references adapted from [PirateNetwork/pirate-docs](https://github.com/PirateNetwork/pirate-docs). The [documentation license](documents/pirate-docs-LICENSE.txt) and [Stashi screenshot license](documents/stashi-LICENSE.txt) are included with the site.
 
-[Submission service setup and maintenance](worker/README.md) · [WordPress migration and image recovery](worker/wordpress.md) · [Atom feed](https://s-ftf.github.io/pirate.black/feed.xml)
+[Submission service setup and maintenance](worker/README.md) · [WordPress migration and image recovery](worker/wordpress.md) · [Medium archive](worker/medium.md) · [Atom feed](https://s-ftf.github.io/pirate.black/feed.xml)
 
 ## Run locally
 

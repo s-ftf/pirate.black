@@ -1,0 +1,107 @@
+---
+layout: post
+title: "How to mine Pirate step-by-step with GPU`s and ASIC`s"
+author: "Chris"
+description: "Here’s how Pirate miners set up Agama in 2018, activated the coin and connected their GPUs or ASICs to a mining pool."
+tags: ["ARRR","GPU","Bitcoin","Mining","Pirates"]
+image: "/assets/img/blog/2018-08-22-how-to-mine-pirate-step-by-step-with-gpu-s-and-asic-s/efa8da4c41e4d1ba8606e499.webp"
+image_alt: "How to mine Pirate step-by-step with GPU`s and ASIC`s"
+---
+<img src="{{ '/assets/img/blog/2018-08-22-how-to-mine-pirate-step-by-step-with-gpu-s-and-asic-s/efa8da4c41e4d1ba8606e499.webp' | relative_url }}" alt="How to mine Pirate step-by-step with GPU`s and ASIC`s">
+<p>This guide will help you to start mining Pirate with your GPU`s and ASIC`s and feel the joy of staying anonymous from the start to the end</p>
+<p><strong>Let’s Dive right in!</strong></p>
+<p>Download the latest <a href="https://pirate.black/wallets/" rel="noopener noreferrer">Agama</a> wallet and extract it to a random directory.</p>
+<p>If you choose the Agama Installer, the Agama App will guide you through the process or you can compile the wallet yourself from the source code of course.</p>
+<p>Double-click on the Agama App (the installer made an Icon on your Desktop)</p>
+<img src="{{ '/assets/img/blog/2018-08-22-how-to-mine-pirate-step-by-step-with-gpu-s-and-asic-s/ebffb5a6c9ec3219921eeab9.webp' | relative_url }}" alt="How to mine Pirate step-by-step with GPU`s and ASIC`s · 2">
+<p>Currently the only option to activate Pirate in the wallet is through the Quick Access tab.</p>
+<p>Click on <em>Activate Coin</em></p>
+<img src="{{ '/assets/img/blog/2018-08-22-how-to-mine-pirate-step-by-step-with-gpu-s-and-asic-s/91f559ae1a30c163fc59a70c.webp' | relative_url }}" alt="How to mine Pirate step-by-step with GPU`s and ASIC`s · 3">
+<p>Search in the Drop-down menu for <em>Pirate</em></p>
+<img src="{{ '/assets/img/blog/2018-08-22-how-to-mine-pirate-step-by-step-with-gpu-s-and-asic-s/55fe53e4dfe708485bc7ed8c.webp' | relative_url }}" alt="How to mine Pirate step-by-step with GPU`s and ASIC`s · 4">
+<p>You can save the current selection for easier access or if you want to activate more coins at once besides Pirate in the future through the Drop-down menu beside the “<em>+ Icon”</em></p>
+<img src="{{ '/assets/img/blog/2018-08-22-how-to-mine-pirate-step-by-step-with-gpu-s-and-asic-s/6af53ee1620a45e0799f5e3f.webp' | relative_url }}" alt="How to mine Pirate step-by-step with GPU`s and ASIC`s · 5">
+<p>When you have chosen your selection, hit Activate Coin</p>
+<p>The wallet will open <em>Komodod</em> in the background and depending on your Firewall settings, a window will pop up were the Firewall will ask you, if you trust the program and if you would allow the program to open up connections and connect to other peers. As the wallet is safe to use of course, you may proceed.</p>
+<img src="{{ '/assets/img/blog/2018-08-22-how-to-mine-pirate-step-by-step-with-gpu-s-and-asic-s/23dcef8443d7b362b802dff8.webp' | relative_url }}" alt="How to mine Pirate step-by-step with GPU`s and ASIC`s · 6">
+<p>As Pirate is only available in Native Mode, the wallet will download the whole blockchain data to the disk. This process will take some time, depending on your hardware and connection speed. The wallet will show you the progress in % and the current block count.</p>
+<p>— — — — —</p>
+<p>To speed up the Synchronization process, you can download the latest Pirate bootstrap <a href="https://bootstrap.0x03.services/pirate/ARRR.html" rel="noopener noreferrer">here</a> → go to<em> %appdata% → Komodo → Pirate</em> and extract the files into this folder. Please close the Agama App before you go through this process and open it like described above after it.</p>
+<p>— — — — —</p>
+<p>You´ll need a new unique receiving Z-address, where your mining rewards will get sent to.</p>
+<p>Next click on the <em>receive tab</em>.</p>
+<img src="{{ '/assets/img/blog/2018-08-22-how-to-mine-pirate-step-by-step-with-gpu-s-and-asic-s/849af456553b15a3945b6ae5.webp' | relative_url }}" alt="How to mine Pirate step-by-step with GPU`s and ASIC`s · 7">
+<p>In this tab, click on <em>Get New Address</em> → <em>Private (Z) Address</em></p>
+<p>A new receiving address will get added to your wallet.</p>
+<p>Rember your address, you´ll need it shortly.</p>
+<p><em><strong>Guide for ASIC</strong></em></p>
+<img src="{{ '/assets/img/blog/2018-08-22-how-to-mine-pirate-step-by-step-with-gpu-s-and-asic-s/9f0ce45ed510dc4c18d6a6ee.webp' | relative_url }}" alt="How to mine Pirate step-by-step with GPU`s and ASIC`s · 8">
+<p>There are currently 3 ASIC`s on the market, each with their own specifications.</p>
+<p>Bitmain Z9 mini</p>
+<p>Advertised Hashrate: 10 kSol/s</p>
+<p>Overclocked Hashrate: Depending on the Batch, around 13–17 kSol/s</p>
+<p>Bitmain Z9</p>
+<p>Advertised Hashrate: 41 kSol/s</p>
+<p>Overclocked/adjusted Hashrate (3rd Party): around 50–60 kSol/s</p>
+<p>Innosilicon A9 Master</p>
+<p>Advertised Hashrate: 50 kSol/s</p>
+<p>I will guide you through the set up of an Bitmain Equihash miner, the guide is also applicable to the Z9 master, but it has a different management console than Bitmain`s.</p>
+<p>Setup your ASIC and start it as it says in the miner manual.</p>
+<p>To find the internal <em>IP address</em> of you miner you can download an IP-scanner <a href="https://www.advanced-ip-scanner.com/" rel="noopener noreferrer">here</a>.</p>
+<p>Type in the <em>IP address</em> in your browser and a popup will be shown, where you have to type in your username and password (in case of the Bitmain ASIC, its usual <em><strong>Root</strong></em> as username and <em><strong>Root</strong></em> as password)</p>
+<p>You now have access to the control panel</p>
+<img src="{{ '/assets/img/blog/2018-08-22-how-to-mine-pirate-step-by-step-with-gpu-s-and-asic-s/d164b6ecd2586cb965356858.webp' | relative_url }}" alt="How to mine Pirate step-by-step with GPU`s and ASIC`s · 9">
+<p>To start earning those sweet sweet anonymous ARRR, you have to click on the <em><strong>Miner Configuration</strong></em> tab</p>
+<img src="{{ '/assets/img/blog/2018-08-22-how-to-mine-pirate-step-by-step-with-gpu-s-and-asic-s/2d4b8eb0402c05c1cc96e3ac.webp' | relative_url }}" alt="How to mine Pirate step-by-step with GPU`s and ASIC`s · 10">
+<p><em><strong>URL:</strong></em> The pool website:Port (scroll down for a list of pools)</p>
+<p><em><strong>Worker:</strong></em> Your Pirate address</p>
+<p><em><strong>Password:</strong></em> leave blank if unspecified by the pool operator</p>
+<img src="{{ '/assets/img/blog/2018-08-22-how-to-mine-pirate-step-by-step-with-gpu-s-and-asic-s/7c6f6c951254866169ed6bd8.webp' | relative_url }}" alt="How to mine Pirate step-by-step with GPU`s and ASIC`s · 11">
+<p>There are several pools to choose from.</p>
+<p>Please check</p>
+<p><a href="https://miningpoolstats.stream/pirate" rel="noopener noreferrer">https://miningpoolstats.stream/pirate</a></p>
+<p>for the current list of active pools.</p>
+<p>Click <em>Apply</em> — the miner will restart and start hashing on the specified pool in a couple of minutes</p>
+<p>You can check the current/average Hashrate, uptime, temperatur and most important, the connection to the pool under the <em><strong>Miner status</strong></em> tab</p>
+<img src="{{ '/assets/img/blog/2018-08-22-how-to-mine-pirate-step-by-step-with-gpu-s-and-asic-s/81604b64d8fee952271dd4dc.webp' | relative_url }}" alt="How to mine Pirate step-by-step with GPU`s and ASIC`s · 12">
+<p>You can check your current earnings and hashrate on the most pools itself with your pirate address → Pool website → Worker Stats → Worker lookup → copy paste your pirate address</p>
+<p><em><strong>Guide for GPU</strong></em></p>
+<img src="{{ '/assets/img/blog/2018-08-22-how-to-mine-pirate-step-by-step-with-gpu-s-and-asic-s/72e9e4b199328494016c129d.webp' | relative_url }}" alt="How to mine Pirate step-by-step with GPU`s and ASIC`s · 13">
+<p>There are a lot of miner-programs that you can use for the equihash algorithm, which the Pirate blockchain is built is built on:</p>
+<p>- <a href="https://bitcointalk.org/index.php?topic=2021765.0" rel="noopener noreferrer">DSTM</a></p>
+<p>- <a href="https://github.com/nanopool/ewbf-miner/releases" rel="noopener noreferrer">EWBF</a></p>
+<p>- <a href="https://bminer.me/" rel="noopener noreferrer">BMiner</a></p>
+<p>- <a href="https://bitcointalk.org/index.php?topic=4724735.0" rel="noopener noreferrer">Lolminer for AMD</a></p>
+<p>(to name just a few)</p>
+<p>Which miner you choose is up to you, you can try all and settle down on the one, which suites you the most or where you got more rewards.</p>
+<p>Download one of these to your computer and don’t worry, they will be safe to run, despite the virus warnings that will show up later on. Just click “Run Anyway” when prompted. Download one and extract everything to your preferred folder.</p>
+<img src="{{ '/assets/img/blog/2018-08-22-how-to-mine-pirate-step-by-step-with-gpu-s-and-asic-s/7c6f6c951254866169ed6bd8.webp' | relative_url }}" alt="How to mine Pirate step-by-step with GPU`s and ASIC`s · 14">
+<p>There are several pools to choose from.</p>
+<p>Please check</p>
+<p><a href="https://miningpoolstats.stream/pirate" rel="noopener noreferrer">https://miningpoolstats.stream/pirate</a></p>
+<p>for the current list of active pools.</p>
+<p>What you need from the mining pool website are a few things…</p>
+<ul>
+<li>Server — Find one in your region (EU, Asia, USA)</li>
+<li>Port — “Eg. 8888” Different pools sometimes use different ports for different difficulties depending on your rig. This info can be found on the front page of the mining pool website or the “getting started” page.</li>
+<li>Rig ID (optional) — Some pools allow a rig ID, this allows you as a miner to identify different rigs on the same pool. You can assign any rig id after your address by entering &#123;Your Pirate address}.ARRR1 or whatever you want your rig to appear as on the website.</li>
+</ul>
+<p>We will use EWBF miner as an example for the configuration. If you want to use another miner, you have to adjust the settings for the specific miner.</p>
+<p>We need to go in the folder you extracted your miner to. Inside this folder, right click and create a new text document.</p>
+<p>In that document, you will need to type the following for EWBF:</p>
+<p>zm — -server &#123;Enter the regional server from the mining pool you chose}</p>
+<p>- -port &#123;Port number from the mining pool}</p>
+<p>- -user &#123;YourPirateAddressHere.YourRigName}</p>
+<p>- -color &#123;leave blank}</p>
+<p>Now, <em>“save as”</em> and give it a file name and at the end type <em>.bat</em> so for example <em>GPUPirate.bat</em>, then below that change it from text document to all files in the dropdown.</p>
+<p>Click <em>save</em>.</p>
+<p>Now, a new file should appear in your miner folder with some gears on it and the name you just gave it.</p>
+<p>Clicking this should take you to the miner screen and you are off and running!</p>
+<p>If you have any questions, please feel free to comment below.</p>
+<p>Most times, there is a example batch file in the download folder of the miner. Just replace the example inputs with your inputs, save it and you are also good to go.</p>
+<p>Please visit the <a href="https://discord.gg/gumTXaz" rel="noopener noreferrer">Komodo discord</a>, if you need further help, have suggestions for other guides or just want to talk about Pirate stuff with us. ARRR ,)</p>
+<p>If you found this guide helpful please give us a 👏 or drop us a comment below.</p>
+<p><em><strong>Website: </strong></em><a href="https://pirate.black/" rel="noopener noreferrer">https://pirate.black/</a></p>
+<p><em><strong>Telegram:</strong></em> <a href="https://t.me/piratechain/" rel="noopener noreferrer">https://t.me/piratechain/</a></p>
+<p><em><strong>Reddit:</strong></em> <a href="https://www.reddit.com/r/piratechain" rel="noopener noreferrer">https://www.reddit.com/r/piratechain</a></p>
+<p><em><strong>Twitter: </strong></em><a href="https://twitter.com/PirateChain" rel="noopener noreferrer">https://twitter.com/PirateChain</a></p>

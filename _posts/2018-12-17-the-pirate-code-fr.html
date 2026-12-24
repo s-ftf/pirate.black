@@ -1,0 +1,225 @@
+---
+layout: post
+title: "The Pirate Code"
+author: "Le Chiffre"
+description: "Le livre blanc de Pirate expose les raisons du choix des adresses protégées pour les paiements en ARRR et le rôle de Komodo dans la sécurité du réseau."
+tags: ["Livre Blanc","Blockchain","International","Pirates","White Papers"]
+image: "/assets/img/blog/2018-12-17-the-pirate-code-fr/789569178fd31a12053a85b3.webp"
+image_alt: "Source : https://cryptonote.org/inside#untraceable-payments"
+---
+<h3>WhitePaper</h3>
+<h3>Résumé</h3>
+<p>Une cryptomonnaie entièrement privée ainsi qu’une blockchain provenant de l’écosystème de Komodo. Pirate résout le problème de fongibilité de Zcash par l’élimination de la fonctionnalité de transaction des adresses transparentes dans sa blockchain, qui rend l’usage privé “infaillible”. Ce procédé permet à l’utilisateur de disposer d’une base de pièce entièrement shielded dans Pirate chain. En utilisant constamment la technologie “zk-SNARK”, les pièces de monnaie Pirate ne laissent aucune trace des métadonnées d’utilisateur dans sa blockchain. Toutes les transactions sortantes autre que les récompenses de blocs de minage et les transactions notariales sont envoyées dans des adresses Sapling blindées, ce qui maximise l’efficacité et l’efficience de la chaîne. Pirate utilise l’algorithme de consensus Equihash PoW provenant de Zcash, avec une couche de sécurité supplémentaire de la preuve de travail retardée de Komodo (dPoW), qui lui fournit une qualité supérieure à celle du BTC sur le niveau de sécurité de la blockchain Pirate.</p>
+<p><em>L’avenir des paiements privés décentralisés est là.</em></p>
+<h3>SOMMAIRE</h3>
+<p>5. Le code Pirate</p>
+<p>5. La mission de PIRATE</p>
+<p>5. Propositions de valeur</p>
+<p>6. Pourquoi mettre l’accent sur la protection de la vie privée</p>
+<p>6. L’équipe</p>
+<p>7. Introduction</p>
+<p>7. Cryptomonnaie</p>
+<p>7. Vie privée</p>
+<p>7. Principaux inconvénients illustrés du paiement décentralisé actuel Protocoles</p>
+<p>7. Monero Ring CT signature schéma</p>
+<p>9. L’implantation des adresses protégées de Zcash et les types de dépenses</p>
+<p>10. Notre solution</p>
+<p>11. La PIRATE chain : Confidentialité, fongibilité et sécurité</p>
+<p>11. 29 août 2018 — L’appel de l’anonymat total</p>
+<p>11. Komodo — Zcash fork — zk-SNARKs</p>
+<p>11. Komodo Asset chains</p>
+<p>12. Z-transactions forcées</p>
+<p>12. Delayed Proof-of-Work : Maximum de sécurité et de flexibilité</p>
+<p>12. Qu’est ce que le Delayed Proof-of-Work ?</p>
+<p>13. Quels sont les mécanismes derrière le Delayed Proof-of-Work ?</p>
+<p>14. Exemples d’attaques sur les blockchains</p>
+<p>15. L’intégration et l’activation de Sapling</p>
+<p>15. L’intégration Sapling</p>
+<p>15. La migration vers Sapling</p>
+<p>16. Caractéristiques techniques</p>
+<p>17. TOR support</p>
+<p>17. Support des échanges décentralisé</p>
+<p>18. Feuille de route</p>
+<p>19. Le guide PIRATE</p>
+<p>19. A bord dans PIRATE</p>
+<p>19. Acheter et échanger PIRATE</p>
+<p>19. Réseaux sociaux</p>
+<p>20. Code source et wallets</p>
+<p>21. Références</p>
+<h2>Le code PIRATE</h2>
+<h3><strong>La mission de PIRATE</strong></h3>
+<p>La mission de Pirate est de préserver la vie privée financière des gens dans un système dominé par la transparence des transactions.</p>
+<h3><strong>Proposition de valeur</strong></h3>
+<p><em>Toutes les transactions de la chaîne Pirate sont privées par défaut.</em></p>
+<p>Cela atténue les problèmes de fongibilité que de nombreuses cryptomonnaies possèdent avec l’option de protection de la vie privée dans leur protocole. Ce protocole privée permet aux utilisateurs avec plus d’assurance qu’aucune autorité seront en mesure de “souillés” vos fonds en raison des transactions précédentes, actuellement et dans le futur.</p>
+<p><em>Le coin Pirate est totalement décentralisé</em></p>
+<p>Il n’y a pas de troisième partie qui se charge de vos fonds, à aucun moment. Les transactions privées sont confirmées de manière fiable sur la blockhain ce qui signifie que vous n’avez pas besoin d’une tierce partie pour vérifier que vos transactions sont valides, le code Pirate s’en charge pour vous.</p>
+<p><em>Pirate permet un transfert de valeur sûr et rapide.</em></p>
+<p>La chaîne Pirate est sécurisée par un mécanisme plus difficile à crack que le Bitcoin, il s’appelle le “delayed Proof-Of-Work” (dPoW). Les frais d’utilisation sont très peu élevé aussi bien pour le client que le fournisseur. De plus, il n’y a aucune possibilité de frauduleux “chargebacks”, aucun fonds erroné pour les périodes de vérification, les transactions sont confirmées et sécurisées en quelques minutes. Ces caractéristiques peuvent sauver les commerçants et les vendeurs à travers le monde en supprimant les frais de transactions.</p>
+<p><em>Pirate utilise le protocole de confidentialité le plus strict.</em></p>
+<p>Le protocole de protection de la vie privée zk-SNARKS, très avancé et respecté, permet de ne pas exiger que les données de vos transactions soient visibles par le public. Ceci est considéré par beaucoup de développeurs comme l’une des plus importantes et efficaces méthodes pour cacher vos données financières sur la Blockchain.</p>
+<h3>Pourquoi mettre l’accent sur la vie privée ?</h3>
+<p><em>Les crypto offrent de nombreux avantages aux utilisateurs et aux entreprises, mais cela ne devrait pas se faire au détriment de la confidentialité financière.</em></p>
+<p>Aujourd’hui, les monnaies FIAT sont déjà en train de faire un exode massif vers les systèmes digitaux (Japparova en Rupeika-Apoga 2017). La crypto a montré qu’il pouvait offrir de nombreux avantages pour les entreprises, tels que des économies de coûts en termes d’honoraires et notamment la vitesse de transaction. A notre avis, les utilisateurs méritent leur confidentialité dans leurs transactions.</p>
+<p><em>Pourquoi montrer au propriétaire du magasin la taille de votre patrimoine ou vos habitudes de consommation ?</em></p>
+<p>La confidentialité financière peut donc être nécessaire pour toutes les parties qui veulent accepter la cryptomonnaie, comme les vendeurs, les distributeurs, les commerçants, les acheteurs, les fournisseurs, les prestataires de services et les clients. Les entreprises peuvent assurer à leur clients et à elles-mêmes que les deux parties de la transaction bénéficieront de la meilleure combinaison de confidentialité, de rapidité et de réduction des coûts grâce à l’utilisation de Pirate.</p>
+<h3>L’équipe</h3>
+<p><em>En tant que véritable cryptomonnaie décentralisé, Pirate accueille les développeurs et les contributeurs ayant toutes sortes de compétences.</em></p>
+<p>Déjà plus de 30 contributeurs ont aidé à la croissance et au développement de Pirate Chain depuis ses débuts. Les développeurs travaillent en équipe de manière cohérente pour apporter les connaissances et l’expérience de toutes les parties dans la crypto-sphère. Dans notre groupe diversifié, il y a toujours une personne qui sait comment accomplir une tâche nécessaire, ou une personne qui a un lien avec quelqu’un qui le peut.</p>
+<p>Pirate à réalisé de nombreuses premières innovations dans l’industrie de la cryptomonnaie en matière de protection de la vie privée (voir roadmap) et Pirate continuera à travailler avec des tiers sur des techniques innovantes afin de faciliter la protection de la vie privée pour tous.</p>
+<h2>Introduction</h2>
+<h3>Cryptomonnaie</h3>
+<p>Depuis la publication du célèbre livre blanc écrit par Satoshi Nakamoto en 2008, Bitcoin est devenu un actif numérique de plusieurs milliards de dollars. Un certain nombre d’autres cryptomonnaies ont vu le jour depuis lors, tentant de combler le vide d’une pléthore de cas d’utilisation, avec leurs propres communautés respectives. L’utilisation des cryptomonnaies comme moyen de paiement est l’un des cas d’utilisation les plus populaires et aussi le but principal pour lequel Satoshi a écrit le livre blanc. L’objectif de Bitcoin est de permettre à chacun de transférer de la valeur n’importe où dans le monde, à tout moment et instantanément, en utilisant une connexion internet de manière “peer-to-peer”. Bitcoin utilise un grand livre distribué pour faciliter et enregistrer les transactions dont la véracité est déterminée par l’algorithme de consensus preuve du travail. (PoW).</p>
+<h3>Confidentialité</h3>
+<p>L’une des grandes préoccupations concernant l’utilisation de cette technologie est la capacité des observateurs à analyser votre comportement de dépense et votre situation financière (Moser 2013). Cela compromet grandement la confidentialité financière de l’utilisateur. Un certain nombre de protocoles de cryptomonnaie ont été développés afin d‘améliorer les aspects de confidentialité du Bitcoin. Les protocoles les plus notables qui ont été développés jusqu’à présent sont CryptoNote (Van Saberhagen 2013) et ZeroCash (Sasson et al.2014). Le premier protocole utilise les “Ring confidential signatures”, tandis que le second utilise le “zero-knowledge proofs” pour obscurcir les transactions et les soldes de comptes, plus de détail à ce sujet par la suite. Les deux protocoles ont leurs avantages et leurs inconvénients. Ce livre blanc traite de la façon dont Pirate (ARRR) tente d’améliorer l’aspect de la confidentialité des paiement décentralisés actuels.</p>
+<h3><strong>Principaux inconvénient des protocoles de paiement décentralisé actuels.</strong></h3>
+<p><strong>Monero Ring CT signatures scheme</strong></p>
+<p>Monero est un fork de Bytecoin basée sur le protocole CryptoNote qui utilise un schéma de Ring Signature dans ses transactions combiné avec des stealth addresses, des adresses uniques aléatoires pour chaque transaction au nom du destinataire. Les Ring Signatures rendent de plus en plus difficile la traçabilité de l’expéditeur en fonction de la taille de la Ring. Toutefois, cela laisse aux parties la possibilité d’analyser les données disponibles à l’aide d’outils d’analyse sophistiqués, maintenant ainsi qu’à l’avenir.</p>
+<p>En raison de l’utilisation des Ring Signatures, l’analyse de la blockchain Monero est difficile, comme le montre la figure 1.</p>
+<img src="{{ '/assets/img/blog/2018-12-17-the-pirate-code-fr/789569178fd31a12053a85b3.webp' | relative_url }}" alt="Source : https://cryptonote.org/inside#untraceable-payments">
+<p><em>Source : </em><a href="https://cryptonote.org/inside#untraceable-payments" rel="noopener noreferrer"><em>https://cryptonote.org/inside#untraceable-payments</em></a></p>
+<p>Il est de plus en plus difficile de trouver le bon expéditeur avec des Ring de plus grande taille. La taille de la Ring est le nombre total de signataires possibles, y compris le vôtre, ce qui détermine à son tour la complexité et la difficulté de trouver “la réelle sortie”. Un numéro de taille de Ring plus élevé assure donc un niveau d’intimité plus élevé qu’un numéro plus bas. Cependant, il n’est pas conseillé de réutiliser un numéro de taille de Ring reconnaissable pour ne pas se démarquer des autres transactions [3].</p>
+<p>Le problème fondamental des méthodes de mélange de pièces est que les données de transaction ne sont pas cachées par le cryptage. RingCT est un système de dissociation où l’information est encore visible dans la blockchain. Gardez à l’esprit qu’une vulnérabilité pourrait être découverte à un moment donné dans le futur, ce qui permet la traçabilité puisque la blockchain de Monero fournit un enregistrement de chaque transaction qui a eu lieu.</p>
+<h3>L’implantation des adresses protégées de Zcash et les types de dépenses</h3>
+<p>Zcash, une implémentation du système de paiement anonyme décentralisé ZeroCash, ajouté à un cela un système de paiement sécurisé par le zero-knowledge (zk-SNARK) au système de paiement transparent existant utilisé par Bitcoin (Hopwood et al. 2016). L’utilisation de paiements shielded ou non-shielded est laissée au libre choix de l’utilisateur. Le pourcentage de transactions shielded est supposé augmenter car la récente mise en oeuvre de “Sapling” par Zcash ne rend le traitement des transactions shielded qu’une fraction plus intensif en calcul que celui des transactions non-shielded (Bowe 2017). Malheureusement, le pourcentage relativement élevé de transaction et de soldes non-shielded nuit à la fongibilité des pièces car il est possible de lier des transactions lors d’activités de paiement “privées” et donc éventuellement de les relier au mélange des pièces. C’est notamment le cas lors d’une “transaction aller-retour”, c’est à dire, l’envoi du nombre exact de pièce d’une adresse transparente (t-addr) à une adresse shielded (z-addr) et de retour à une autre adresse transparente (Quesnelle 2017). Nous nous référons dans ce papier à ce phénomène comme le “problème de fongibilité”.</p>
+<img src="{{ '/assets/img/blog/2018-12-17-the-pirate-code-fr/1d6147ec8136da1d1702cf4c.webp' | relative_url }}" alt="Figure 2 à 4 options pour dépenser du Zcash. Source : https://z.cash/blog/sapling-transaction-anatomy/">
+<p><em>Figure 2 à 4 options pour dépenser du Zcash. Source : </em><a href="https://z.cash/blog/sapling-transaction-anatomy/" rel="noopener noreferrer"><em>https://z.cash/blog/sapling-transaction-anatomy/</em></a></p>
+<p>Comme le montre la Figure 2, les utilisateurs de Zcash ont la possibilité d’effectuer 4 types différents de transactions dans le protocole Zcash actuel. Le fait de pouvoir envoyer une adresse publique à une adresse protégée et vice versa met grandement en danger la fongibilité des pièces de monnaie. Il est possible d’identifier des modèles de mélange de pièces parmi les différents types de transactions lorsque les utilisateurs renvoient des pièces à des adresses transparentes, comme c’est le cas dans les cas suivantes : les “ transactions aller-retour “, car il a été démontré que ce comportement présente une forte capacité de liaison (Quesnelle 2017).</p>
+<p>Les mises à niveau de performance de Sapling ont malheureusement un coût en termes de confidentialité car les transactions Sapling révèlent plus de métadonnées que les “ anciennes “ opérations “JoinSplit”. Les transactions en pointillés indiquent le nombre d’entrées et de sorties utilisées. Cette fonctionnalité augmente les options permettant de différencier les types de transaction, d’analyser les données de transaction et éventuellement d’identifier le comportement lié au mixage.</p>
+<p>Pour réduire ou éliminer ce risque, il est important soit de réduire l’utilisation d’adresses transparentes, soit de simplement les désactiver dès le début dans une nouvelle chaîne de blocage telle que Pirate.</p>
+<h3>Notre solution</h3>
+<p>Pirate a pour objectif d’améliorer considérablement la confidentialité et la sécurité de Monero et de résoudre le “problème de fongibilité” de Zcash. Pour ce faire, la chaîne Pirate n’accepte que les transactions blindées “Sapling” (z-tx), à l’exception des récompenses minières et des notaires, comme expliqué dans la section dPoW. De plus, la chaîne Pirate est sécurisée par le mécanisme de preuve du travail retardé, ce qui rend ses caractéristiques de confidentialité et de sécurité actuellement inégalées dans l’industrie de la blockchain en comparaison aux pièces de confidentialité existantes.</p>
+<h2>La PIRATE chain : Confidentialité, fongibilité et sécurité</h2>
+<h3>29 août 2018 — L’appel de l’anonymat total</h3>
+<p>Pirate a commencé le 29 août en Discorde comme une idée d’une pièce 100% zk-SNARKS. Le travail de développement de jl777c sur les asset chain de Komodo, a permis de renforcer l’utilisation des transactions protégées en ajustant les paramètres de l‘asset chain dans une nouvelle asset chain (Grewal 2018). Une asset chain est un fork de Komodo qui devient une véritable Blockchain indépendante.</p>
+<p>Pirate a d’abord commencé comme une expérience pour observer si les z-transactions forcées fonctionneraient, mais la communauté a rapidement réalisé son potentiel après que jl777c ait implémenté avec succès la preuve du travail retardée, rendant Pirate totalement opérationnel.</p>
+<h3>Komodo — Fork Zcash — zk-SNARKs</h3>
+<p>Pirate est une asset chain de l’écosystème de la plate-forme Komodo. Le projet Komodo se concentre sur l’autonomisation des entrepreneurs de la blockchain et de l’utilisateur moyen de cryptomonnaie avec la liberté et la facilité d’utilisation grâce à la technologie de la blockchain (Lee 2018). Komodo a commencé comme un fork de la très populaire pièce de monnaie de confidentialité, Zcash. Le projet Zcash lui-même est un fork du Bitcoin. Ainsi, toutes les fonctionnalités conçues par Satoshi Nakamoto dans le protocole Bitcoin sont également disponibles dans Komodo qui conserve les mêmes caractéristiques de confidentialité inhérentes à Zcash. Parmi ces caractéristiques figurent les paramètres Zcash et la technologie zk-SNARK qui est l’une des formes les plus puissantes de protection de confidentialité dans les blockchain existantes, car la confidentialité fournie est permanente.</p>
+<p>Cette affirmation est même soulignée par le représentant principal de Monero, Riccardo “fluffypony” Spagni :</p>
+<p><em>“Les zkSNARKs de ZCash offrent des caractéristiques d’intraçabilité beaucoup plus fortes que celles de Monero (mais un ensemble de données privées beaucoup plus petit et des risques systémiques beaucoup plus élevés).</em></p>
+<h3>Komodo asset chain</h3>
+<p>Une asset chain (officiellement une chaîne parallèle) est une blockchain créée indépendamment qui hérite de toutes les fonctionnalités de Komodo comme la compatibilité BarterDEX, le Zero Knowledge Proof et le delayed Proof-of-Work, mais qui possède également de nombreuses spécifications personnalisées telles que le costum coin supply et un port RPC personnalisé. D’autres fonctionnalités personnalisées sont actuellement en cours d’ajout (PTY X 2018).</p>
+<p>D’autres exemples d‘asset chain Komodo tel que, Bitcoin Hush (BTCH), ChainZilla (ZILLA), DEX, Equalizer (EQL), KMDice, Monaize (MNZ), PUNGO, REVS, SuperNET, Utrum et ZEX.</p>
+<h3><strong>z-transactions forcées</strong></h3>
+<p>La meilleure solution au “problème de fongibilité” est de désactiver la possibilité d’envoyer des fonds aux adresses transparentes, à notre avis. Cela élimine l’existence de transactions transparentes et des soldes transparents, qui sont souvent la cause première de la diminution de la fongibilité. Cité par le développeur principal de Zcash lui-même en réponse à l’article intitulé “On the linkability of Zcash transactions” de Jeffrey Quesnelle :</p>
+<p><em>“Ma réponse est que nous allons plutôt interdire les transactions non protégées. Encore plus simple.”</em></p>
+<h3>Delayed Proof-of-Work : Maximum de sécurité et de flexibilité</h3>
+<p><strong>Qu’est-ce que le Delayed Proof-of-Work ?</strong></p>
+<p>La preuve différée du travail (dPoW) provient de Komodo et fournit une forme unique et innovante de sécurité qui est aussi forte que le réseau auquel elle s’attache, mais qui n’exige pas le coût de fonctionnement de ce réseau. La preuve de travail différée est une solution qui utilise plusieurs méthodes existantes dans un système de consensus hybride unique qui est aussi économe en énergie que le Proof-of-Stake (PoS), tout en étant sécurisée par le Proof-of-Work (PoW) du Bitcoin. Les utilisateurs qui construisent des blockchain (asset chain) dans l’écosystème Komodo peuvent choisir d’avoir un block-hash, servant de “snapshot” de leur propre blockchain insérée dans la blockchain principale Komodo. De cette manière, les enregistrements de l’asset chain sont indirectement inclus dans le bloc-hash de Komodo qui est poussé sur la blockchain du réseau le plus fort (actuellement Bitcoin).</p>
+<p>Ainsi, la technologie dPoW permet même aux blockchain les plus faibles de bénéficier du taux de hachage de Bitcoin, ce qui rend l’utilisation de l’énergie de Bitcoin plus écologique car elle sécurise l’écosystème entier de la technologie dPoW en plus de lui-même (Jl777c 2016). Outre Pirate, dPoW a été implémenté avec succès dans un grand nombre d’asset chain telles que Game Credits, Einsteinium (EMC2), Pungo et HUSH entre autres (Komodostats 2018)</p>
+<p><strong>Quels sont les mécanismes à l’origine du delayed proof-of-work (dPoW) ?</strong></p>
+<p>Le service de sécurité de Komodo est assuré par des noeuds notariaux qui sont nécessaires pour enregistrer les hachures en bloc sur la blockchain Bitcoin, appelée notarization (Figure 3). L’authentification notariale implique la création d’une transaction bitcoin signée par un groupe contenant le plus récent bloc-hash de Komodo, signé par une combinaison inconnue de 33 des 64 noeuds notariaux (Jl777c 2016). Les Block-hashes de la chaîne Pirate sont insérés dans la blockchain Komodo de manière opportune et en utilisant la même méthode. De cette manière, même une seule copie survivante de la blockchain principale de Komodo permettra à tout l’écosystème des asset chain d’écraser toute tentative de modification par un attaquant. Les noeuds notariaux paient les frais de transaction Bitcoin pour l’authentification de la Blockchain Komodo. Les frais de transaction bitcoin pour les noeuds notariaux sont compensés par des récompenses de bloc et des frais de transaction de la chaîne de blocs Komodo allant vers les noeuds notaires. On s’attend donc à ce que les intérêts financiers des parties prenantes votent pour des noeuds notariaux avec lesquels les parties prenantes sont à l’aise. Ils sont 64 nœuds notariaux, largement répartis en élection et devraient représenter de manière optimale un écosystème décentralisé, ce qui rend tout type d’attaque de 51% hautement improbable.</p>
+<figure><img src="{{ '/assets/img/blog/2018-12-17-the-pirate-code-fr/2f1c8adfa687a200dbc9618c.webp' | relative_url }}" alt="Figure 3 Représentation schématique de la preuve de travail retardée."><figcaption>Figure 3 Représentation schématique de la preuve de travail retardée.</figcaption></figure>
+<p>Donc, pour réorganiser et attaquer Pirate, l’attaquant aurait besoin de détruire :</p>
+<ul>
+<li>Toutes les copies existantes de Pirate chain;</li>
+<li>Toutes les copies de la chaîne principale de Komodo;</li>
+<li>Le réseau de sécurité PoW (Bitcoin) dans lequel les données notariées de la chaîne de blocs Komodo sont insérées.</li>
+</ul>
+<p>De plus, les noeuds notariaux ont la liberté de passer du processus d’authentification à un autre réseau PoW si un changement dans les taux de hachage entre les grandes blockchain se produit à l’avenir.</p>
+<p>La Preuve du Travail Retardée offre à Pirate une sécurité supérieure au niveau Bitcoin, tout en évitant les coûts financiers excessifs et les coûts non écologiques. Grâce à la flexibilité de dPoW, il offre une nature plus flexible et adaptative que Bitcoin lui-même.</p>
+<h3>Exemple d’attaque sur la blockchain</h3>
+<p>Il existe un certain nombre d’exemples qui soulignent la nécessité d’un mécanisme comme la preuve différée du travail (dPoW) :</p>
+<p>En avril 2018, un bug dans le mécanisme de reciblage des algorithmes de Vergecurrency (XVG) a été exploité au moyen d’une attaque à 51%. En utilisant des horodatages usurpés, le besoin d’un algorithme différent pour chaque bloc a été contourné. Les hackers ont pu soumettre des blocs à la chaîne à une vitesse d’extraction de 1 bloc par seconde, minant ainsi 99% des blocs des pools légitimes et leur faisant perdre de l’argent (Ocminer 2018a). Au cours du mois de mai 2018, la même attaque s’est produite mais avec une approche différente : les hackers ont envoyé un bloc avec l’algorithme Scrypt contenant un horodatage usurpé suivi d’un bloc avec l’algorithme Lyra2re contenant un horodatage usurpé, en répétant ce processus et réduisant ainsi la difficulté, les hackers ont pu extraire plusieurs blocs par minute (Ocminer 2018b).</p>
+<p>Le 16 mai 2018, Bitcoin Gold a été attaqué par un acteur inconnu qui a réussi à voler plus de 388,000 BTG à partir des échanges de devises cryptographiques, la totalité des pièces valaient 17.5 millions de dollars pendant l’attaque (Roberts 2018).</p>
+<p>NiceHash offre actuellement une puissance de hachage plus que suffisante pour la location afin d’attaquer un certain nombre de cryptocurrencies de petites et moyennes capitalisations. Le terme “Nicehashable” a été inventé pour la possibilité de louer du hash pour attaquer une pièce de monnaie, des sites ont déjà fait leur apparition pour montrer les opportunités de piratage (EXAKING 2018).</p>
+<h3>L’intégration et l’activation de Sapling</h3>
+<p><strong>Sapling intégration</strong></p>
+<p>L’intégration de Sapling dans Pirate chain a été un succès grâce à la coopération entre les membres de l’écosystème Komodo, et une remerciement particulier à Mike Toutonghi du projet Veruscoin.</p>
+<p>Pirate est synonyme de transactions rapides, bon marché et 100% privées. Sapling est la meilleure version de la technologie zk-SNARKS qui offre cela. Pour cette raison, l’utilisation de Sapling est forcée à partir du 15 février 2019 pour s’assurer que la chaîne fonctionne efficacement et en privé. Les utilisateurs qui possèdent Pirate doivent migrer leurs pièces de monnaie de leur adresse Sprout vers une adresse Sapling avant cette date.</p>
+<p>L’heure de l’activation de Sapling était basée sur l’horodatage du bloc vers le 15 décembre, à 1 heure du matin (UTC). La date limite pour la migration de Sprout à Sapling a été fixée au 15 février 2019 afin de créer un sentiment d’urgence et d’impliquer tous les propriétaires de Pirate. Plus la migration est effectuée tôt, meilleure est la situation pour les échanges centralisés et autres applications tierces.</p>
+<p>Une application décentralisée (dApp) appelée “zMigrate” qui convertit automatiquement les fonds de l’utilisateur dans les adresses Sprout en une adresse Sapling a été développée par jl777c pour simplifier le processus de migration vers Sapling. Tous les nœuds étaient nécessaires pour achever ce processus avant le 15 février 2019 et les pools ont également fait le saut vers les adresses Sapling après le hard-fork.</p>
+<p><strong>La migration vers Sapling</strong></p>
+<p>dApp zMigrate est un programme autonome qui interagit avec le deamon “Komodod”. Le dApp enverra Pirate dans les adresses Sprout de l’utilisateur à une adresse transparente randomisée à usage unique dans un maximum de 10K Pirate par transaction. Autant de t-addresses uniques sont créées pour déplacer tous les fonds, la dernière transaction contenant probablement moins de 10K (sauf si les fonds sont divisibles par 10K). Par conséquent, les fonds de chaque t-addr sont envoyés à l’adresse blindée Sapling désignée. De cette manière, l’utilisateur contrôle les fonds tout le temps et le mouvement des fonds transparents aura l’air aussi homogène que possible afin de réduire les dommages causés à la fongibilité de la chaîne. Le résultat du processus est que tous les fonds de l’utilisateur sont transférés de l’ancienne adresse Sprout à l’adresse Sapling de son choix.</p>
+<p>Les améliorations techniques de Sapling permettent de développer les caractéristiques suivantes :</p>
+<ul>
+<li>Point-of-Sale integration</li>
+<li>Hardware wallets</li>
+<li>Web Shop Plugins (Fast)</li>
+<li>Wallet mobile grâce à la vérification simple des paiements (zSPV)</li>
+</ul>
+<h3>Caractéristiques techniques</h3>
+<p>Pirate chain contient les caractéristiques techniques et caractéristiques suivantes après le 15 décembre :</p>
+<ul>
+<li>L’algorithme de minage : Equihash — Proof-of-Work</li>
+<li>Delayed Proof-of-Work</li>
+<li>Block-time : 60 secondes</li>
+<li>Frais de transactions : 0.0001 ARRR</li>
+<li>Signature de transaction en quelques secondes</li>
+<li>Transaction par seconde : 50–80 TPS</li>
+<li>Envoi jusqu’à 100 adresses en une seule transaction</li>
+<li>Tailles Tx de +-2000 octets avec un maximum de 200kB</li>
+<li>Utilisation de la mémoire de seulement 40 Mo (Rasberry Pi)</li>
+<li>Block size de 4 mB maximum</li>
+<li>Affichage de tout ce qui permet de voir toutes les transactions envoyées d’une adresse assignée.</li>
+<li>Possibilité de générer un nombre “infini” de portefeuille Lite.</li>
+</ul>
+<h3>Calendrier des émissions</h3>
+<figure><img src="{{ '/assets/img/blog/2018-12-17-the-pirate-code-fr/dbdb7bcdb686cfbfd513a5c4.webp' | relative_url }}" alt="Figure 4 : L’émission des jetons Pirate (ARRR)"><figcaption>Figure 4 : L’émission des jetons Pirate (ARRR)</figcaption></figure>
+<p>Le supply maximum est d’environ 200 millions de PIRATE (ARRR).</p>
+<h3>TOR support</h3>
+<p>Il est possible d’exécuter Pirate chain sur le réseau TOR et d’obscurcir votre adresse IP, le numéro qui est lié à votre emplacement géographique. En tant qu’utilisateur, vous avez besoin d’un navigateur TOR et des binaires Komodo pour pouvoir exécuter Pirate chain. Un guide étape par étape est disponible sur pirate.black. La demande de support TOR a été partagée avec les développeurs d’Agama Wallet. Une fois fait, la configuration de Tor pour un coin ou une asset chain est très facile.</p>
+<h3>Support des échanges décentralisés</h3>
+<p>La communauté n’était pas certaine que les échanges centralisés puissent accepter Pirate dans un premier temps en raison de l’absence d’adresses transparentes. Peu de temps après la création de Pirate, l’équipe a travaillé avec des développeurs et des codeurs pour faciliter l’utilisation des dépôts et retraits d’adresses Z comme une première mondiale. Cette échange particulier est DigitalPrice et a été lancée avec succès fin octobre 2018.</p>
+<h3>Feuille de route</h3>
+<p>Les dates des éléments suivants de Pirate et des développements de tiers (tels que Tortuga) sont des estimations basées sur une base trimestrielle et classées par ordre d’attente.</p>
+<ul>
+<li>TOR browser support — Q3 2018 (complété)</li>
+<li>100% Z-address payout mining pools — Q3 2018 (complété)</li>
+<li>First Z-address Discord Tip bot — Q3 2018 (complété)</li>
+<li>Facilitate Z-addresses on a CEX — Q3 2018 (complété)</li>
+<li>Paper Wallet — Q4 2018</li>
+<li>Onboarding referrals — Q4 2018</li>
+<li>Pirate Lottery Bot — Q4 2018</li>
+<li>Sapling — Q1 2019</li>
+<li>Pirate Foundation — Q1 2019</li>
+<li>Tortuga (CEX) — Q1 2019</li>
+<li>Z Simple Payment Verification (zSPV) — Q2 2019</li>
+<li>Hardware wallet integrations — Q3 2019</li>
+</ul>
+<h3>Le guide Pirate</h3>
+<p><strong>A bord dans PIRATE</strong></p>
+<p>Acheter facilement une petite quantité de PIRATE</p>
+<p><a href="https://dexstats.info/onboarding.php" rel="noopener noreferrer">Dexstats Dashboard - BarterDEX and Komodo ECO System</a></p>
+<p><strong>Comment miner</strong></p>
+<p>Calculer rapidement ce que vous pouvez gagner</p>
+<p><a href="https://dexstats.info/piratecalc.php" rel="noopener noreferrer">Dexstats Dashboard - BarterDEX and Komodo ECO System</a></p>
+<p>Pour commencer</p>
+<p><a href="https://medium.com/piratechain/how-to-mine-pirate-step-by-step-with-gpu-s-4c98f3dbcf5e" rel="noopener noreferrer">How to mine Pirate Step-by step with GPU´s</a></p>
+<p>Choisir sa mining pool</p>
+<p><a href="https://miningpoolstats.stream/pirate" rel="noopener noreferrer">https://miningpoolstats.stream/pirate</a></p>
+<p>Gardez un oeil sur le hashrate de Pirate</p>
+<p><a href="https://dexstats.info/piratehash.php" rel="noopener noreferrer">https://dexstats.info/piratehash.php</a></p>
+<p><strong>Acheter et trade des Pirate (ARRR)</strong></p>
+<p>Inscrivez-vous à DigitalPrice et échanger des ARRR pour des BTC, ETH ou KMD.</p>
+<p><a href="https://digitalprice.io/order?url=arrr-btc" rel="noopener noreferrer">https://digitalprice.io/order?url=arrr-btc</a> (official PIRATE ref. link)</p>
+<p><strong>Médias sociaux</strong></p>
+<p>Pirate est actif sur Bitcointalk, Discord, Medium, Reddit, SteemIt, Telegram, Twitter et listé sur Coin statistic.</p>
+<p><a href="https://coinpaprika.com/coin/arrr-pirate/" rel="noopener noreferrer">https://coinpaprika.com/coin/arrr-pirate/</a> <a href="https://discord.gg/mBZhZgz" rel="noopener noreferrer">https://discord.gg/mBZhZgz</a> <a href="https://medium.com/@piratechain" rel="noopener noreferrer">https://medium.com/@piratechain</a> <a href="https://www.reddit.com/user/piratechain" rel="noopener noreferrer">https://www.reddit.com/user/piratechain</a> <a href="https://steemit.com/@piratechain" rel="noopener noreferrer">https://steemit.com/@piratechain</a> <a href="https://twitter.com/PirateChain" rel="noopener noreferrer">https://twitter.com/PirateChain</a> <a href="https://t.me/piratechain" rel="noopener noreferrer">https://t.me/piratechain</a></p>
+<p><a href="https://bitcointalk.org/index.php?topic=4979549.0" rel="noopener noreferrer">[ANN][PIRATE] A zk-SNARKS only blockchain, Tor, secured by dPoW and BTC hashrate</a></p>
+<h3>Code source et wallet</h3>
+<p>Github: <a href="https://github.com/PirateNetwork" rel="noopener noreferrer">https://github.com/PirateNetwork</a></p>
+<p>Agama Wallet: <a href="https://github.com/KomodoPlatform/Agama/releasesPIRATE" rel="noopener noreferrer">https://github.com/KomodoPlatform/Agama/releasesPIRATE</a> GUI wallet: <a href="https://github.com/leto/TreasureChest" rel="noopener noreferrer">https://github.com/leto/TreasureChest</a></p>
+<h3>References</h3>
+<p>Bowe, S. 2017. “Cultivating Sapling: Faster zk-SNARKs — Zcash Blog”. Zcash Blog.</p>
+<p>EXAKING. 2018. “PoW 51% Attack Cost”. 2018.</p>
+<p><a href="https://www.exaking.com/51" rel="noopener noreferrer">https://www.exaking.com/51</a>.</p>
+<p>Grewal, Satinder. 2018. “Satinder’s notes on the PIRATE chain”.</p>
+<p>2018. <a href="https://blog.komodoplatform.com/pirates-of-komodo-platform-" rel="noopener noreferrer">https://blog.komodoplatform.com/pirates-of-komodo-platform-</a> cdc991b424df.</p>
+<p>Hopwood, Daira, Sean Bowe, Taylor Hornby, en Nathan Wilcox. 2016. “Zcash protocol specification”.</p>
+<p>Japparova, Irina, en Ramona Rupeika-Apoga. 2017. “Banking Business Models of the Digital Future: The Case of Latvia”. European Research Studies 20 (3A). Professor El Thalassinos: 846.</p>
+<p>Jl777c. 2016. “Delayed Proof of Work (dPoW) Whitepaper”. Github. 2016. <a href="https://github.com/KomodoPlatform/komodo/wiki/Delayed-" rel="noopener noreferrer">https://github.com/KomodoPlatform/komodo/wiki/Delayed-</a> Proof-of-Work-(dPoW)-Whitepaper.</p>
+<p>Kappos, George, Haaroon Yousaf, Mary Maller, en Sarah Meiklejohn. 2018. “An Empirical Analysis of Anonymity in Zcash”. arXiv preprint arXiv:1805.03180.</p>
+<p>Komodostats. 2018. “Asset Chains Notarizations Summary”. 2018. <a href="https://komodostats.com/acs.php" rel="noopener noreferrer">https://komodostats.com/acs.php</a>.</p>
+<p>Lee, James. 2018. “Komodo: An Advanced Blockchain Technology, Focused on Freedom.” Komodo. 2018.</p>
+<p>Moser, Malte. 2013. “Anonymity of bitcoin transactions”.</p>
+<p>Nakamoto, Satoshi. 2008. “Bitcoin: A peer-to-peer electronic cash system”. Working Paper.</p>
+<p>Ocminer. 2018a. “Network Attack on XVG / VERGE”. Bitcointalk. 2018. <a href="https://bitcointalk.org/index.php?topic=3256693.0" rel="noopener noreferrer">https://bitcointalk.org/index.php?topic=3256693.0</a>.</p>
+<p>— — — . 2018b. “Network Attack on XVG / VERGE (Page 57)”. Bitcointalk. 2018.</p>
+<p><a href="https://bitcointalk.org/index.php?topic=3256693.msg38135174#msg38" rel="noopener noreferrer">https://bitcointalk.org/index.php?topic=3256693.msg38135174#msg38</a> 135174.</p>
+<p>PTY X. 2018. “What is a Parallel Chain (Asset Chain)?” Komodo Platform. 2018. <a href="https://komodoplatform.atlassian.net/wiki/spaces/KPSD/pages/71729" rel="noopener noreferrer">https://komodoplatform.atlassian.net/wiki/spaces/KPSD/pages/71729</a> 160/What+is+a+Parallel+Chain+Asset+Chain.</p>
+<p>Quesnelle, Jeffrey. 2017. “On the linkability of Zcash transactions”. arXiv preprint arXiv:1712.01210.</p>
+<p>21</p>
+<p>Roberts, Jeff John. 2018. “Bitcoin Spinoff Hacked in Rare ‘51% Attack’”. FORTUNE. 2018. <a href="http://fortune.com/2018/05/29/bitcoin-" rel="noopener noreferrer">http://fortune.com/2018/05/29/bitcoin-</a> gold-hack/.</p>
+<p>Saberhagen, Nicolas Van. 2013. “CryptoNote v 2.0”.</p>
+<p>Sasson, Eli Ben, Alessandro Chiesa, Christina Garman, Matthew Green, Ian Miers, Eran Tromer, en Madars Virza. 2014. “Zerocash: Decentralized anonymous payments from bitcoin”. In 2014 IEEE Symposium on Security and Privacy (SP), 459–74.</p>

@@ -1,0 +1,70 @@
+---
+layout: post
+title: "Pirate Blockchain"
+author: "zseko"
+description: "Mit dem Wechsel von Sprout zu Sapling wollte Pirate im Dezember 2018 die Rechenlast für Börsen und Mining-Pools senken. Auch für Nutzer änderten sich die Adressen."
+tags: ["Pirate Chain","International","Pirates","zk-SNARK","Sailing"]
+image: "/assets/img/blog/2018-12-14-pirate-blockchain-de/6519e8456be50579d131aa43.webp"
+image_alt: "Pirate Blockchain"
+---
+<h3>Erste Sapling spezifische Datenschutzkette</h3>
+<p>Pirate (ARRR) ist eine unabhängige Blockkette, die auf Zcash's zk-SNARK (Zero Knowledge Proof) Technologie basiert und mit der Komodo Plattform erstellt wurde. Pirat ist eine erzwungene Z-Transaktionsmünze. Außer den Notarknoten von Komodo sind keine transparenten Transaktionen möglich. Notarknoten haben fest kodierte transparente Adressen, die für die Durchführung verzögerter Proof-of-Work-Leistungen erforderlich sind.</p>
+<img src="{{ '/assets/img/blog/2018-12-14-pirate-blockchain-de/6519e8456be50579d131aa43.webp' | relative_url }}" alt="Pirate Blockchain">
+<p><a href="http://www.pirate.black/" rel="noopener noreferrer"><em>www.pirate.black</em></a></p>
+<p>Derzeit verwenden die Transaktionen von Pirate Sproud-Parameter, deren Verarbeitung sehr lange dauern kann und die von einer halben Minute bis zu einer Stunde in einigen Fällen dauern können, wenn zu viele UTXOs oder Mined Funds betroffen sind. Sprout ist nicht sehr effizient beim Senden von privaten Z-Transaktionen. Einen leistungsstarken Computer oder Server zu haben hilft, aber die meisten Benutzer haben diese Art von Rechenleistung vielleicht nicht zur Hand. Derzeit sind die Benutzer also mit langsamen Transaktionszeiten über Pirate Chain konfrontiert.</p>
+<h3>Unsere Lösung</h3>
+<p>Anfang dieses Jahres beendete das Zcash-Team die Vorbereitung der Zeremonie für Sapling, die diese Probleme löst. Sapling wird die Dinge schneller zum Laufen bringen. Mit den in die Kette integrierten Sapling-Upgrades werden Z-Transaktionen in Sekunden und nicht in Minuten oder Stunden verarbeitet. Hier ist ein informativer Artikel von John Westbrook, der die Vorteile von Sapling erklärt.</p>
+<h3>Vorteile Sapling</h3>
+<p>Derzeit verarbeiten Pools, Börsen und andere Dienstleister, die Pirate Chain betreiben, schwere Lasten beim Senden und Empfangen von Transaktionen. Das Upgrade wird dazu führen, dass die Dinge reibungslos und ohne solche Rechenlast ablaufen. Pools, Börsen und andere Dienstleister müssen nicht in High-End-Server investieren. Das Sapling-Upgrade sorgt dafür, dass die Kette mit normalen Computern effizient läuft und funktioniert. Derzeit benötigt es ca. 3GB+ RAM und viel Rechenleistung und Zeit, um eine z-Transaktion zu verarbeiten. Sapling wird dies mit nur 40 MB RAM und in Sekundenbruchteilen mit sehr geringem Ressourcenverbrauch ermöglichen.</p>
+<h3>Weitere Vorteile durch Sapling</h3>
+<p>Mit diesem Upgrade ergeben sich weitere Vorteile. Der Komodo-Quellcode wird aktualisiert, um die Blockgröße von 2MB auf 4MB zu erhöhen. Das verdoppelt die Kapazität. Außerdem wird eine einzelne Transaktionsgröße auf 200KB erhöht, die aktuelle Grenze liegt bei 100KB. Derzeit kann Pirate an ca. 50 Adressen innerhalb einer einzigen Transaktion versendet werden. Nach dem Sapling-Upgrade verdoppelt sich dieser Wert und bietet die Möglichkeit, Gelder an 100 Adressen zu senden.</p>
+<p>Die Upgrades von Sapling werden auch die Implementierung von zSPV (Z Simple Payment Validation) erleichtern. Dies ermöglicht die Implementierung von Mobile Wallet Apps und Point of Sale Optionen.</p>
+<h3>Was ist zu tun?</h3>
+<p>Die Nutzer müssen die Gelder von ihren aktuellen Sproud-Adressen bis zum 15. Februar 2019 auf die neuen Sapling-Adressen umstellen. Zu diesem Zeitpunkt sind alle Sproud-Adressen unbrauchbar und alle Mittel in diesen Adressen nicht mehr nutzbar.</p>
+<p>Wichtige Informationen zum nächsten Netzwerk-Upgrade auf einen Blick:</p>
+<ul>
+<li>Sapling-Aktivierung am 15. Dezember 2018</li>
+<li>Deaktivierung der Sproudadressen ab dem 15. Februar 2019</li>
+<li>Erhöhung der Blockgröße von 2MB auf 4MB</li>
+<li>TX-Größenzunahme von 100kb auf 200kb</li>
+<li>Z-Transaktionen in wenigen Sekunden</li>
+<li>Geringer Ressourcenverbrauch; selbst ein Raspberry Pi wird in der Lage sein, mit der Piratenkette umzugehen</li>
+</ul>
+<h3>Häufig gestellte Fragen</h3>
+<p><em>Wie kann man Sprossen- und Saplingadressen identifizieren oder unterscheiden?</em></p>
+<p>Sproud-Adressen beginnen mit <strong>zc</strong> und Sapling-Adressen beginnen mit <strong>zs</strong>. Nachfolgend sind Beispiele für gültige Sproud- und Saplingadressen.</p>
+<p><strong>Sproud:</strong></p>
+<blockquote>zcaBDGXgR5WkfViXoGjyh57oxDoSGFEne633FjxqPVzm3y</blockquote>
+<blockquote>VNiwnpKXxcKEcAYyzCyQKivcSnPZgPrMR5rvxuFY16s4JrJc5</blockquote>
+<p><strong>Sapling:</strong></p>
+<blockquote>zs1fp7h7y348l6nm4qwwwqqq2ntu8vjtsgkmf7g</blockquote>
+<blockquote>hntsd72tef2wkzdh8ppyeegv9klaj4zzcpupfr0kd</blockquote>
+<p><em>Sind meine Coins sicher?</em></p>
+<p>Die Coins sind sicher, solange Du immer ein Backup Deiner <strong>wallet.dat</strong> und/oder Deines privaten Schlüssels der Adresse(n), die Dein Geld enthält, an einem sicheren Ort aufbewahrst. Du musst alle deine Münzen bis zum 15. Februar an eine neue Sapling-Adresse bringen, sonst sind sie unbrauchbar.</p>
+<p><em>Was sollte ein Endverbraucher tun?</em></p>
+<p>Für GUI-Anwendungen wird es eine neue <a href="https://komodoplatform.com/komodo-wallets/" rel="noopener noreferrer">Agama-Wallet</a> geben, die mit diesen Änderungen und Upgrades vor der Aktivierungszeit der Festplatte veröffentlicht wird. Alles, was Du tun musst, ist, die neue Agama-Wallet herunterzuladen und sie weiter zu verwenden. Für CLI-Benutzer kompilierst Du Deinen Daemon lokal und verwendest ihn weiterhin.</p>
+<p>Wenn Du Coins über deinen Computer aufbewahrst, musst Du nach der Sapling-Aktivierung eine neue Sapling-Adresse erstellen und mit zmigrate dAPP die Gelder von Deiner Sproud-Adresse <strong>bis zum 15. Februar 2019</strong> an eine neue Sapling-Adresse migrieren. Alle Münzen, die nach diesem Datum in Sproudadressen zurückgelassen werden, werden verbrannt und sind völlig unbrauchbar.</p>
+<p><em>Wie kann man Gelder von zc nach zs Adresse mit ZMIGRATE dAPP migrieren?</em></p>
+<p>1.Du musst eine Sapling z-Adresse erstellen, die mit zs-Präfix beginnt.</p>
+<p>2. Lade nun die <strong>zmigrate dAPP</strong> herunter (Links werden angekündigt, sobald sie fertig sind).</p>
+<p>3. Starte Deine Pirate-Wallet (entweder mit Agama oder CLI-Daemon).</p>
+<p>4. Kopiere den zmigrate dapp in das gleiche Verzeichnis wie <strong>komodo-cli</strong> oder <strong>komodo-cli.exe</strong> unter Windows.</p>
+<p>5. Starte den Migrationsprozess mit dem folgenden Befehl:</p>
+<blockquote>/zmigrate PIRATE zs1fp7h7y348l6nm4qwwwqqq2ntu8vjtsgkmf7g</blockquote>
+<blockquote>hntsd72tef2wkzdh8ppyeegv9klaj4zzcpupfr0kd</blockquote>
+<p>(ersetze die Adresse durch Deine eigene zs-Adresse, die Du in Schritt eins erstellt hast).</p>
+<p>6. Folge dem Prozess, bis Du kein Geld mehr in Sproud hast.</p>
+<p>7. Verwende den Aufruf <strong>z_listunspent</strong> und suche nach einer Adresse, die mit <strong>zc</strong> beginnt. Wenn keine zu finden ist, bedeutet das, dass die Migration. erfolgreich war. CLI-Befehl.</p>
+<blockquote>/komodo-cli -ac_name=PIRATE z_listunspent</blockquote>
+<p>Stelle sicher, dass. die <strong>zs</strong>-Adresse auf demselben Computer erstellt wird, von dem Du migrieren möchtest. Andernfalls wird es nicht funktionieren.</p>
+<p><em>Was passiert, wenn ich meine Gelder nicht vor Ablauf der Frist an die Saplingadresse überweise?</em></p>
+<p>Du wirst dein Geld verlieren. Es wird keine Möglichkeit geben diese wiederherzustellen. Es bleiben 2 Monate, um dies abzuschließen. Wir empfehlen Dir die Coin-Migration so schnell wie möglich abzuschließen und andere daran in aller Regelmäßigkeit zu erinnern.</p>
+<p><em>Wo kann ich Hilfe bekommen, wenn ich Hilfe brauche?</em></p>
+<p>Wende Dich an den <a href="https://discord.gg/c6ypNqm" rel="noopener noreferrer">#Support Channel im Pirate Discord</a>, um Unterstützung und Hilfe zu erhalten, wenn du welche brauchst. Die Piratencrew hilft Dir gerne weiter.</p>
+<figure><img src="{{ '/assets/img/blog/2018-12-14-pirate-blockchain-de/9c32a36d6b115ed6e0cb0360.webp' | relative_url }}" alt="Quelle: techloverhd.com"><figcaption>Quelle: techloverhd.com</figcaption></figure>
+<p>Bei diesem Artikel handelt es sich um eine freie Übersetzung. Das Original in englischer Sprache findest Du auf folgender Webseite.</p>
+<p><a href="https://pirate.black/full-speed-ahead-the-first-sapling-specific-privacy-chain-is-here/" rel="noopener noreferrer">Full Speed Ahead - The First Sapling Specific Privacy Chain is Here - Pirate Chain (ARRR)</a></p>
+<p>Facebook: <a href="https://www.facebook.com/techloverhd" rel="noopener noreferrer">https://www.facebook.com/techloverhd</a></p>
+<p>Twitter: <a href="https://twitter.com/techloverhd" rel="noopener noreferrer">https://twitter.com/techloverhd</a></p>
+<p>Google+: <a href="https://plus.google.com/+TechLoverHD/posts" rel="noopener noreferrer">https://plus.google.com/+TechLoverHD/posts</a></p>
+<p>Youtube: <a href="https://www.youtube.com/channel/UCeKbocodK426LO7jN1w-jqg" rel="noopener noreferrer">https://www.youtube.com/channel/UCeKbocodK426LO7jN1w-jqg</a></p>

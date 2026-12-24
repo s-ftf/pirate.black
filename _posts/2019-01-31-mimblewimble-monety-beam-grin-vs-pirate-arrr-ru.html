@@ -1,0 +1,111 @@
+---
+layout: post
+title: "MimbleWimble монеты(BEAM, Grin) vs. PIRATE (ARRR)"
+author: "Komodo Platform RUS"
+description: "С выходом BEAM и Grin появилась возможность сравнить, как протокол MimbleWimble и сеть Pirate скрывают адреса участников и суммы переводов."
+tags: ["International","Cryptocurrency","Pirate Chain","Confidence","Grin"]
+image: "/assets/img/blog/2019-01-31-mimblewimble-monety-beam-grin-vs-pirate-arrr-ru/27cdd1ec0dc544a800151ac9.webp"
+image_alt: "Pirate (ARRR) vs. MimbleWimble (BEAM, Grin)"
+---
+<p>Техническое сравнение между давно ожидаемыми реализациями MimbleWimble под названием BEAM &amp; Grin и готовой приватной криптовалютой PIRATE.</p>
+<p><strong>ВНИМАНИЕ: Конвертируйте свои средства Pirate в Sapling до 10 февраля:</strong></p>
+<p><a href="https://dexstats.info/pirateswap.php" rel="noopener noreferrer">PIRATE ARRR swap Sprout to Sapling</a></p>
+<p>Добро пожаловать в 5-ю часть серии “PirateVS.”. Это особый случай, так как мы ведём сравнение сегодня последних реализаций <strong>MimbleWimble</strong> под названиями <strong>BEAM</strong> и <strong>Grin</strong>.</p>
+<p>Много ожидаемого было направлено с выпуском этих монет MimbleWimble и давайте посмотрим, выдержат ли они эту шумиху!</p>
+<figure><img src="{{ '/assets/img/blog/2019-01-31-mimblewimble-monety-beam-grin-vs-pirate-arrr-ru/27cdd1ec0dc544a800151ac9.webp' | relative_url }}" alt="Pirate (ARRR) vs. MimbleWimble (BEAM, Grin)"><figcaption>Pirate (ARRR) vs. MimbleWimble (BEAM, Grin)</figcaption></figure>
+<p><strong>Mimblewimble: Конфиденциальные транзакции</strong></p>
+<p><strong>MimbleWimble</strong> — это долгожданный протокол, так как он привлек достаточно много внимания и шумихи вокруг BEAM и Grin.</p>
+<p>Протокол не позволяет <strong>blockchain </strong>удалять персональные данные, такие как используемые адреса и отправленные суммы, отсюда и название “MimbleWimble”.</p>
+<p>MimbleWimble объединяет модифицированную версию Конфиденциальных транзакций, исходящих от <a href="https://eprint.iacr.org/2015/1098.pdf" rel="noopener noreferrer">Shen Noeter</a>, для скрытия сумм и “агрегированных односторонних подписей” ( one-way aggregate signatures- OWAS), исходящих от <a href="https://download.wpsoftware.net/bitcoin/wizardry/horasyuanmouton-owas.pdf" rel="noopener noreferrer">Dr. Yuan Horas Mouton</a> с целью объединения транзакций.</p>
+<p>Эта сквозная функция ( <em>cut-through )</em>, которая объединяет транзакции, когда выходные данные непосредственно расходуются с помощью ввода других, делая реализации MimbleWimble более масштабируемыми в цепочке, чем Bitcoin.</p>
+<p>Только небольшая часть данных, называемая ядром (около 100 байт), должна оставаться для каждой транзакции и 3 КБ на неизрасходованный вывод. Это уменьшает необходимость в хранении информации в blockchain.</p>
+<p>Существует <em><strong>2 основных свойства MimbleWimble</strong></em>, которые должны сделать использование монет MimbleWimble приватным:</p>
+<ol>
+<li>Адреса в blockchain не видны.</li>
+<li>В blockchain не видно никаких сумм.</li>
+</ol>
+<p>В качестве примера можно привести <a href="https://explorer.beam.mw/" rel="noopener noreferrer">BEAM’s block explorer</a>.</p>
+<p><em>Эта функция очень похожа на транзакции Pirate, где адреса экранированы, и суммы не видны и в цепочке блоков.</em></p>
+<p><strong>Приватность по умолчанию</strong></p>
+<p>Кроме того, как и в случае с <strong>Pirate</strong>, транзакции, проводимые по протоколу MimbleWimble, являются конфиденциальными по умолчанию, что крайне важно для взаимозаменяемости монет и анонимности пользователей.</p>
+<p>Большие пальцы вверх за это!</p>
+<p><strong>BEAM или Grin?</strong></p>
+<p>BEAM и Grin отличаются по своей токеномике. <strong>BEAM </strong>направлен на стимулирование развития путем введения вознаграждения учредителей в размере 20%, в то время как <strong>Grin </strong>зависит, например, от усилий сообщества и продажи. График выпуска монет также отличается для обоих проектов:</p>
+<p><em><strong>BEAM</strong></em></p>
+<ul>
+<li><em>Уменьшение</em> блока вознаграждений:</li>
+<li>100 BEAM в первый год, затем 50 BEAM, 25 BEAM и т.д. в течении 4 лет.</li>
+<li>Время блока 1 минута</li>
+<li>20% от суммы учредителей</li>
+<li>Ограниченный запас в 262. 8 миллионов BEAM</li>
+<li>Согласованный алгоритм: Equihash PoW</li>
+<li>Программируется на C ++</li>
+</ul>
+<p>Забавная деталь: BEAM’s номинированы в 100.000.000 Groth, названых в честь <a href="http://www0.cs.ucl.ac.uk/staff/j.groth/" rel="noopener noreferrer">Jens Groth</a>, известного компьютерного ученого и криптографа, который заложил основы <em>zero-knowledge proofs доказательств</em> технологии конфиденциальности, используемой в PIRATE!</p>
+<p><em><strong>Grin</strong></em></p>
+<ul>
+<li>Постоянная награда за блок в размере 60 Grin.</li>
+<li>Время блока 1 минута</li>
+<li>Учредители не платят.</li>
+<li>Нет ограниченного запаса (!)</li>
+<li>Согласованный алгоритм: <a href="https://github.com/tromp/cuckoo/" rel="noopener noreferrer">Cuckoo Cycle</a> PoW</li>
+<li>Запрограммировано в Rust</li>
+</ul>
+<p><strong>MimbleWimble- настолько всё радужно и солнечно?</strong></p>
+<p>Конечно нет, большим недостатком MimbleWimble является то, что <strong>для завершения транзакции </strong>и получения таким образом BEAM или Grin, обеим сторонам <strong>необходимо</strong> при отправке с кошелька на кошелек <strong>показать свой IP-адрес и открытый порт</strong>. Это довольно неудобно (вы не всегда онлайн, чтобы получить транзакцию) и поэтому существует вероятность для атаки.</p>
+<p><strong>Решения для осуществления транзакций без одновременного нахождения в сети:</strong></p>
+<p>Существуют альтернативные каналы для автономной работы с BEAM или Grin, такие как система BEAM’s Secure Bulletin Board System (<a href="https://github.com/BeamMW/beam/wiki/Secure-bulletin-board-system-%28SBBS%29" rel="noopener noreferrer">SBBS</a>), которая требует передачи зашифрованного сообщения получателю, содержащее его открытый ключ, по выбранному каналу, который затем расшифровывает его с помощью известного ключа от канала.</p>
+<p>Grin использует <a href="https://github.com/mimblewimble/docs/wiki/How-to-use-grin" rel="noopener noreferrer">slates</a>— метод, требующий обмена файлом транзакции между отправителем и получателем, для которого требуется <em>3 операции и 2 обмена сообщениями</em>.</p>
+<p><em><strong>В обоих случаях вы делитесь зашифрованными метаданными, а анонимность в Grin в автономном режиме зависит от среды, в которой передается файл транзакции.</strong></em></p>
+<p>Сам протокол MimbleWimble неинтерактивен, так как ему не нужны другие транзакции в той же мере, что и исходный протокол CoinJoin для конфиденциальности, но способ завершения транзакций очень <em>интерактивен, так</em> как узлы должны быть в сети, чтобы принимать транзакции или выполнять действия. онлайн, не обязательно оба одновременно.</p>
+<p><em>Теперь хватит магии MimbleWimble, давайте перейдем к </em><em><strong>Pirate</strong></em><em>, Arrr!</em></p>
+<p><strong>PIRATE</strong></p>
+<p><strong>PIRATE (ARRR)</strong> — это <a href="https://komodoplatform.atlassian.net/wiki/spaces/KPSD/pages/71729160/What+is+a+Parallel+Chain+Asset+Chain" rel="noopener noreferrer">assetchain</a> ( независимая blockchain) из экосистемы <strong>Komodo</strong>, которая основана на технологии <strong>Zcash</strong>, но с <em><strong>конфиденциальностью по умолчанию</strong></em>, которая определяется параметрами, установленными в цепочке активов <strong>Komodo</strong>.</p>
+<p>Zcash использует специальные доказательства нулевых разглашений (<em>zero-knowledge proofs)</em>, называемые zk-SNARKs (краткие неинтерактивные аргументы знания с нулевым разглашением), которые позволяют проверять данные транзакции, <em><strong>не</strong></em><strong> раскрывая ЛЮБОЙ информации о суммах и сторонах, участвующих при совершении сделок</strong> между экранированными адресами.</p>
+<p>Кроме того, для получения и подтверждения транзакции участникам транзакции <em><strong>не обязательно находиться в режиме онлайн</strong></em>. Технология основана на “доверенной установке”, однако с появлением обновления «Sapling» и с этим Силы Tau ( “Powers of Tau”), вероятность сговора практически невозможна. См. раздел “P<a href="https://www.zfnd.org/blog/conclusion-of-powers-of-tau/" rel="noopener noreferrer">owers of Tau Ceremony</a>”.</p>
+<p>Riccardo “fluffypony” Spagni, один из <a href="https://www.getmonero.org/community/team/" rel="noopener noreferrer">основных</a> членов команды Monero, даже <a href="https://twitter.com/fluffypony/status/1052095452651376640" rel="noopener noreferrer">открыто заявил</a>, что zk-SNARKS обеспечивают большую степень неотслеживаемости, чем Monero (Конфиденциальные транзакции).</p>
+<p><strong>PIRATE</strong>: <strong>Sapling</strong></p>
+<p>Что делает <strong>PIRATE </strong>уникальным, так это то, что это блокчейн, использующий <em><strong>только принудительные экранированные транзакции</strong></em>, использующий технологию zk-SNARKS (z-транзакции), лучшую из существующих технологий обеспечения конфиденциальности, а его цепочка защищена Bitcoin hashrate посредством <a href="https://blog.komodoplatform.com/delayed-proof-of-work-explained-9a74250dbb86?gi=6a67e2dc8de5" rel="noopener noreferrer">отложенного</a> подтверждения работы ( <a href="https://blog.komodoplatform.com/delayed-proof-of-work-explained-9a74250dbb86?gi=6a67e2dc8de5" rel="noopener noreferrer">delayed Proof-of-Work</a>).</p>
+<p>PIRATE майнится в прозрачный адрес, но оттуда может перейти только в экранированный адрес. Результатом этой функции является то, что <em><strong>все ARRR экранированы</strong></em>, что значительно повышает функциональность и анонимность использования блокчейна для отправки средств. Кроме того, <em><strong>PIRATE поддерживает TOR</strong></em>, чтобы скрыть географическое местоположение (IP).</p>
+<figure><img src="{{ '/assets/img/blog/2019-01-31-mimblewimble-monety-beam-grin-vs-pirate-arrr-ru/64a0ecdaef6a6051b87dbba5.webp' | relative_url }}" alt="PIRATE может похвастаться максимальной безопасностью."><figcaption>PIRATE может похвастаться максимальной безопасностью.</figcaption></figure>
+<p>Технические характеристики <strong>Pirate</strong>(ARRR)</p>
+<ul>
+<li>Время блокировки: 60 секунд</li>
+<li>Алгоритм майнинга: Equihash PoW</li>
+<li>dPoW безопасность</li>
+<li>Комиссия за транзакцию: 0.0001 ARRRR</li>
+<li>Максимальный объем 200 миллионов ARRRR</li>
+<li>Транзакций в секунду: 34 TPS максимум.</li>
+<li>Tx size: 2кб-200кб.</li>
+<li>Возможность отправки до100 адресов одновременно в рамках одной транзакции.</li>
+<li>PIRATE поддерживает TOR, чтобы скрыть географическое положение (IP)</li>
+</ul>
+<p>Большим преимуществом Pirate по сравнению с монетами MimbleWimble является то, что транзакции завершаются на блокчейне без необходимости присутствия принимающей стороны в сети.</p>
+<p>До сих пор большим препятствием для Zcash (и следовательно для его форков) была разработка технологии простой проверки оплаты для экранированных адресов (ZSPV). Однако, когда это будет доведено до конца, это будет означать, что один из главных недостатков zk-SNARKS будет устранен.</p>
+<p><strong>Заключение</strong></p>
+<figure><img src="{{ '/assets/img/blog/2019-01-31-mimblewimble-monety-beam-grin-vs-pirate-arrr-ru/7960a25a4f58cb7aa997f225.webp' | relative_url }}" alt="PIRATE vs BEAM vs Grin"><figcaption>PIRATE vs BEAM vs Grin</figcaption></figure>
+<p>Монеты MimbleWimble и Pirate обеспечивают <em>конфиденциальность по умолчанию,</em> что является БОЛЬШИМ преимуществом для <em>всех</em> трех, когда речь идет о <strong>конфиденциальности и анонимности.</strong></p>
+<p>Однако большим недостатком реализации MimbleWimble является интерактивный характер завершения транзакций. Необходимость подключения вашего узла к сети в сочетании с раскрытием IP-адреса, что вредит вашей конфиденциальности и безопасности.</p>
+<p><strong>PIRATE </strong>имеет преимущество в анонимности и безопасности, но MimbleWimble имеет преимущество в масштабируемости на данный момент.</p>
+<p>Оба протокола могут быть улучшены с точки зрения удобства использования:</p>
+<p><strong>PIRATE </strong>в разработке легких кошельков с функциональностью z-адреса и MimbleWimble в том, чтобы сделать окончание транзакции неинтерактивным и более безопасным.</p>
+<p>Спасибо за ваше чтение!</p>
+<p>Перейдите по ссылкам для получения дополнительной информации о Pirate и MimbleWimble!</p>
+<p><strong>Полезные ссылки:</strong></p>
+<p><a href="https://medium.com/beam-mw/mimblewimbletechnologies/home" rel="noopener noreferrer">https://medium.com/beam-mw/mimblewimbletechnologies/home</a></p>
+<p><a href="https://explorer.beam.mw/blocks" rel="noopener noreferrer">https://explorer.beam.mw/blocks</a></p>
+<p><a href="https://docs.beam.mw/Mimblewimble.pdf" rel="noopener noreferrer">https://docs.beam.mw/Mimblewimble.pdf</a></p>
+<p><a href="https://github.com/mimblewimble/grin/blob/master/doc/grin4bitcoiners.md" rel="noopener noreferrer">https://github.com/mimblewimble/grin/blob/master/doc/grin4bitcoiners.md</a></p>
+<p><a href="https://github.com/mimblewimble/grin/blob/master/doc/intro.md" rel="noopener noreferrer">https://github.com/mimblewimble/grin/blob/master/doc/intro.md</a></p>
+<p><strong>PIRATE ссылки:</strong></p>
+<p>Сайт: <a href="http://pirate.black/" rel="noopener noreferrer">pirate.black</a></p>
+<p>Discord: <a href="https://t.co/OsfYFB2TP4" rel="noopener noreferrer">https://discord.gg/mBZhZgz</a></p>
+<p>Twitter: <a href="http://twitter.com/PirateChain" rel="noopener noreferrer">@PirateChain</a></p>
+<p>Telegram <a href="https://t.me/piratechain" rel="noopener noreferrer">https://t.me/piratechain</a></p>
+<p>Reddit: <a href="http://www.reddit.com/r/piratechain" rel="noopener noreferrer">www.reddit.com/r/piratechain</a></p>
+<p>Тема Bitcointalk: <a href="https://bitcointalk.org/index.php?topic=4979549.0" rel="noopener noreferrer">https://bitcointalk.org/index.php?topic=4979549.0</a></p>
+<p>Майнинг PIRATE: <a href="https://medium.com/@flexatron/how-to-mine-pirate-arrr-without-owning-an-expensive-rig-b8c26e409ae5" rel="noopener noreferrer">https://medium.com/@flexatron/how-to-mine-pirate-arrr-without-owning-an-expensive-rig-b8c26e409ae5</a></p>
+<p><strong>Купить ARRR</strong></p>
+<p>Зарегистрируйтесь: <a href="https://digitalprice.io/?inviter=4fdaf7" rel="noopener noreferrer">https://digitalprice.io/?inviter=4fdaf7</a></p>
+<p>Купить с помощью BTC: <a href="https://digitalprice.io/order?url=arrr-btc" rel="noopener noreferrer">https://digitalprice.io/order?url=arrr-btc</a></p>
+<p>Купить с помощью KMD: <a href="https://digitalprice.io/order?url=arrr-kmd" rel="noopener noreferrer">https://digitalprice.io/order?url=arrr-kmd</a></p>

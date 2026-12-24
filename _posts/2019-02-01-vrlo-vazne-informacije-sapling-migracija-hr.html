@@ -1,0 +1,77 @@
+---
+layout: post
+title: "Vrlo Važne Informacije Sapling Migracija"
+author: "PeLe"
+description: "Rok za prijenos sredstava sa starih adresa Sprout na nove adrese Sapling bio je 15. veljače 2019. Prefiksi zc i zs pomagali su korisnicima prepoznati vrstu adrese."
+tags: ["Sapling","Pirates","Migration","International","ARRR"]
+image: "/assets/img/blog/2019-02-01-vrlo-vazne-informacije-sapling-migracija-hr/a54b44b93048c5b52b5fbb8c.webp"
+image_alt: "UPOZORENJE!!! Ne zaboravite migraciju!!!"
+---
+<h3>Sve do 15. Veljače još uvijek je moguće migrirati Arrr novčiće iz Sprout u Sapling.</h3>
+<figure><img src="{{ '/assets/img/blog/2019-02-01-vrlo-vazne-informacije-sapling-migracija-hr/a54b44b93048c5b52b5fbb8c.webp' | relative_url }}" alt="UPOZORENJE!!! Ne zaboravite migraciju!!!"><figcaption>UPOZORENJE!!! Ne zaboravite migraciju!!!</figcaption></figure>
+<p>Ukoliko niste ARRR taknuli unazad nekoliko tjedana i mjeseci, trebate ovo PROČITATI SADA. Jer ovo je jedan od posljednjih podsjetnika prije nego što vaši novčići nakon 15. Veljače postanu bezvrijedni.</p>
+<p>Ako ste već premjestili svoje novčiće na Sapling, onda je sve u redu. Međutim, ako prvi put čitate riječi poput Sprout, Sapling, rok, zs-adrese i Migracija, sada biste trebali pažljivo ovo pročitati.</p>
+<p>U prosincu 2018. došlo je do važnog ažuriranja za Pirate. Neki bi također rekli da je to bio ‘fork’. I bio je, ali nije bilo novog novčića, već su sredstva morala preći sa zc adrese na zs adresu. Zc adrese su bile stare sprout adrese. Zs adrese su nove sapling adrese. Od 15.02.19. Sve adrese u Sproutu (zc-adrese) postaju bezvrijedne. Dakle, ako još uvijek imate novac u Sproutu, sada biste trebali reagirati tako da ga ne izgubite.</p>
+<p>Međutim, svi vlasnici ARRR-a i dalje trebaju postati aktivni do 15. Veljače 2019. Svatko mora preseliti svoj ARRR s njihove sprout adrese na novo generiranu sapling adresu.</p>
+<p>Postoji nekoliko načina za preseljenje ARRR-a iz Sprout u Sapling.</p>
+<p>Najjednostavniji i najpogodniji način je putem alata za migraciju koji odrađuje migraciju za vas.</p>
+<p><strong>Alat za uslugu migracije</strong></p>
+<p>Kako radi?</p>
+<p>1.) Navedite zs Sapling adresu. To je nova adresa na koju želite primiti migrirane novčiće. (morati ćete ju generirati u programu Agama ili putem CLI-a)</p>
+<p>2.) Dobijte svoju adresu depozita klikom na Get Deposit Address</p>
+<p>3.) Dobivate zc adresu na koju šaljete svoje novčiće sa trenutne zc (sprout) adrese</p>
+<p>4.) Za sada ste gotovi, morate malo pričekati.</p>
+<p>5.) Migracijski proces će migrirati zc sredstva na zs Sapling unutar 24 sata.</p>
+<p>Kontaktirajte CHMEX#0686 na discordu ako imate pitanja.</p>
+<p>Link na Migracijsku uslugu: <a href="https://dexstats.info/pirateswap.php" rel="noopener noreferrer">https://dexstats.info/pirateswap.php</a></p>
+<p>Možete i sami to obaviti. Ili ručno ili pomoću zMigrate aplikacije.</p>
+<p><strong>zMigrate App</strong></p>
+<p><strong>Zmigrate kontrolni popis</strong> (slijedite upute po ovom redoslijedu):</p>
+<p>1. Sigurnosno kopirajte wallet.dat i WIF ključ (!!! VRLO VAŽNO !!!)</p>
+<p>* Lokacija Wallet.dat:</p>
+<ul>
+<li>Windows: %AppData%\Komodo\Pirate</li>
+<li>MacOS: ~/Library/Application\ Support/Komodo/PIRATE</li>
+<li>Linux: ~/.komodo/PIRATE 2. Download latest Agama (0.3.3.a)</li>
+</ul>
+<p>2. Preuzmite najnoviju Agamu (0.3.3a)</p>
+<p><a href="https://github.com/KomodoPlatform/Agama/releases/multios-0.3.3a" rel="noopener noreferrer">https://github.com/KomodoPlatform/Agama/releases/multios-0.3.3a</a></p>
+<p>3. Sync Pirate novčanik do 100%</p>
+<p>Ako imate problema sa sinkronizacijom, izbrišite sve u Data dir i pokrenite bootstrap.</p>
+<p>* Data dirs:</p>
+<ul>
+<li>Windows: %AppData%\Komodo\Pirate</li>
+<li>MacOS: ~/Library/Application\ Support/Komodo/PIRATE</li>
+<li>Linux: ~/.komodo/PIRATE</li>
+</ul>
+<p>* Bootstrap: <a href="https://bootstrap.0x03.services/pirate/ARRR.html" rel="noopener noreferrer">https://bootstrap.0x03.services/pirate/ARRR.html</a></p>
+<ul>
+<li>Preuzmite bootstrap .zip ili .tar.gz ovisno o vašem OS i unzip u Data Dir prema lokaciji gore</li>
+<li>!!! JAKO VAŽNO !!! bootstrapping treba biti učinjeno sa zaustavljenim novčanikom i zatvorenom Agamom</li>
+</ul>
+<p>4. Napravite zs (sapling) adresu iz Agama&gt; Primljena kartica&gt; Nova adresa ili iz terminala *MacOS:</p>
+<p><code>cd /Applications/Agama.app/Contents/Resources/app/assets/bin/osx</code></p>
+<p><code>./komodo-cli -ac_name=PIRATE z_getnewaddress</code></p>
+<p><code>./komodo-cli -ac_name=PIRATE z_exportkey zsAddressYouJustCreated</code></p>
+<p>5. Follow KNOX zmigrate instructions</p>
+<ul>
+<li>Windows: <a href="https://github.com/PirateNetwork/docs/wiki/Use-zmigrate-Simple-UI-on-Windows" rel="noopener noreferrer">https://github.com/PirateNetwork/docs/wiki/Use-zmigrate-Simple-UI-on-Windows</a></li>
+<li>* MacOS / Linux: <a href="https://github.com/PirateNetwork/docs/wiki/Using-zmigrate-dApp-to-Migrate-Funds-from-Sprout-to-Sapling-Automatically" rel="noopener noreferrer">https://github.com/PirateNetwork/docs/wiki/Using-zmigrate-dApp-to-Migrate-Funds-from-Sprout-to-Sapling-Automatically</a></li>
+</ul>
+<p>Zmigrate dApp će prvo spojiti sve vaše utxo (sredstva) u novu zc (sprout) adresu, a zatim će ih kreirati i poslati na R adrese i odatle će biti premješteni na zs (sapling) adresu koju ste naveli prilikom pokretanja ./zmigrate PIRATE zsAddress.</p>
+<p>!!! Pustite da radi, nemojte ubiti komodod proces jer može stvoriti loše podatke/korumpirati vaš novčanik i morat ćete početi ispočetka !!!</p>
+<p>!!! Proces će trajati između 2 sata i nekoliko dana ovisno o tome koliko imate ARRR !!!</p>
+<p>!!! Ako ste na Windows isključite Automatsko ažuriranje i Automatsko ponovno pokretanje, jer je to uzrokovalo probleme !!!</p>
+<p>!!! Ako ste na Macbook onemogućite Sleep: System Preferences &gt; Energy Saver &gt; Power Adapter Tab &gt;Odaberite Spriječiti računalo od spavanja automatski &amp; stavite svoj Macbook za punjenje!</p>
+<p>!!! Nakon što je zmigrate gotov, od vas će se tražiti da pritisnete &lt;Enter&gt; da obrišete opid -&gt; pritisnite enter; provjerite sredstva !!!</p>
+<p>Ako još uvijek imate sredstva u zc (sprout) adresi, pokrenite zmigrate opet !!!</p>
+<p><strong>Molimo vas da se pridružite na Diskord za daljnju pomoć</strong></p>
+<p>Postoji još 2,8 milijuna pirata na sprout adresama koje treba što prije preseliti u sapling. Da bi taj proces bio brži i jednostavniji, <a href="http://twitter.com/KNOX" rel="noopener noreferrer">@KNOX</a> i <a href="http://twitter.com/mrlynch" rel="noopener noreferrer">@mrlynch</a> su spremni besplatno vam pomoći ako imate mali iznos. Sve što trebate učiniti je poslati adresu koja prima zs i svoj privatni ključ za zc adresu. Mi ćemo premjestiti vaša sredstva i poslati na isporučenu sapling adresu što je prije moguće. Već smo izvršili mnoge migracije i korisnici su nam povjerili veliku sumu sredstava, te smo zadržali njihovo povjerenje. Siguran sam da će kapetani ponovno jamčiti ako trebate provjeru. Sve što želimo je da vam pomognemo u migraciji.</p>
+<p>94,71% sadašnje opskrbe je u Saplingu; Iznos u Saplingu: 53,775,675 ARRR; Iznos u Sproutu: 2,823,592 ARRR; Git movin’ ye’ scallywags ‘n zmigrate yer funds ta’ Sapling</p>
+<blockquote><a href="https://discord.gg/K4NAfJy" rel="noopener noreferrer">https://discord.gg/K4NAfJy</a></blockquote>
+<p>More social media links:</p>
+<blockquote>Twitter: <a href="http://twitter.com/PirateChain" rel="noopener noreferrer">@PirateChain</a></blockquote>
+<blockquote>Telegram <a href="https://t.me/piratechain" rel="noopener noreferrer">https://t.me/piratechain</a></blockquote>
+<blockquote>Reddit: <a href="http://www.reddit.com/r/piratechain" rel="noopener noreferrer">www.reddit.com/r/piratechain</a></blockquote>
+<blockquote>Bitcointalk Topic: <a href="https://bitcointalk.org/index.php?topic=4979549.0" rel="noopener noreferrer">https://bitcointalk.org/index.php?topic=4979549.0</a></blockquote>
+<p>Seko</p>

@@ -122,6 +122,17 @@ test('compose a standard Jekyll HTML post with local images and stable retry key
   assert.ok(!post.content.includes('base64'));
 });
 
+test('articles require a plain-text introduction separate from the formatted body', () => {
+  const description = 'A'.repeat(500);
+  const post = makePost({...article, description});
+  assert.ok(post.content.includes('description: "' + description + '"'));
+  assert.ok(!post.content.split('\n---\n')[1].includes(description));
+  for (const value of [undefined, '', '  ', '<b>Intro</b>', 'two\nlines', description + 'a']) {
+    assert.throws(() => makePost({...article, description: value}), /introduction/);
+  }
+  assert.throws(() => makePost({...article, description: 'a'.repeat(301)}, undefined, {kind: 'documents'}), /summary/);
+});
+
 test('body text is literal, metadata stays in YAML values and image paths stay server-owned', () => {
   const post = makePost({...article, title: '“Test” "quoted": note', ops: [{insert: '<tag> & {{ page.title }} {% raw %}'}]});
   assert.ok(post.content.includes('&lt;tag&gt; &amp; &#123;&#123; page.title }} &#123;% raw %}'));

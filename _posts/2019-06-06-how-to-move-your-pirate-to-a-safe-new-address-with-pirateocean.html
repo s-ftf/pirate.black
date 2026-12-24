@@ -1,0 +1,58 @@
+---
+layout: post
+title: "How to move your Pirate to a safe new address with PirateOcean"
+author: "Oszy"
+description: "The June 2019 Agama security alert prompted a precautionary guide for PirateOcean users on moving ARRR to a fresh Sapling address and backing up the new wallet."
+tags: ["Komodo Platform","PirateOcean","Bitcoin","Privacy","Pirate Chain"]
+image: "/assets/img/blog/2019-06-06-how-to-move-your-pirate-to-a-safe-new-address-with-pirateocean/8b8c2284650b490c48cb3f9b.webp"
+image_alt: "How to move your Pirate to a safe new address with PirateOcean"
+---
+<img src="{{ '/assets/img/blog/2019-06-06-how-to-move-your-pirate-to-a-safe-new-address-with-pirateocean/8b8c2284650b490c48cb3f9b.webp' | relative_url }}" alt="How to move your Pirate to a safe new address with PirateOcean">
+<p>Every Agama user who entered mnemonic seed or private key into Agama in the past few months are potentially at risk of their funds being stolen.</p>
+<p>While <a href="https://twitter.com/PirateChain/status/1136268598895243264" rel="noopener noreferrer">it is very unlikely to affect Pirate in any way</a> let’s not take any chances, and see how to secure the funds you have.</p>
+<p>What you’ll need to to, is to create a new ZS address, in any other Pirate Wallet (PirateOcean, KomodoQT, Verus-Agama) in this example, I will show you how to do it in PirateOcean.</p>
+<p><a href="https://github.com/TheComputerGenie/PirateOcean/releases" rel="noopener noreferrer">Download the PirateOcean wallet from Github.</a></p>
+<p>Windows: <a href="https://github.com/TheComputerGenie/PirateOcean/releases/download/Beta1/PirateWallet_2001531b1_win.zip" rel="noopener noreferrer">https://github.com/TheComputerGenie/PirateOcean/releases/download/Beta1/PirateWallet_2001531b1_win.zip</a></p>
+<p>Linux: <a href="https://github.com/TheComputerGenie/PirateOcean/releases/download/Beta1/PirateWallet_2001531b1_linux.7z" rel="noopener noreferrer">https://github.com/TheComputerGenie/PirateOcean/releases/download/Beta1/PirateWallet_2001531b1_linux.7z</a></p>
+<p>Mac:<a href="https://github.com/TheComputerGenie/PirateOcean/releases/download/Beta1/PirateWallet_2001531b1_mac.zip" rel="noopener noreferrer">https://github.com/TheComputerGenie/PirateOcean/releases/download/Beta1/PirateWallet_2001531b1_mac.zip</a></p>
+<p><em>Please note that PirateOcean’s current version may not work with the latest release of Apple Mac OSX Mojave. If you experience difficulties running PirateOcean on your Mac please use our </em><a href="https://medium.com/piratechain/how-to-move-your-pirate-to-a-safe-new-address-with-verus-agama-c7c7bff71e08" rel="noopener noreferrer"><em>Verus-Agama guide.</em></a></p>
+<p>Once you have PirateOcean downloaded, start it up, it will use the same blockchain and wallet data as Agama, so no need to re-download the chain.</p>
+<p>Let it sync the chain and you should see your current address(es) with your full balance.</p>
+<p>To get a new address, and save the secret key of the new address, we will open up the console, and issue some commands.</p>
+<p>You can find the console in <strong>Help &gt; Debug Window &gt; Console Tab</strong></p>
+<p>Enter the follwing command:</p>
+<p><strong>z_getnewaddress</strong></p>
+<img src="{{ '/assets/img/blog/2019-06-06-how-to-move-your-pirate-to-a-safe-new-address-with-pirateocean/9d306ba66e79c87683672c61.webp' | relative_url }}" alt="How to move your Pirate to a safe new address with PirateOcean · 2">
+<p>In the next line you will see a new address starting with “zs”, make a note of this address, and also copy it to the clipboard.</p>
+<p>Next, while still in the console enter the following command:</p>
+<p><strong>z_exportkey “your new address”</strong></p>
+<img src="{{ '/assets/img/blog/2019-06-06-how-to-move-your-pirate-to-a-safe-new-address-with-pirateocean/c6bc12c069221f373a0faf34.webp' | relative_url }}" alt="How to move your Pirate to a safe new address with PirateOcean · 3">
+<p>You will see the secret extended key appear below, starting with <em>“secret-extended-key-main1”.</em></p>
+<p>Save it to a safe place don’t lose it, you will need it to import in the new wallet.</p>
+<p>Close debug window, and go to Z-Send tab.</p>
+<p>Send all funds to the newly created address.</p>
+<p>Do not close the wallet, until it is finished. For larger amounts with many inputs, it can take longer than usual. You can check status in the console with the command <strong>z_getoperationresult .</strong></p>
+<p>When the funds are received on the new ZS address, and you have you private key saved for the new address, you can now close PirateOcean and remove/rename or move the wallet.dat file.</p>
+<p>I suggest to <strong>rename </strong>it just in case you might need it in case anything happens.</p>
+<p>Location of the file are the following:</p>
+<p>Windows: %appdata%\Komodo\PIRATE\</p>
+<p>Mac: ~/Library/Application\ Support/Komodo/PIRATE/</p>
+<p>Linux: ~/.komodo/PIRATE/</p>
+<p>Now that you have your old wallet.dat renamed or moved, start up</p>
+<p>PirateOcean again, wait for the chain to sync, bring up the console same way as before <strong>Help &gt; Debug Window &gt; Console Tab</strong></p>
+<p>You will now need the secret extended key you saved earlier.</p>
+<p>Enter the following command to the console:</p>
+<p><strong>z_importkey “secret-extended-key”</strong></p>
+<img src="{{ '/assets/img/blog/2019-06-06-how-to-move-your-pirate-to-a-safe-new-address-with-pirateocean/e3c55ab851f63d32c399fc0d.webp' | relative_url }}" alt="How to move your Pirate to a safe new address with PirateOcean · 4">
+<p>If you see “null” as a result that is fine, it means no errors.</p>
+<p>You can also use:</p>
+<p><strong>z_importkey “secret-extended-key” whenkeyisnew BlockHeight</strong></p>
+<p>where <strong>BlockHeight </strong>is the block where re-scan should start from, in this case, use current block height from explorer -60 if you sent the funds within the last hour. This can speed up the re-scan.</p>
+<img src="{{ '/assets/img/blog/2019-06-06-how-to-move-your-pirate-to-a-safe-new-address-with-pirateocean/26a6cb6eaee3e791f25524b4.webp' | relative_url }}" alt="How to move your Pirate to a safe new address with PirateOcean · 5">
+<p>This will re-scan the blockchain for transactions related to your new address, so be patient and let it finish. If a re-scan does not happen automatically, close the wallet, create a shortcut on the Desktop for PirateOcean and start it with -rescan parameter.</p>
+<img src="{{ '/assets/img/blog/2019-06-06-how-to-move-your-pirate-to-a-safe-new-address-with-pirateocean/216c7f7b9b6e6b5cda06a238.webp' | relative_url }}" alt="How to move your Pirate to a safe new address with PirateOcean · 6">
+<p>If everything went well, you now have a safe new wallet.dat and a new ZS address for Pirate, and you should be able to see your full balance.</p>
+<p>The process is very similar in Verus-Agama and QT.</p>
+<p>Get new address, save secret key, send to new address, move old wallet.dat, import secret key to new wallet.dat, re-sync, backup new wallet.dat .</p>
+<p>If you have any trouble and need help moving your funds, please visit our Discord’s #wallet-support channel.</p>
+<p><a href="https://discord.gg/7DjnMsy" rel="noopener noreferrer">https://discord.gg/7DjnMsy</a></p>

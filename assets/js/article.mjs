@@ -6,6 +6,7 @@ export const photoName = /^[a-f0-9]{24}\.webp$/;
 export const imagePrefix = 'data:image/webp;base64,';
 export const maxBytes = 4 * 1024 * 1024;
 export const maxUploads = 8;
+export const introductionLimit = 500;
 const videoID = /^[A-Za-z0-9_-]{11}$/;
 export const tableLimits = {rows: 200, columns: 100, cells: 3000, length: 2000};
 const articleLength = 100000;
@@ -46,7 +47,8 @@ export function metadata(input, kind = 'blog') {
   return {
     title: plain(input.title, 140, 'the title'),
     author: plain(input.author, 80, 'the byline'),
-    description: plain(input.description, 300, 'the summary'),
+    description: kind === 'blog' ? plain(input.description, introductionLimit, 'the introduction') :
+      plain(input.description, 300, 'the summary'),
     tags: [...new Set(tags.map(tag => {
       const topic = plain(tag, 80, 'each topic');
       check(!topic.includes(','), 'Separate topics with commas.');
