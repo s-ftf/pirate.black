@@ -1,16 +1,19 @@
 const assert = require('node:assert/strict');
+const {createHash} = require('node:crypto');
 const {readFileSync} = require('node:fs');
 
 module.exports = async function checkReview(page, site) {
   const {makePost} = await import('./post.mjs');
   const {REPOSITORY, BASE_BRANCH} = JSON.parse(readFileSync('worker/wrangler.jsonc')).vars;
+  const contributor = {login: 'editor', id: 43, type: 'User'};
   const post = makePost({
     original: null, title: 'Proposed article', description: 'Review this introduction.', tags: ['News'],
     cover: {alt: 'Cover', src: 'data:image/webp;base64,UklGRiQAAABXRUJQVlA4IBgAAAAwAQCdASoBAAEAAgA0JaQAA3AA/vuUAAA='},
     ops: [{insert: 'A <literal> note.\n'}, {insert: 'Guide', attributes: {link: '../documents/atomic-swaps/'}}]
-  }, '2026-01-02', {user: {login: 'editor', id: 42}});
+  }, '2026-01-02', {user: contributor});
   const [[image, bytes]] = post.files;
-  const article = {filename: '_posts/' + post.id + '.html', status: 'added'};
+  const blob = createHash('sha1').update('blob ' + Buffer.byteLength(post.content) + '\0').update(post.content).digest('hex');
+  const article = {filename: '_posts/' + post.id + '.html', status: 'added', sha: blob};
   const doc = {filename: '_documents/atomic-swaps.html', status: 'modified'};
   const registry = {filename: '_data/wiki.json', status: 'modified'};
   const wiki = JSON.parse(readFileSync(registry.filename));
@@ -38,7 +41,7 @@ module.exports = async function checkReview(page, site) {
       return route.fulfill({headers, json: [{...pull, number: 22, title: 'Another proposal'}]});
     }
     if (url.startsWith(api + '?') && new URL(url).searchParams.get('head') === pull.head.label) {
-      return route.fulfill({headers, json: [pull]});
+      return route.fulfill({headers, json: [{...pull, maintainer_can_modify: undefined}]});
     }
     if (url === api + '/21') return route.fulfill({headers, json: pull});
     if (url === api + '/21/files?per_page=100') return route.fulfill({headers, json: files});
@@ -48,8 +51,9 @@ module.exports = async function checkReview(page, site) {
   });
   async function open(ref, changes, query = '') {
     files = changes;
-    pull = {number: 21, state: 'open', changed_files: files.length,
-      head: {label: 'editor:' + ref, ref, sha, repo: {full_name: fork}},
+    pull = {number: 21, state: 'open', changed_files: files.length, user: contributor, maintainer_can_modify: true,
+      head: {label: 'editor:' + ref, ref, sha, user: contributor,
+        repo: {full_name: fork, fork: true, default_branch: BASE_BRANCH, owner: contributor}},
       base: {ref: BASE_BRANCH, repo: {full_name: REPOSITORY}}};
     await page.goto(site + 'review/?' + (query || new URLSearchParams({head: pull.head.label})));
   }
@@ -65,6 +69,7 @@ module.exports = async function checkReview(page, site) {
     const pullURL = 'https://github.com/' + REPOSITORY + '/pull/21';
     assert.equal(await page.getAttribute('#review-info #review-pull', 'href'), pullURL);
     assert.equal(await page.getAttribute('#review-pull + #review-files', 'href'), pullURL + '/files');
+    assert.ok(await page.isVisible('#review-edit'));
     const cover = page.locator('.story .cover');
     await cover.evaluate(img => img.decode());
     assert.equal(await cover.getAttribute('src'), raw + image);
@@ -81,11 +86,18 @@ module.exports = async function checkReview(page, site) {
     assert.match(text, /#21(?!\d)/);
     assert.ok(text.includes(title));
     assert.equal(await item.locator('em').count(), 0);
+    const previews = item.getByRole('link', {name: 'Preview', exact: true});
+    const githubLinks = item.getByRole('link', {name: 'View PR on GitHub'});
+    assert.equal(await previews.getAttribute('href'), '?pr=21');
+    assert.ok(await previews.locator('svg').isVisible());
+    assert.equal(await githubLinks.getAttribute('href'), pullURL);
     await page.click('#more-pulls');
-    await item.locator('a[href="?pr=22"]').waitFor();
+    await previews.nth(1).waitFor();
     assert.equal(await item.count(), 2);
+    assert.equal(await previews.nth(1).getAttribute('href'), '?pr=22');
+    assert.equal(await githubLinks.nth(1).getAttribute('href'), 'https://github.com/' + REPOSITORY + '/pull/22');
     assert.ok(await page.isHidden('#more-pulls'));
-    await item.locator('a[href="?pr=21"]').click();
+    await previews.first().click();
     assert.equal(await page.textContent('.story h1'), post.title);
 
     openRequests = {json: []};
@@ -100,6 +112,83 @@ module.exports = async function checkReview(page, site) {
     await page.fill('#pr', '21');
     await page.press('#pr', 'Enter');
     assert.equal(await page.textContent('.story h1'), post.title);
+
+    // Amend the exact reviewed revision, keeping the original author and fork image.
+    await page.click('#review-edit');
+    const editor = new URL(page.url());
+    assert.equal(editor.origin + editor.pathname, site + 'blog/write.html');
+    assert.deepEqual(Object.fromEntries(editor.searchParams), {edit: post.id, pr: '21', head: sha});
+    const proposal = {kind: 'blog', action: 'amend', pr: 21, head: sha};
+    const original = {id: post.id, sha: article.sha};
+    const endpoint = await page.getAttribute('#workspace', 'data-endpoint');
+    const prepare = new URL('/api/prepare', endpoint).href;
+    const calls = [];
+    const headers = {'Access-Control-Allow-Origin': new URL(site).origin};
+    let denied = true;
+    async function amend(route) {
+      const request = route.request();
+      if (request.method() === 'OPTIONS') return route.fallback();
+      if (denied) return route.fulfill({headers, status: 403, json: {error: 'Write access required.'}});
+      const body = request.postDataJSON();
+      calls.push({url: request.url(), auth: request.headers().authorization, body});
+      const json = request.url() === prepare
+        ? {original, source: post.content, raw: raw.slice(0, -1).replace(sha, body.head), author: contributor.login}
+        : {number: 21};
+      return route.fulfill({headers, json});
+    }
+    await page.route(prepare, amend);
+    await page.route(endpoint, amend);
+    try {
+      await page.click('#sign-in');
+      await page.locator('#submit-status').filter({hasText: 'Write access required.'}).waitFor();
+      assert.ok(await page.isHidden('#compose') && await page.isHidden('#proof-panel'));
+      denied = false;
+      await page.click('#sign-out');
+      await page.locator('#submit-status').filter({hasText: 'Signed out'}).waitFor();
+      await page.click('#sign-in');
+      await page.locator('#compose').waitFor();
+      assert.deepEqual(calls, [{url: prepare, auth: 'Bearer test-session', body: proposal}]);
+      assert.equal(await page.inputValue('#headline'), post.title);
+      assert.equal(await page.inputValue('#author'), contributor.login);
+      assert.equal(await page.getAttribute('#cover img', 'src'), raw + image);
+      assert.match(await page.textContent('.ql-editor'), /A <literal> note/);
+      await page.fill('#headline', 'Revised article');
+      await page.getByText('Saved in this browser', {exact: true}).waitFor();
+      // A different reviewed commit of the same PR must not restore that draft.
+      const fresh = new URL(editor);
+      fresh.searchParams.set('head', 'c'.repeat(40));
+      await page.goto(fresh.href);
+      await page.click('#sign-in');
+      await page.locator('#compose').waitFor();
+      assert.equal(await page.inputValue('#headline'), post.title);
+      await page.goto(editor.href);
+      await page.click('#sign-in');
+      await page.getByText('Draft restored from this browser', {exact: true}).waitFor();
+      await page.click('#preview');
+      assert.equal(await page.textContent('#review h1'), 'Revised article');
+      await page.click('#submit');
+      await page.locator('#sent').waitFor();
+      const submits = calls.filter(call => call.url === endpoint);
+      assert.equal(submits.length, 1);
+      const {article: edited, ...rest} = submits[0].body;
+      assert.equal(submits[0].auth, 'Bearer test-session');
+      assert.deepEqual(rest, {...proposal, token: 'test'});
+      assert.deepEqual(edited.original, original);
+      assert.equal(edited.title, 'Revised article');
+      assert.equal(edited.author, contributor.login);
+      assert.equal(edited.cover.src, image.split('/').pop());
+      assert.equal(await page.getAttribute('#sent a', 'href'), pullURL);
+    } finally {
+      await page.unroute(prepare, amend);
+      await page.unroute(endpoint, amend);
+    }
+
+    for (const permission of [{state: 'closed'}, {state: 'open', maintainer_can_modify: false}]) {
+      Object.assign(pull, permission);
+      await page.goto(site + 'review/?pr=21');
+      assert.equal(await page.textContent('.story h1'), post.title);
+      assert.ok(await page.isHidden('#review-edit'));
+    }
 
     // Compare an imported article with Jekyll's output, including its byline
     // and section links. Ignore indentation and the different image hosts.
@@ -159,7 +248,7 @@ module.exports = async function checkReview(page, site) {
     assert.match(await page.textContent('#review-error'), /unsupported formatting/);
     assert.equal(await page.isVisible('.story'), false);
     assert.equal(await page.evaluate(() => window.untrusted), undefined);
-    console.log('Verified open PRs, manual lookup, fork previews, wiki changes and rejection of unsupported HTML.');
+    console.log('Verified open PRs, manual lookup, fork previews, maintainer edits, wiki changes and rejection of unsupported HTML.');
   } finally {
     await page.unroute(github);
   }

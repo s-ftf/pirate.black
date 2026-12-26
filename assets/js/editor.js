@@ -2,7 +2,7 @@ import { signIn, signOut } from './github-auth.js';
 import { documentId, postId, metadata, photoName, renderBody, maxBytes, maxUploads, introductionLimit, checkImageCount, check, linkURL } from './article.mjs';
 import { choosePhoto, registerEmbeds } from './editor-images.js';
 import { editBlock, registerBlocks } from './editor-blocks.js';
-import { readPhoto, readProse } from './story-reader.js';
+import { readPhoto, readProse, readSource } from './story-reader.js';
 import { showSwapDiagram } from './swap-diagram.js';
 import { addVideoPreviews } from './video-previews.js';
 
@@ -12,6 +12,8 @@ const query = new URLSearchParams(location.search);
 const edit = query.get('edit');
 const docs = query.get('type') === 'document';
 const kind = docs ? 'documents' : 'blog';
+const amendment = query.has('pr') || query.has('head')
+  ? {kind, action: 'amend', pr: Number(query.get('pr')), head: query.get('head')} : null;
 const deleting = docs && !!edit && query.get('action') === 'delete';
 const wordpress = !docs && edit && query.get('legacy') === '1';
 const collection = $('#collection');
@@ -20,8 +22,9 @@ const requested = docs && !edit ? query.get('collection') || '' : '';
 const initialCollection = documentId.test(requested) ? requested : '';
 // Opening New entry in another collection must not replace an existing draft.
 const draftId = edit ? (docs ? 'edit:' : '') + edit : initialCollection ? 'new:' + initialCollection : 'new';
-const draftKey = settings.base + ':' + kind + '-draft:' + draftId;
-const folder = settings.base + '/assets/img/' + kind + '/' + edit + '/';
+const draftKey = settings.base + ':' + kind + '-draft:' +
+  (amendment ? 'pr:' + amendment.pr + ':' + amendment.head : draftId);
+let folder = settings.base + '/assets/img/' + kind + '/' + edit + '/';
 const imageURL = src => photoName.test(src) ? folder + src : src;
 const form = $('#article-form');
 const summary = $('#summary');
@@ -32,6 +35,39 @@ const submit = $('#submit');
 const result = $('#submit-status');
 let account, loginRequest, sending = false;
 let editor, cover, published, original = null, saveTimer, token, widget, pending;
+
+function canSubmit() {
+  return location.protocol === 'https:' && location.origin + settings.base === settings.site && !!settings.endpoint && !!settings.key;
+}
+
+// Check maintainer access before composing, then check it again on the Worker
+// at save time. No draft or published article is substituted for a stale PR.
+function requestSubmission() {
+  check(!docs && postId.test(edit) && /^[1-9]\d{0,8}$/.test(query.get('pr')) &&
+    /^[a-f0-9]{40}$/.test(amendment.head), 'Invalid submission link.');
+  const label = 'PR #' + amendment.pr;
+  document.title = 'Edit submission · ' + label + ' | Pirate Chain';
+  $('#submit-heading').textContent = 'Edit submission · ' + label;
+  $('#submit-intro').textContent = 'Sign in with a GitHub account that has write access to this repository. Saving adds a commit to the existing pull request. Merging is a separate step on GitHub.';
+  $('#fork-help').hidden = true;
+  $('#loading').hidden = true;
+  $('#review').hidden = false;
+  $('#review .story').hidden = submit.hidden = preview.hidden = true;
+  $('#back').textContent = 'Back to preview';
+  $('#back').onclick = () => location.assign(settings.base + '/review/?pr=' + amendment.pr);
+  $('#sign-in').disabled = !canSubmit();
+  if ($('#sign-in').disabled) result.textContent = 'Open the published site to edit a submission.';
+}
+
+async function readSubmission() {
+  result.textContent = 'Checking access and loading the submitted article…';
+  const {original, source, raw, author} = await send('prepare', amendment);
+  check(original?.id === edit && raw?.endsWith('/' + amendment.head), 'Reopen the preview to load this submission.');
+  const data = readSource(source, kind, edit, raw);
+  folder = raw + '/assets/img/blog/' + edit + '/';
+  const cover = data.image ? {src: data.image.slice(folder.length), alt: data.image_alt} : null;
+  return {...data, original, author, cover};
+}
 
 // Read only the post layout and the exact HTML subset emitted by renderBody.
 // Fail closed on unfamiliar markup instead of silently losing a manual edit.
@@ -280,11 +316,12 @@ function review(forSubmission) {
     metadata(input, kind);
     if (docs && !published?.wallet) check(collection.value, 'Choose a collection before submitting.');
     if (edit) check(original.sha === published.original.sha, 'The published page changed. Save your text, discard this draft and apply your changes to the latest version.');
-    if (location.protocol !== 'https:' || location.origin + settings.base !== settings.site || !settings.endpoint || !settings.key) {
+    if (!canSubmit()) {
       result.textContent = 'Local preview only. Open the published editor to submit a pull request.';
       return;
     }
-    pending = {kind, article: deleting ? {original} : input, action: deleting ? 'delete' : 'save', ...placement()};
+    pending = amendment ? {...amendment, article: input} :
+      {kind, article: deleting ? {original} : input, action: deleting ? 'delete' : 'save', ...placement()};
     updateAccount();
   } catch (err) {
     result.textContent = err.message;
@@ -331,9 +368,9 @@ function enableSubmit() {
 function updateAccount() {
   resetVerification();
   $('#signature').value = '';
-  $('#proof-panel').hidden = !account || deleting;
+  $('#proof-panel').hidden = !account || !pending || deleting;
   $('#sign-in').hidden = Boolean(account);
-  $('#sign-in').disabled = !pending;
+  $('#sign-in').disabled = !pending && !(amendment && !published);
   $('#sign-out').hidden = $('#account span').hidden = !account;
   $('#author').value = published?.author || account?.login || '';
   $('#review .author').textContent = $('#author').value || 'GitHub contributor';
@@ -341,7 +378,7 @@ function updateAccount() {
   if (account) {
     $('#account img').src = account.avatar_url;
     $('#account strong').textContent = '@' + account.login;
-    verify();
+    if (pending) verify();
   }
 }
 
@@ -354,12 +391,17 @@ $('#sign-in').onclick = async () => {
     const user = await signIn(settings.endpoint, request.signal);
     if (request.signal.aborted) return;
     account = user;
+    if (amendment && !published) {
+      published = await readSubmission();
+      await start();
+    }
     result.textContent = '';
     updateAccount();
   } catch (err) {
     if (request.signal.aborted) return;
     result.textContent = err.message;
-    $('#sign-in').disabled = false;
+    if (account) updateAccount();
+    else $('#sign-in').disabled = false;
   }
 };
 
@@ -425,7 +467,7 @@ $('#download-source').onclick = async () => {
 submit.onclick = async () => {
   if (submit.disabled) return;
   busy(true);
-  result.textContent = 'Opening a pull request…';
+  result.textContent = amendment ? 'Saving changes to the pull request…' : 'Opening a pull request…';
   try {
     const file = $('#signature').files[0];
     let signature;
@@ -437,7 +479,8 @@ submit.onclick = async () => {
         !signature.includes('PRIVATE KEY'), warning);
     }
     const data = await send('submit', {token, signature});
-    check(Number.isSafeInteger(data.number), 'Could not open the pull request.');
+    check(Number.isSafeInteger(data.number) && (!amendment || data.number === amendment.pr),
+      'Could not confirm the pull request. Check GitHub before retrying.');
     clearTimeout(saveTimer);
     saveTimer = null;
     try { if (!deleting) localStorage.removeItem(draftKey); } catch { /* Storage may be disabled. */ }
@@ -469,6 +512,7 @@ function openPreview(forSubmission) {
 }
 
 async function start() {
+  if (amendment && !published) return requestSubmission();
   summary.maxLength = docs ? 300 : introductionLimit;
   if (docs) {
     $('#headline').placeholder = 'Document title';
@@ -480,7 +524,19 @@ async function start() {
     document.title = 'Document editor | Pirate Chain';
     $('.editor-heading h1').textContent = 'New document';
   }
-  if (edit !== null) {
+  if (amendment) {
+    const label = 'PR #' + amendment.pr;
+    $('.editor-heading h1').textContent = 'Edit submission · ' + label;
+    $('#draft-help').textContent = 'This draft stays in your browser until you save changes to ' + label + '.';
+    $('#review').hidden = true;
+    $('#review .story').hidden = submit.hidden = preview.hidden = false;
+    $('#submit-heading').textContent = 'Update ' + label + '?';
+    $('#submit-intro').textContent = 'Your changes will be committed to the existing pull request. The original author keeps their byline. Any previous signature applies only to the earlier revision.';
+    $('#back').textContent = 'Continue editing';
+    submit.textContent = 'Save changes to ' + label;
+    $('#sent h1').textContent = label + ' updated';
+    $('#sent p').textContent = 'Review the new commit and checks on GitHub before merging.';
+  } else if (edit !== null) {
     $('.editor-heading h1').textContent = docs ? 'Edit document' : 'Edit article';
     published = await readPublished();
   }
@@ -528,7 +584,8 @@ async function start() {
   editor.on('text-change', changed);
   window.addEventListener('pagehide', () => { if (saveTimer) save(); });
   $('#reset').onclick = () => {
-    if (!confirm(edit ? 'Discard changes and restore the published page?' : 'Discard this draft and its images?')) return;
+    if (!confirm(amendment ? 'Discard changes and restore the submitted article?' :
+      edit ? 'Discard changes and restore the published page?' : 'Discard this draft and its images?')) return;
     clearTimeout(saveTimer);
     saveTimer = null;
     try { localStorage.removeItem(draftKey); } catch { /* Storage may be disabled. */ }

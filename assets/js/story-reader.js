@@ -139,5 +139,5 @@ export function readSource(source, kind, id, rawRoot) {
     .replace(/<a href="\.\.\/documents\/([a-z0-9-]+)\/"/g, `<a href="{{ '/documents/$1/' | relative_url }}"`);
   check(body === canonical + '\n', unsupported);
   if (info.image) info.image = rawRoot + info.image;
-  return {...info, html: renderBody(ops, src => rawRoot + folder + src)};
+  return {...info, ops, html: renderBody(ops, src => rawRoot + folder + src)};
 }

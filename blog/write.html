@@ -124,7 +124,7 @@ permalink: /blog/write.html
           <small>JPEG, PNG or WebP up to 10 MB</small>
         </div>
         <button class="action" type="submit">Review &amp; submit →</button>
-        <p>Your draft stays in this browser. Sign in with GitHub at review to propose a public change.</p>
+        <p id="draft-help">Your draft stays in this browser. Sign in with GitHub at review to propose a public change.</p>
       </aside>
     </form>
     <p class="notice" id="form-error" role="alert"></p>
@@ -144,8 +144,8 @@ permalink: /blog/write.html
     <section class="submit-panel" aria-labelledby="submit-heading">
       <div>
         <h2 id="submit-heading">Ready for review?</h2>
-        <p>Sign in to open a public pull request under your GitHub account. Anyone can contribute. A maintainer reviews and merges each change.</p>
-        <p>GitHub grants this app write access to public repositories (<code>public_repo</code>). Submitting creates or reuses your public fork and publishes your proposal there, including any images. <a href="{{ '/blog/contributing.html' | relative_url }}">How it works</a></p>
+        <p id="submit-intro">Sign in to open a public pull request under your GitHub account. Anyone can contribute. A maintainer reviews and merges each change.</p>
+        <p>GitHub grants this app write access to public repositories (<code>public_repo</code>). <span id="fork-help">Submitting creates or reuses your public fork and publishes your proposal there, including any images.</span> <a href="{{ '/blog/contributing.html' | relative_url }}">How it works</a></p>
         <label id="deletion" hidden><input type="checkbox" id="confirm-delete"> I want to propose removing this document from the library.</label>
         <div id="account">
           <button id="sign-in" class="action outline" type="button" disabled>Sign in with GitHub</button>

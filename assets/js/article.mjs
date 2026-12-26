@@ -22,6 +22,31 @@ export function check(value, message) {
   if (!value) throw new SubmissionError(message);
 }
 
+// Both the preview and the Worker check the complete GitHub diff. Only an
+// article and its own images and proofs can be edited as one submission.
+export function editableArticle(pull, files, repository, base) {
+  const target = pull.head?.repo;
+  if (pull.state !== 'open' || pull.merged_at || pull.base?.ref !== base ||
+      pull.base.repo?.full_name !== repository || !target || target.private ||
+      !/^[\w-]+\/(?!\.{1,2}$)[\w.-]+$/.test(target.full_name) ||
+      !/^blog\/[a-z0-9-]+$/.test(pull.head.ref) || pull.head.ref === base ||
+      pull.head.ref === target.default_branch || files.length !== pull.changed_files) return;
+  if (target.full_name !== repository && (!target.fork || pull.maintainer_can_modify !== true)) return;
+  const page = files.find(file => file.filename.startsWith('_posts/'));
+  const id = page?.filename.match(/^_posts\/(.+)\.html$/)?.[1];
+  if (!id || !postId.test(id) || !['added', 'modified'].includes(page.status)) return;
+  const images = 'assets/img/blog/' + id + '/';
+  const proofs = 'assets/proofs/blog/' + id + '/';
+  for (const file of files) {
+    if (file === page) continue;
+    if (file.status !== 'added') return;
+    if (file.filename.startsWith(images) && photoName.test(file.filename.slice(images.length))) continue;
+    if (file.filename.startsWith(proofs) && /^[a-f0-9]{64}\.asc$/.test(file.filename.slice(proofs.length))) continue;
+    return;
+  }
+  return {id, page};
+}
+
 function fields(value, allowed) {
   check(value && typeof value === 'object' && !Array.isArray(value) &&
     Object.keys(value).every(key => allowed.includes(key)), 'Unexpected article fields.');

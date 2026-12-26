@@ -1,4 +1,4 @@
-import { check, documentId, postId, maxBytes, SubmissionError } from './article.mjs';
+import { check, documentId, editableArticle, postId, maxBytes, SubmissionError } from './article.mjs';
 import { readSource } from './story-reader.js';
 import { addVideoPreviews } from './video-previews.js';
 import { showSwapDiagram } from './swap-diagram.js';
@@ -37,6 +37,7 @@ async function load(url) {
 
 async function listOpenPulls(page = 1) {
   const list = $('#open-pulls');
+  const template = $('#open-pull').content.querySelector('li');
   const status = $('#open-pulls-status');
   const more = $('#more-pulls');
   $('#open-requests').hidden = false;
@@ -47,15 +48,14 @@ async function listOpenPulls(page = 1) {
     const items = await response.json();
     for (const pull of items) {
       if (!Number.isSafeInteger(pull.number) || pull.state !== 'open') continue;
-      const item = document.createElement('li');
-      const preview = link('?pr=' + pull.number, '');
-      const title = document.createElement('strong');
-      title.textContent = pull.title;
-      const meta = document.createElement('small');
-      meta.textContent = ['#' + pull.number, pull.user && '@' + pull.user.login, pull.draft && 'Draft']
+      const item = document.importNode(template, true);
+      const preview = '?pr=' + pull.number;
+      item.querySelector('.pull-summary').href = preview;
+      item.querySelector('.pull-preview').href = preview;
+      item.querySelector('.pull-github').href = 'https://github.com/' + repository + '/pull/' + pull.number;
+      item.querySelector('strong').textContent = pull.title;
+      item.querySelector('small').textContent = ['#' + pull.number, pull.user && '@' + pull.user.login, pull.draft && 'Draft']
         .filter(Boolean).join(' · ');
-      preview.append(title, meta);
-      item.append(preview);
       list.append(item);
     }
     status.textContent = list.childElementCount ? '' : 'No open pull requests.';
@@ -80,6 +80,11 @@ async function findPull() {
     const [pull] = JSON.parse(await load(pulls + '?' + query));
     check(pull?.head.label.toLowerCase() === head.toLowerCase(),
       'No matching pull request was found. If it was just submitted, reload this page in a moment.');
+    // The listing can omit the file count and maintainer edit permission.
+    if (pull.state === 'open' && pull.head.ref.startsWith('blog/') &&
+        (pull.changed_files === undefined || pull.maintainer_can_modify === undefined)) {
+      return JSON.parse(await load(pulls + '/' + pull.number));
+    }
     return pull;
   }
   const number = params.get('pr');
@@ -180,13 +185,14 @@ function renderStory(data, id, docs) {
   return story;
 }
 
-async function addSignature(story, data, source, sourceURL, raw, proof) {
+async function addSignature(story, data, source, sourceURL, raw, proofs) {
   const signer = data.editor_login || data.github_login;
   if (!signer) return;
   const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(source));
   const digest = Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, '0')).join('');
   // As on the published page, only link a proof for these exact source bytes.
-  if (!proof.endsWith('/' + digest + '.asc')) return;
+  const proof = proofs.find(path => path.endsWith('/' + digest + '.asc'));
+  if (!proof) return;
   const signature = document.createElement('aside');
   signature.className = 'signature';
   const label = document.createElement('strong');
@@ -218,8 +224,9 @@ async function preview() {
 
   // A move can change only the registry, and a signature can be the only
   // addition to an unchanged page. Both still have a readable source file.
-  const proof = files.filter(file => file.status !== 'removed')
-    .map(file => file.filename.match(/^assets\/proofs\/(blog|documents)\/([\w-]+)\/[a-f0-9]{64}\.asc$/)).find(Boolean);
+  const proofs = files.filter(file => file.status !== 'removed')
+    .map(file => file.filename.match(/^assets\/proofs\/(blog|documents)\/([\w-]+)\/[a-f0-9]{64}\.asc$/)).filter(Boolean);
+  const proof = proofs[0];
   const page = pages[0];
   const docs = management || (page ? page.filename.startsWith('_documents/') : registry || proof?.[1] === 'documents');
   const wiki = docs && validateWiki(JSON.parse(await load(raw + '/_data/wiki.json')));
@@ -246,9 +253,20 @@ async function preview() {
     throw new SubmissionError('This revision uses unsupported formatting. Review the changed files on GitHub.');
   }
   const story = renderStory(data, id, docs);
-  if (proof && proof[2] === id) await addSignature(story, data, source, sourceURL, raw, proof[0]);
+  const signatures = proofs.filter(match => match[1] === (docs ? 'documents' : 'blog') && match[2] === id);
+  if (signatures.length) await addSignature(story, data, source, sourceURL, raw, signatures.map(match => match[0]));
   if (docs) showWikiPage(root, story, wiki, id, browseWiki ? reviewLink : undefined);
-  else root.append(story);
+  else {
+    story.querySelector('.story-actions').hidden = false;
+    if (editableArticle(pull, files, repository, 'main')?.id === id) {
+      const edit = story.querySelector('#review-edit');
+      edit.href = '../blog/write.html?' + new URLSearchParams({edit: id, pr: pull.number, head: sha});
+      edit.hidden = false;
+    } else if (pull.state === 'open' && repo?.fork && pull.maintainer_can_modify === false) {
+      story.querySelector('#review-readonly').hidden = false;
+    }
+    root.append(story);
+  }
   document.title = data.title + ' | ' + document.title;
 }
 

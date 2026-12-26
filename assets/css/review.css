@@ -14,6 +14,8 @@
 #review-files, .review-message a { color: var(--gold); }
 #review-files:hover, .review-message a:hover { text-decoration: underline; }
 .review-message { max-width: 770px; margin-inline: auto; }
+#review-content .story-actions { padding-bottom: 0; }
+#review-readonly { color: var(--muted); text-align: right; }
 .review-message > :not([hidden]) { margin-top: clamp(32px, 6vw, 76px); }
 .review-message h1 { margin-bottom: 16px; }
 #review-form label { display: block; margin: 24px 0 8px; font-size: 14px; }
@@ -22,20 +24,30 @@
 #open-requests { margin-top: 48px; }
 #open-requests h2 { font-size: 22px; letter-spacing: -.02em; margin-bottom: 16px; }
 #open-pulls { margin: 0; padding: 0; list-style: none; }
-#open-pulls li { border-bottom: 1px solid var(--rule); }
-#open-pulls li:first-child { border-top: 1px solid var(--rule); }
-#open-pulls a {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+#open-pulls li {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 4px 20px;
+  gap: 12px 20px;
   padding: 18px 0;
-  overflow-wrap: anywhere;
-  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
 }
+#open-pulls li:first-child { border-top: 1px solid var(--rule); }
+#open-pulls a { text-decoration: none; }
+.pull-summary { display: grid; gap: 4px; flex: 1 1 240px; overflow-wrap: anywhere; }
 #open-pulls strong { color: var(--ink); font-size: 18px; font-weight: 500; }
-#open-pulls small { grid-column: 1; color: var(--muted); font: 12px/1.6 var(--mono); }
-#open-pulls a::after { content: "Preview →"; grid-area: 1 / 2 / 3; font-size: 14px; }
+#open-pulls small { color: var(--muted); font: 12px/1.6 var(--mono); }
 #open-pulls a:is(:hover, :focus-visible) strong { color: var(--gold-light); }
+#open-pulls .review-actions { gap: 8px; }
+.pull-preview, .pull-github { gap: 6px; }
+#open-pulls .action { padding-inline: clamp(8px, 3vw, 16px); }
+.pull-github::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  -webkit-mask: url("../img/os/github.svg") center / contain no-repeat;
+  mask: url("../img/os/github.svg") center / contain no-repeat;
+}
 #open-pulls-status, #more-pulls { font-size: 14px; }
 #more-pulls { color: var(--gold); margin-top: 12px; }

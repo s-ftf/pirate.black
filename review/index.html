@@ -18,11 +18,19 @@ description: Preview proposed changes to the Pirate Chain blog and Pirate Docume
     <p id="review-error" role="alert" hidden></p>
     <form id="review-form" hidden>
       <h1>Review submissions</h1>
-      <p>Choose an open pull request or enter its number to preview a blog article or wiki page. Maintainers can approve, close, or request changes on GitHub.</p>
+      <p>Choose an open pull request or enter its number to preview a blog article or wiki page. Maintainers can edit eligible articles here and review or merge changes on GitHub.</p>
       <label for="pr">Pull request number</label>
       <div>
         <input id="pr" name="pr" type="number" inputmode="numeric" min="1" max="999999999" required>
-        <button class="action" type="submit">Preview</button>
+        <button class="action pull-preview" type="submit">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24">
+            <g id="preview-eye" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/>
+              <circle cx="12" cy="12" r="3.25"/>
+            </g>
+          </svg>
+          Preview
+        </button>
       </div>
     </form>
     <section id="open-requests" aria-labelledby="open-pulls-title" hidden>
@@ -34,8 +42,25 @@ description: Preview proposed changes to the Pirate Chain blog and Pirate Docume
   </div>
   <div id="review-content"></div>
 </div>
+<template id="open-pull">
+  <li>
+    <a class="pull-summary"><strong></strong><small></small></a>
+    <div class="review-actions">
+      <a class="action pull-preview">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><use href="#preview-eye"/></svg>
+        Preview
+      </a>
+      <a class="action outline pull-github">View PR on GitHub</a>
+    </div>
+  </li>
+</template>
 <template id="review-story">
   <article class="story">
+    <div class="story-actions" lang="en" hidden>
+      <a href="{{ '/review/' | relative_url }}">All submissions</a>
+      <a class="action outline" id="review-edit" hidden>Edit submission</a>
+      <span id="review-readonly" hidden>Maintainer edits are disabled on this fork.</span>
+    </div>
     <header>
       <div class="byline" lang="en"></div>
       <h1></h1>

@@ -7,13 +7,6 @@ import { makePost } from './post.mjs';
 const path = '_data/wiki.json';
 const outdated = () => new SubmissionError('The wiki changed. Reload Pirate Documents and review your changes again.', 409);
 
-export async function requireMaintainer(api, repo, user) {
-  const access = await api(repo + '/collaborators/' + user.login + '/permission', undefined, 404);
-  if (access?.user?.id !== user.id || !['write', 'admin'].includes(access.permission)) {
-    throw new SubmissionError('Managing the wiki requires GitHub write access to this repository.', 403);
-  }
-}
-
 export async function readWiki(api, repo, paths, revision) {
   const file = paths.get(path);
   if (file?.mode !== '100644' || (revision !== undefined && file.sha !== revision)) throw outdated();
