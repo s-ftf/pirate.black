@@ -1,19 +1,18 @@
-.preview-label {
-  color: var(--gold);
-  font: 13px var(--mono);
+#review-info, .review-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
 }
 #review-info {
-  display: flex;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px 24px;
   padding: 18px 0;
   border-bottom: 1px solid var(--rule);
   font-size: 14px;
 }
 #review-info span { color: var(--muted); }
-#review-info a, .review-message a { color: var(--gold); }
-#review-info a:hover, .review-message a:hover { text-decoration: underline; }
+#review-files, .review-message a { color: var(--gold); }
+#review-files:hover, .review-message a:hover { text-decoration: underline; }
 .review-message { max-width: 770px; margin-inline: auto; }
 .review-message > :not([hidden]) { margin-top: clamp(32px, 6vw, 76px); }
 .review-message h1 { margin-bottom: 16px; }
@@ -40,7 +39,3 @@
 #open-pulls a:is(:hover, :focus-visible) strong { color: var(--gold-light); }
 #open-pulls-status, #more-pulls { font-size: 14px; }
 #more-pulls { color: var(--gold); margin-top: 12px; }
-@media (max-width: 400px) {
-  .mast .preview-label { font-size: 12px; }
-  .mast #review-pull { padding-inline: 8px; }
-}

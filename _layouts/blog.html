@@ -41,14 +41,11 @@
         <a href="{{ '/' | relative_url }}" class="brand" aria-label="Pirate Chain home">
           <img src="{{ '/assets/img/pirate-wordmark-hero.svg' | relative_url }}" width="82" height="23" alt="">
         </a>
-        {% if page.review %}
-        <span class="preview-label">Preview</span>
-        <a class="action" id="review-pull" href="https://github.com/{{ site.repository }}/pulls">Pull requests</a>
-        {% elsif page.editor %}
+        {% if page.editor %}
         <button type="button" class="action" id="preview" disabled>Preview</button>
         {% elsif page.library or page.wiki_manage or page.collection == 'documents' %}
         {% unless page.wiki_manage %}<a class="feed-link" href="{{ '/documents/manage/' | relative_url }}">Manage wiki</a>{% endunless %}
-        {% else %}
+        {% elsif page.review != true %}
         <a class="feed-link" href="{{ '/feed.xml' | relative_url }}">Atom feed</a>
         {% if page.archive %}<a class="feed-link review-link" href="{{ '/review/' | relative_url }}">Review submissions</a>{% endif %}
         <a class="action" href="{{ '/blog/write.html' | relative_url }}" aria-label="Write an article"><span class="write-plus" aria-hidden="true">+</span>Write<span class="write-detail">&nbsp;an article</span></a>

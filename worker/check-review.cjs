@@ -61,7 +61,10 @@ module.exports = async function checkReview(page, site) {
     assert.match(await page.textContent('.story .byline'), /editor/);
     assert.equal(await page.textContent('.prose p:first-child'), 'A <literal> note.');
     assert.equal(await page.locator('.prose a').evaluate(a => a.href), site + 'documents/atomic-swaps/');
-    assert.equal(await page.getAttribute('#review-pull', 'href'), 'https://github.com/' + REPOSITORY + '/pull/21');
+    assert.doesNotMatch(await page.textContent('.mast'), /\bPreview\b/);
+    const pullURL = 'https://github.com/' + REPOSITORY + '/pull/21';
+    assert.equal(await page.getAttribute('#review-info #review-pull', 'href'), pullURL);
+    assert.equal(await page.getAttribute('#review-pull + #review-files', 'href'), pullURL + '/files');
     const cover = page.locator('.story .cover');
     await cover.evaluate(img => img.decode());
     assert.equal(await cover.getAttribute('src'), raw + image);

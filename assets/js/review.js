@@ -93,7 +93,7 @@ function showRevision(pull) {
   $('#review-pull').textContent = 'PR #' + pull.number + ' ↗';
   const state = pull.merged_at ? 'Merged' : pull.state === 'closed' ? 'Closed' : 'Open';
   $('#review-info span').textContent = state + ' pull request · ' + pull.head.sha.slice(0, 7);
-  $('#review-info a').href = url + '/files';
+  $('#review-files').href = url + '/files';
   $('#review-info').hidden = false;
   document.title = 'Preview PR #' + pull.number + ' | Pirate Chain';
 }
